@@ -94,9 +94,10 @@ def init(root, a):
     for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
         (root/folder).mkdir()
     if a.template:
-        sheet = load(ROOT / "references" / "cinema.json")
+        need(a.template in ("cinema","flow-test"),"unknown storyboard")
+        sheet = load(ROOT / "references" / (a.template+".json"))
         if a.ratio:
-            need(a.ratio == sheet["ratio"], "the cinema shot plan is composed for 9:16")
+            need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
     else:
         sheet = dict(title=a.idea, style=a.style, ratio=a.ratio or "9:16", fps=24,
                      cast={}, world="", shots=[], takes={}, tracks=[], captions=[])
@@ -173,6 +174,11 @@ def plan(root, f):
         body.extend(["## Subtitle cues",""])
         for c in f["captions"]:
             body.append(f'{c["start"]:.2f}–{c["end"]:.2f} s · {c.get("position","bottom")} · {c["text"]}\n')
+    # Rebuilt from the current edit. Dry recordings stay separate from this draft.
+    lines=[dict(file=f"{j:03}.wav", speaker=c.get("speaker","lead"),
+                start=c["start"],end=c["end"],text=c["text"],
+                direction=c.get("direction","")) for j,c in enumerate(f["captions"],1)]
+    dump(root/"voice-plan.json",lines)
     write(root/"board.md","\n".join(body))
     return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
             "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}

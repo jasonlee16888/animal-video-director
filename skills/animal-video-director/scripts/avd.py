@@ -21,7 +21,7 @@ def parser():
     subs.add_parser("doctor",help="check tools")
     q=sub("new","initialize an episode, optionally from a series or the cinema plan")
     q.add_argument("--idea",default="")
-    q.add_argument("--template",choices=["cinema"])
+    q.add_argument("--template",choices=["cinema","flow-test"])
     q.add_argument("--style",choices=STYLES,default="B2")
     q.add_argument("--ratio",choices=FORMATS)
     q.add_argument("--mode",choices=MODES,default="plan")
@@ -51,6 +51,7 @@ def parser():
     q.add_argument("--preview",metavar="FIRST[:LAST]")
     q.add_argument("--hd",action="store_true",help="1920x1080 or 1080x1920 instead of 720p")
     q.add_argument("--mute",action="store_true",help="explicitly request a silent review")
+    q.add_argument("--require-voice",action="store_true",help="fail if no audible voice track is scheduled")
     burn=q.add_mutually_exclusive_group()
     burn.add_argument("--burn",action="store_true",help="require subtitles in the selected range")
     burn.add_argument("--no-burn",dest="burn",action="store_false",help="write sidecars only")
@@ -76,6 +77,7 @@ def main():
             need(shutil.which(name),f"install {name}")
         filters=run(["ffmpeg","-hide_banner","-filters"]).stdout
         print("ASS burn-in:", " ass " in filters)
+        print("Speech ducking:", " sidechaincompress " in filters)
         if shutil.which("fc-match"):
             print("Caption font:",run(["fc-match","Noto Sans CJK SC"]).stdout.strip())
         return

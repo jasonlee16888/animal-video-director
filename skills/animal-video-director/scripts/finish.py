@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import captions
+import dub
 import tempfile
 from project import (digest,dump,fingerprint,FORMATS,ident,load,local,need,now,number,
                      probe,run,validate,write)
@@ -90,6 +91,9 @@ def cut(root, f, a):
     filters.append("".join(video)+f"concat=n={len(tl)}:v=1:a=0,settb=1/{fps},setpts=N[outv]")
     sound = f["sound"]=="mix" and not a.mute
     tracks=[]
+    voices=[]
+    must_speak=getattr(a,"require_voice",False)
+    need(sound or not must_speak,"voice needs a non-muted mix")
     if sound:
         for j,(tr,y,z,skip) in enumerate(segment(f["tracks"],start,end,"at")):
             p=local(root,tr["file"])
@@ -101,10 +105,16 @@ def cut(root, f, a):
             filters.append(f'[{j+len(tl)}:a:0]atrim=start={offset:.8f}:duration={z-y:.8f},'
                            f'asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,'
                            f'volume={float(tr.get("db",0))}dB,adelay={round(y*48000)}S:all=1[a{j}]')
-            tracks.append(f"[a{j}]")
-        need(tracks, "mix requested without tracks in range. Supply tracks or explicitly request a silent review.")
-        filters.append("".join(tracks)+f"amix=inputs={len(tracks)}:normalize=0:duration=longest,"
-                       f"alimiter=limit=0.88:level=false:latency=true,apad,atrim=duration={duration:.8f}[outa]")
+            (voices if tr["role"]=="voice" else tracks).append(f"[a{j}]")
+            if must_speak and tr["role"]=="voice":
+                log=run(["ffmpeg","-hide_banner","-nostats","-protocol_whitelist","file,pipe",
+                         "-ss",str(offset),"-t",str(z-y),"-i",p,"-vn","-af",
+                         f'volume={float(tr.get("db",0))}dB,volumedetect',"-f","null","-"]).stderr
+                peak=re.search(r"max_volume: ([-.0-9]+) dB",log)
+                need(peak and float(peak[1])>-65,"silent or near-silent voice track")
+        need(voices or not must_speak,"no voice track scheduled in this interval")
+        need(voices or tracks, "mix requested without tracks in range. Supply tracks or explicitly request a silent review.")
+        dub.mix(filters,voices,tracks,duration)
     cmd=["ffmpeg","-y","-loglevel","error","-xerror","-filter_complex_threads","2",*sources,
          "-filter_complex",";".join(filters),"-map","[outv]"]
     if sound:
@@ -119,7 +129,7 @@ def cut(root, f, a):
         mp4=d/("preview.mp4" if a.preview else "clean.mp4")
         run(cmd+settings+[mp4])
         report=inspect(mp4,fps,frames,sound)
-        report.update(source_checks=checks,generated=now(),kind="preview" if a.preview else "master",
+        report.update(source_checks=checks,voice_tracks=len(voices),ducking=bool(voices and tracks),generated=now(),kind="preview" if a.preview else "master",
                       muted_for_review=bool(a.mute),range=[start,end])
         caps=[dict(cap,start=y,end=z) for cap,y,z,_ in segment(f["captions"],start,end,"start")
               if round(y*100)<round(z*100)]

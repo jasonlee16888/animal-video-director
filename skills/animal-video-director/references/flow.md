@@ -1,5 +1,11 @@
 # A1 · Model generation, credits and recovery
 
+## Single test shot
+
+For a low-cost first test use [the 16:9 opening frame](../examples/a1/flow-seat-first.jpg) from the local movie and `new PROJECT --template flow-test --mode preview --sound silent`. Run plan and use PROJECT/prompts/C01.txt. Select first-frame video, one output and eight seconds in an available compatible model. Check the live quote and permission before submitting. Keep the visual test silent. Never supply voice profiles, private files or an unrelated clip as a workaround. After ingest, preview S01:S04 and look for grounded feet before ear rebound and an actual change in the line of sight. The separate portrait cinema plan uses different staging, cut points and source IDs.
+
+## Production plan
+
 Treat every generated clip as a candidate with an independent length and price. A finished film can reuse a candidate multiple times. Validate actual access, allowed aspect, maximum duration, reference semantics and cost on the chosen service before submission. Use the official [Flow product](https://labs.google/fx/tools/flow), [model guide](https://support.google.com/flow/answer/16352836) and [credit table](https://support.google.com/flow/answer/16526234). Account and product availability can change. No subscription implies permission to spend. Do not hardcode quotas.
 
 1. Run plan. Present the recommended test take, number of generations, quote, maximum exposure and retry policy. In the 32 s cinema board C02 is a candidate for an 8 s generation, edited to 6 s. Five accepted candidates would cover 40 source seconds. If the selected model cannot satisfy the request, change the shot design before quoting again.

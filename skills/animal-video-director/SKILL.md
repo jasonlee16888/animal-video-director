@@ -1,6 +1,6 @@
 ---
 name: animal-video-director
-description: Direct and produce original animal animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、萌宠剧情、像素动物剧场、连续剧、动物短片字幕及局部重剪。
+description: Direct and produce original animal animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、萌宠剧情、像素动物剧场、连续剧、动物短片配音、字幕及局部重剪。
 ---
 
 # Animal Video Director · 动物视频导演
@@ -24,10 +24,16 @@ Work in the user's language. Direct a small cast whose anatomy changes the outco
 - Identify the riskiest shot. For A1 try a single short take first. For B2/B4 target a 15–20 s scene or the whole story if shorter. Respect a more specific requested length. Render movement, inspect contact frames, watch at normal speed and correct the failure before scaling. Use voices or effects only within the requested sound brief. For a silent request remove all audio.
 - Reuse only authorized cast, media and voices. Keep ownership and licensing notes with sources. For new sound, use Sound for separate speech, ambience, foley and original music. Keep speech clean per actor. Never synthesize music or effects in code. Where the required sound is unavailable, mark the draft and missing tracks accurately. The bundled recordings are timed to their own examples.
 
+## Direct speech and timing
+
+- Follow [Voice direction and mixing](references/voices.md). Default to a short character voice-over for new story films and narration for explainers. Respect silent, wordless, dialogue-only or ambient-only requests. Keep subtitles independent of voice.
+- Write a speaking plan, produce or import authorized recordings, listen, then adjust the edit and subtitle times to the actual words. Preserve pauses, natural speed and the first reaction. Make each character recognizable by delivery. Do not present a script, synthesized effects or a silent cut as completed speech.
+- For speech-required scenes use cut --require-voice and review the resulting audio. For a locked picture use scripts/dub.py on a speech-free master. A1 and B2 include completed Mandarin tracks. B4 has effects, score and captions only. Reuse the user's saved voices by role where available, keeping personal voice references private.
+
 ## Write subtitles for the performance
 
 - Default to a shareable captioned cut plus a clean master and editable plain SRT and styled ASS files. Use the requested language, otherwise the audience's language (Chinese for a Chinese brief). Respect explicit clean-only, subtitle-only or no-text requests. Silent audio and text-free picture are separate choices.
-- Read [Caption direction](references/captions.md). With recorded speech, time the actual words to the final mix. Without speech, write brief first-person thoughts for one animal. Avoid describing the visible action, explaining the moral, or revealing a turn early. Keep the action legible without text.
+- Read [Caption direction](references/captions.md). With recorded speech, time the actual words to the final mix. For a speech-free story with text, write brief first-person thoughts for one animal. Avoid describing the visible action, explaining the moral, or revealing a turn early. Keep the action legible without text.
 - Author the captions array in film.json before the preview, retime it to the final edit and inspect every cue. Keep lettering out of the source imagery. Use scripts/captions.py on the clean master for a subtitle-only revision. Preserve the original audio and never layer new titles on an already subtitled clip.
 
 ## Finish and revise

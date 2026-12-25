@@ -11,7 +11,7 @@ python3 "$AV/scripts/avd.py" doctor
 python3 "$AV/scripts/avd.py" new "$P" --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
 ~~~
 
-Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. Choose --lang en or --lang none independently of --silent.
+Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. A1 and B2 also include Mandarin voice-over. Use --voice none to keep the other sounds alone. See [speech](voices.md) for alternate tracks. Choose --lang en or --lang none independently of --silent.
 
 ~~~sh
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
@@ -43,7 +43,7 @@ Edit the newly created film.json yourself. The initialized record is deliberatel
 ~~~
 
 - Use relative local paths inside P. Keep IDs alphanumeric with optional underscores or hyphens. Intervals are seconds, start inclusive, end exclusive. Prefer exact frame multiples. Output times are derived from shot order. Never edit edit.json as the source of truth.
-- Run plan to write board.md, edit.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.
+- Run plan to write board.md, edit.json, voice-plan.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.
 - Use status after any interruption. Recheck flagged sources and regenerate only if needed. To import a replacement, add --replace. The previous file stays in takes. If a prompt has changed, review any existing take for relevance before re-ingesting it. Never count previously rejected footage as paid again.
 
 ~~~sh
@@ -56,7 +56,7 @@ python3 "$AV/scripts/avd.py" review "$P" proof01 --at 1.5
 
 ## Compose audio and finish
 
-For a mix, put files in audio/ and change sound to mix. Source-video sound is deliberately discarded. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
+For a spoken mix, use --require-voice during cut. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is deliberately discarded. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
 
 ~~~json
 {"role":"foley","file":"audio/contact.wav","at":8,"in":0.1,"seconds":0.42,"db":-3}

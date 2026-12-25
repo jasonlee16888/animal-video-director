@@ -8,6 +8,7 @@ from types import SimpleNamespace as NS
 from project import ROOT, STYLES, dump, init, job, load, need, plan, run
 from finish import cut
 import captions
+import dub
 
 
 def example(style):
@@ -45,6 +46,11 @@ def demo(a):
     need(dest!=ROOT and ROOT not in dest.parents,"use an empty external project directory")
     folder=ROOT/"examples"/a.style.lower()
     title,seconds,cover,world,cast,beats=example(a.style)
+    requested=a.voice
+    if requested=="auto":
+        requested="zh" if a.style in dub.DEMOS and a.lang=="zh" and not a.silent else "none"
+    need(not a.silent or requested=="none","--silent cannot include a voice")
+    need(requested!="zh" or a.style in dub.DEMOS,"no spoken track for this demo")
     if a.source:
         src=a.source.resolve()
         need(src.is_file(),"missing video")
@@ -63,6 +69,11 @@ def demo(a):
             audio=folder/(role+".m4a")
             shutil.copyfile(audio,dest/"audio"/audio.name)
             film["tracks"].append(dict(role=role,file="audio/"+audio.name,at=0,seconds=seconds,db=0))
+    if requested=="zh":
+        stem=folder/"voice-zh.m4a"
+        shutil.copyfile(stem,dest/"audio"/stem.name)
+        film["tracks"].append(dict(role="voice",file="audio/"+stem.name,at=0,seconds=seconds,db=0))
+    print("Speech:",requested,flush=True)
     dump(dest/"film.json",film)
     plan(dest,film)
     if not a.source:
@@ -95,6 +106,8 @@ if __name__=="__main__":
     p.add_argument("project",type=Path)
     p.add_argument("--source",type=Path,help="same timed example, already rendered without sound")
     p.add_argument("--lang",choices=("zh","en","none"),default="zh",help="story caption language")
+    p.add_argument("--voice",choices=("auto","zh","none"),default="auto",
+                   help="auto adds Mandarin on Chinese A1/B2 demos. Select none for effects and score only.")
     p.add_argument("--font",default=captions.FONT)
     p.add_argument("--silent",action="store_true")
     p.add_argument("--twilight",action="store_true",help="B4 alternate palette")
