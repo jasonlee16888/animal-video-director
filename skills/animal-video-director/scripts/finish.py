@@ -1,18 +1,10 @@
 """Frame-accurate shot assembly, optional sound and caption delivery, independent review."""
 from pathlib import Path
 import re
-import math
+import captions
 import tempfile
-import shutil
 from project import (digest,dump,fingerprint,FORMATS,ident,load,local,need,now,number,
                      probe,run,validate,write)
-
-
-def stamp(sec):
-    s,ms = divmod(round(sec*1000),1000)
-    m,s = divmod(s,60)
-    h,m = divmod(m,60)
-    return f"{h:02}:{m:02}:{s:02},{ms:03}"
 
 
 def segment(seq, a, b, key):
@@ -129,20 +121,17 @@ def cut(root, f, a):
         report=inspect(mp4,fps,frames,sound)
         report.update(source_checks=checks,generated=now(),kind="preview" if a.preview else "master",
                       muted_for_review=bool(a.mute),range=[start,end])
-        caps=[]
-        for j,(cap,y,z,_) in enumerate(segment(f["captions"],start,end,"start"),1):
-            caps.append(f'{j}\n{stamp(y)} --> {stamp(z)}\n{cap["text"]}\n\n')
-        if caps:
-            write(d/"captions.srt","".join(caps))
-        if a.burn:
-            need(caps,"no captions to burn")
-            need(re.fullmatch(r"[A-Za-z0-9 _-]+",a.font),"use a plain family name")
-            sub=d/"captioned.mp4"
-            font_size = 13 if h>w else 16
-            run(["ffmpeg","-loglevel","error","-xerror","-i",mp4,"-vf",
-                 "subtitles=captions.srt:force_style='FontName="+a.font+
-                 f",FontSize={font_size},MarginV=28,Outline=1,Shadow=0'", "-c:a","copy",*settings,sub],cwd=d)
+        caps=[dict(cap,start=y,end=z) for cap,y,z,_ in segment(f["captions"],start,end,"start")
+              if round(y*100)<round(z*100)]
+        if caps and a.burn is not False:
+            sub=captions.render(mp4,d,caps,f["style"],a.font)
             report["captioned"]=inspect(sub,fps,frames,sound)
+        elif caps:
+            caps=captions.clean(caps,duration)
+            write(d/"captions.srt",captions.srt(caps))
+            write(d/"captions.ass",captions.ass(caps,f["style"],w,h,a.font))
+        elif a.burn:
+            raise ValueError("no captions to burn")
         timing = duration*.35 if a.cover is None else number(a.cover)
         need(timing<duration,"cover out of bounds")
         run(["ffmpeg","-loglevel","error","-ss",f"{min(timing,duration-1/fps):.6f}","-i",mp4,
@@ -156,7 +145,13 @@ def cut(root, f, a):
         dump(d/"edit.json",tl)
         # Publish only after every file has decoded. Never replace a prior export.
         d.rename(outdir)
-    return dict(path=str(outdir/mp4.name),frames=frames,seconds=duration,warnings=report["warnings"])
+    result=dict(path=str(outdir/mp4.name),frames=frames,seconds=duration,warnings=report["warnings"])
+    if caps:
+        result.update(srt=str(outdir/"captions.srt"),ass=str(outdir/"captions.ass"))
+    if "captioned" in report:
+        result.update(captioned=str(outdir/"captioned.mp4"),
+                      caption_warnings=report["captioned"]["warnings"])
+    return result
 
 
 def review(root,a):

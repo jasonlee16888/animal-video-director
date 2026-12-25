@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.17,
+    "end": 2.0,
+    "zh": "这位置选得真好",
+    "zh_accent": "真好",
+    "en": "Best seat in the house.",
+    "en_accent": "Best seat",
+    "position": "bottom"
+  },
+  {
+    "start": 2.92,
+    "end": 4.95,
+    "zh": "我花钱来看耳朵的？",
+    "zh_accent": "耳朵",
+    "en": "I paid to watch ears?",
+    "en_accent": "ears",
+    "position": "bottom"
+  },
+  {
+    "start": 6.15,
+    "end": 7.67,
+    "zh": "老板，我也来一个",
+    "zh_accent": "也来一个",
+    "en": "One for me, too.",
+    "en_accent": "me, too",
+    "position": "bottom"
+  },
+  {
+    "start": 8.25,
+    "end": 10,
+    "zh": "一场电影，买了两次票",
+    "zh_accent": "两次票",
+    "en": "One movie. Two tickets.",
+    "en_accent": "Two tickets",
+    "position": "bottom"
+  }
+]

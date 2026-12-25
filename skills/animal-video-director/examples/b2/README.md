@@ -2,6 +2,16 @@
 
 A 20-second color animation built from original Bézier artwork, articulated poses, contact timing and procedural paint. The scene is rendered entirely offline. It has no title cards, dialogue, external images or font dependencies.
 
+## 成片和字幕
+
+[中文 SRT](zh.srt) · [English SRT](en.srt) · [双语时间表与强调词](captions.json) · [修改字幕](../../references/captions.md)
+
+在本目录运行下方命令，目标目录需在安装目录外且尚未使用。默认输出有声中文字幕版、无字原片和两种字幕文件。加 `--lang en` 切换英文，`--lang none` 只保留无字片。下文的独立渲染命令适合单独检查画面。
+
+~~~sh
+python3 ../../scripts/demo.py B2 /tmp/avd-b2 --hd
+~~~
+
 ## 本地渲染
 
 在本目录使用 Bash、支持 C++17 的编译器、Cairo 运行库和带 libx264 的 FFmpeg。Linux 上可直接链接 `libcairo.so.2`，其他平台优先使用 `pkg-config cairo`。Windows 可使用 WSL。输出文件名需尚未占用。

@@ -51,7 +51,10 @@ def parser():
     q.add_argument("--preview",metavar="FIRST[:LAST]")
     q.add_argument("--hd",action="store_true",help="1920x1080 or 1080x1920 instead of 720p")
     q.add_argument("--mute",action="store_true",help="explicitly request a silent review")
-    q.add_argument("--burn",action="store_true")
+    burn=q.add_mutually_exclusive_group()
+    burn.add_argument("--burn",action="store_true",help="require subtitles in the selected range")
+    burn.add_argument("--no-burn",dest="burn",action="store_false",help="write sidecars only")
+    q.set_defaults(burn=None)
     q.add_argument("--font",default="Noto Sans CJK SC")
     q.add_argument("--cover",type=float,help="seconds relative to this export")
     q=sub("review","extract contact frames or record a real review")
@@ -72,7 +75,9 @@ def main():
         for name in ["ffmpeg","ffprobe"]:
             need(shutil.which(name),f"install {name}")
         filters=run(["ffmpeg","-hide_banner","-filters"]).stdout
-        print("Optional burned captions:", " subtitles " in filters)
+        print("ASS burn-in:", " ass " in filters)
+        if shutil.which("fc-match"):
+            print("Caption font:",run(["fc-match","Noto Sans CJK SC"]).stdout.strip())
         return
     root=a.project.resolve()
     need(root!=ROOT and ROOT not in root.parents,"write episode files outside the installed skill")

@@ -1,0 +1,56 @@
+[
+  {
+    "start": 0.37,
+    "end": 2.79,
+    "zh": "排最后，肯定最安全",
+    "zh_accent": "排最后",
+    "en": "Safest spot is at the back.",
+    "en_accent": "the back",
+    "position": "bottom"
+  },
+  {
+    "start": 4.0,
+    "end": 5.38,
+    "zh": "队长，忍住啊",
+    "zh_accent": "",
+    "en": "Hold it in, boss!",
+    "en_accent": "",
+    "position": "bottom"
+  },
+  {
+    "start": 7.14,
+    "end": 9.27,
+    "zh": "前面全刹住了",
+    "zh_accent": "全刹住了",
+    "en": "Everyone stopped.",
+    "en_accent": "stopped",
+    "position": "top"
+  },
+  {
+    "start": 11.63,
+    "end": 13.49,
+    "zh": "可我还没学刹车！",
+    "zh_accent": "刹车",
+    "en": "Nobody taught me how!",
+    "en_accent": "Nobody",
+    "position": "bottom"
+  },
+  {
+    "start": 14.07,
+    "end": 15.46,
+    "zh": "借过！借过！",
+    "zh_accent": "",
+    "en": "Coming through!",
+    "en_accent": "",
+    "position": "bottom"
+  },
+  {
+    "start": 18.25,
+    "end": 20,
+    "zh": "我可没插队啊",
+    "zh_accent": "没插队",
+    "en": "I didn’t cut the line!",
+    "en_accent": "didn’t",
+    "position": "top"
+  }
+]

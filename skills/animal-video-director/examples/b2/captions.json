@@ -1,0 +1,65 @@
+[
+  {
+    "start": 0.38,
+    "end": 2.13,
+    "zh": "家里没剩几颗了",
+    "zh_accent": "没剩几颗",
+    "en": "Almost out of acorns at home.",
+    "en_accent": "Almost out",
+    "position": "bottom"
+  },
+  {
+    "start": 2.28,
+    "end": 4.17,
+    "zh": "就拿这一颗",
+    "zh_accent": "这一颗",
+    "en": "Just one more.",
+    "en_accent": "one more",
+    "position": "bottom"
+  },
+  {
+    "start": 6.7,
+    "end": 8.38,
+    "zh": "门怎么变窄了？",
+    "zh_accent": "门",
+    "en": "Did the door shrink?",
+    "en_accent": "door",
+    "position": "bottom"
+  },
+  {
+    "start": 8.82,
+    "end": 10.4,
+    "zh": "吸气……再吸一口",
+    "zh_accent": "",
+    "en": "Breathe in. A little more.",
+    "en_accent": "",
+    "position": "bottom"
+  },
+  {
+    "start": 11.87,
+    "end": 13.65,
+    "zh": "算了，不要了",
+    "zh_accent": "",
+    "en": "Fine. I’ll leave it.",
+    "en_accent": "",
+    "position": "bottom"
+  },
+  {
+    "start": 14.72,
+    "end": 16.43,
+    "zh": "可它还挺大一颗的",
+    "zh_accent": "挺大",
+    "en": "It’s a really good one, though.",
+    "en_accent": "really good",
+    "position": "bottom"
+  },
+  {
+    "start": 18.67,
+    "end": 20,
+    "zh": "嗯，就剩两堆",
+    "zh_accent": "两堆",
+    "en": "Yep. Only two piles left.",
+    "en_accent": "two piles",
+    "position": "bottom"
+  }
+]

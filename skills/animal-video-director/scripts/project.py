@@ -146,11 +146,9 @@ def validate(f):
         need(at < total/f["fps"] and number(tr["seconds"]) > 0 and
              at+tr["seconds"] <= total/f["fps"]+.001, "track outside film")
         number(tr.get("in",0))
-    prev = 0
-    for cap in f["captions"]:
-        need(prev <= number(cap["start"]) < number(cap["end"]) <= total/f["fps"]+.001 and cap["text"].strip(),
-             "invalid caption interval or overlap")
-        prev = cap["end"]
+    if f["captions"]:
+        from captions import clean
+        clean(f["captions"],total/f["fps"])
     return timeline
 
 
@@ -171,6 +169,10 @@ def plan(root, f):
     for s in tl:
         body.extend([f'## {s["id"]}   {s["start"]:.2f}–{s["end"]:.2f} s   /   {s["take"]}',"",
                      s["before"]+" → "+s["action"]+" → "+s["after"],"",s["check"],""])
+    if f["captions"]:
+        body.extend(["## Subtitle cues",""])
+        for c in f["captions"]:
+            body.append(f'{c["start"]:.2f}–{c["end"]:.2f} s · {c.get("position","bottom")} · {c["text"]}\n')
     write(root/"board.md","\n".join(body))
     return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
             "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}

@@ -2,7 +2,7 @@
 
 ## Environment
 
-Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. Check libass and fonts for burned captions. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For A1 add a C++17 compiler. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
+Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captioned export, use FFmpeg with the ass filter (libass) and install a matching font such as Noto Sans CJK SC. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For A1 add a C++17 compiler. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
 
 ~~~sh
 AV=/absolute/path/to/animal-video-director
@@ -11,7 +11,7 @@ python3 "$AV/scripts/avd.py" doctor
 python3 "$AV/scripts/avd.py" new "$P" --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
 ~~~
 
-Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits.
+Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. Choose --lang en or --lang none independently of --silent.
 
 ~~~sh
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
@@ -38,7 +38,7 @@ Edit the newly created film.json yourself. The initialized record is deliberatel
     {"id":"S01","take":"C01","src":[0,1.5],"before":"Clock slipping","action":"Dog intercepts it","after":"Strap taut","check":"No jaw clipping"},
     {"id":"S02","take":"C01","src":[1.5,4],"before":"Dog has strap","action":"Lift and release","after":"Clock back on pillow","check":"Pillow compresses after contact"}
   ],
-  "tracks": [], "captions": []
+  "tracks": [], "captions": [{"start":2.8,"end":4,"text":"你又掉了个东西","accent":"又"}]
 }
 ~~~
 
@@ -62,13 +62,13 @@ For a mix, put files in audio/ and change sound to mix. Source-video sound is de
 {"role":"foley","file":"audio/contact.wav","at":8,"in":0.1,"seconds":0.42,"db":-3}
 ~~~
 
-Use non-overlapping captions like the following. Each export clips and remaps caption and audio ranges. A captioned master is optional. Check the actual font with fc-match and sample a frame containing every needed writing system. Leave out captions if the film has no language or text.
+Use non-overlapping captions like the following. Each export clips and remaps caption and audio ranges. The default cut renders both versions when cues overlap the chosen interval. Check the actual font with fc-match and review every caption. Use [the caption guide](captions.md) for language, timing, styling, import and changes.
 
 ~~~json
 {"start":0.35,"end":1.6,"text":"谁又把闹钟捡回来了"}
 ~~~
 
-After approval set mode to auto in film.json. Use a new version name for every export. Omit --burn when there are no captions. Use --mute for an explicitly silent review. Every export includes a cover, contact sheet, timeline, film snapshot and review report. The master is clean.mp4, with optional captions.srt and captioned.mp4. The preview file is preview.mp4.
+After approval set mode to auto in film.json. Use a new version name for every export. Use --burn to require captions, --no-burn for external caption files only, or an empty captions array for a text-free job. Use --mute for an explicitly silent review. Every export includes a cover, contact sheet, timeline, film snapshot and review report. The master is clean.mp4 and a review range uses preview.mp4. With cues the default also yields captioned.mp4, captions.srt and captions.ass.
 
 ~~~sh
 python3 "$AV/scripts/avd.py" cut "$P" v01 --cover 1.25 --hd

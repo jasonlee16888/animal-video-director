@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 from project import ROOT, STYLES, dump, init, job, load, need, plan, run
 from finish import cut
+import captions
 
 
 def example(style):
@@ -56,6 +57,7 @@ def demo(a):
     for i,(_,before,action,after,check) in enumerate(beats):
         film["shots"].append(dict(id=f"S{i+1:02}",take="M01",src=times[i:i+2],
                                before=before,action=action,after=after,check=check))
+    film["captions"]=captions.example(a.style,a.lang) if a.lang!="none" else []
     if not a.silent:
         for role in ["foley","room" if a.style=="A1" else "score"]:
             audio=folder/(role+".m4a")
@@ -76,7 +78,12 @@ def demo(a):
         print("Rendering",title,flush=True)
         run(cmd)
     job(dest,film,NS(cmd="ingest",take="M01",file=src,job=None,replace=False))
-    result=cut(dest,film,NS(version="v01",preview=None,mute=False,burn=False,hd=a.hd,cover=cover))
+    result=cut(dest,film,NS(version="v01",preview=None,mute=False,burn=bool(film['captions']),font=a.font,hd=a.hd,cover=cover))
+    if "captioned" in result:
+        print(result["captioned"])
+        print(result["srt"])
+        if result["caption_warnings"]:
+            print("Check subtitles:",result["caption_warnings"])
     print(result["path"])
     if result["warnings"]:
         print("Check:",result["warnings"])
@@ -87,6 +94,8 @@ if __name__=="__main__":
     p.add_argument("style",choices=STYLES)
     p.add_argument("project",type=Path)
     p.add_argument("--source",type=Path,help="same timed example, already rendered without sound")
+    p.add_argument("--lang",choices=("zh","en","none"),default="zh",help="story caption language")
+    p.add_argument("--font",default=captions.FONT)
     p.add_argument("--silent",action="store_true")
     p.add_argument("--twilight",action="store_true",help="B4 alternate palette")
     p.add_argument("--hd",action="store_true",help="export at 1080p")

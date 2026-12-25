@@ -1,6 +1,6 @@
 ---
 name: animal-video-director
-description: Direct and produce original animal animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、萌宠剧情、像素动物剧场、连续剧及局部重剪。
+description: Direct and produce original animal animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、萌宠剧情、像素动物剧场、连续剧、动物短片字幕及局部重剪。
 ---
 
 # Animal Video Director · 动物视频导演
@@ -24,9 +24,15 @@ Work in the user's language. Direct a small cast whose anatomy changes the outco
 - Identify the riskiest shot. For A1 try a single short take first. For B2/B4 target a 15–20 s scene or the whole story if shorter. Respect a more specific requested length. Render movement, inspect contact frames, watch at normal speed and correct the failure before scaling. Use voices or effects only within the requested sound brief. For a silent request remove all audio.
 - Reuse only authorized cast, media and voices. Keep ownership and licensing notes with sources. For new sound, use Sound for separate speech, ambience, foley and original music. Keep speech clean per actor. Never synthesize music or effects in code. Where the required sound is unavailable, mark the draft and missing tracks accurately. The bundled recordings are timed to their own examples.
 
+## Write subtitles for the performance
+
+- Default to a shareable captioned cut plus a clean master and editable plain SRT and styled ASS files. Use the requested language, otherwise the audience's language (Chinese for a Chinese brief). Respect explicit clean-only, subtitle-only or no-text requests. Silent audio and text-free picture are separate choices.
+- Read [Caption direction](references/captions.md). With recorded speech, time the actual words to the final mix. Without speech, write brief first-person thoughts for one animal. Avoid describing the visible action, explaining the moral, or revealing a turn early. Keep the action legible without text.
+- Author the captions array in film.json before the preview, retime it to the final edit and inspect every cue. Keep lettering out of the source imagery. Use scripts/captions.py on the clean master for a subtitle-only revision. Preserve the original audio and never layer new titles on an already subtitled clip.
+
 ## Finish and revise
 
 1. Run plan after edits, ingest real sources, and cut only the approved range. Do not stretch a shot to fill time. Align foley to the point of contact on the edited timeline. Confirm captions against actual delivery. Use the clean picture for versions with new audio.
 2. Follow [Review and delivery](references/review.md). Inspect the actual exported file for continuity and audio sync, not just the contact sheet. Make separate records for decode, picture, listening and user acceptance. Never mark unobserved checks as passed.
 3. Revise by shot ID, keeping previous versions. If the job resumes, read status, current film.json, ledger, episode state and latest review before taking action. Reconcile uncertain charges first.
-4. Deliver the playable file first. Add requested clean, captioned, SRT, poster and source files, note duration, aspect, actual route, spend and unverified items. A publishing kit may include a title, a spoiler-free cover and a short post. Publish only with explicit authorization. A request to make a video alone is not publication authority.
+4. Lead with the requested playable version, normally captioned.mp4. Include the clean picture, editable captions and requested extras, note duration, aspect, actual route, spend and unverified items. A publishing kit may include a title, a spoiler-free cover and a short post. Publish only with explicit authorization. A request to make a video alone is not publication authority.
