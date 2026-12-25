@@ -20,13 +20,13 @@ Plan on a native grid, such as 384×216 for wide or 216×384 for portrait. Use b
 
 For a new episode copy examples/b4/relay.py into the project. Inspect Relay, penguin, Fjord and render. Define a clear transition condition for each character. A queue reacts to the next character ahead. Another film might send a lost hat against the direction of movement or pass a lantern into darkness. Change the rule, spacing, action and camera. A palette or seed change alone is a variation of the existing film. For a vertical version recompose the path, positions and timing before rendering.
 
-## Four portrait studies · 竖屏试拍
+## Two wide shorts and two portrait studies · 横屏双镜头与竖屏试拍
 
-These original stills each open an eight-second storyboard. View the actual eight-second pilots using the sample links from styles. The boards describe intent. Check a fresh take on its own merits. Show the actual example image on request. For an exact study use --style-pilot and its code. For a different story use --style, then apply the visual rules below to a fresh composition. Preserve approved identity and wardrobe across a series. Inspect real movement before proposing extra shots.
+A2 and A6 open 16-second shorts. A5 and B1 open 8-second studies. Use styles for the published films. The boards describe intent. Check a fresh take on its own merits. Show the actual example image on request. For an exact study use --style-pilot and its code. For a different story use --style, then apply the visual rules below to a fresh composition. Preserve approved identity and wardrobe across a series. Inspect real movement before proposing extra shots.
 
 ### A2 · 超写实动物电影
 
-[抓个正着](../examples/looks/A2.jpg) opens on a wet raccoon under a bakery shutter. The culprit tries to retreat with a pink doughnut still in its teeth. Let the front paw stop before the ears fold back. Keep the muzzle closed around the pastry during the optional internal line. The flashlight must catch on the wet fur and steel from the same direction.
+[别拍了](../examples/looks/A2.jpg) starts with an otter asking for one photo. A burst of shutter clicks makes it cover its face with kelp. The [second take](../examples/looks/A2-next.jpg) starts at the waterline. Wait for eye contact before the next click. [Board](otter.json).
 
 For a new A2 film, spend the first second on something a real animal could do. Shoot at eye height with a practical light source, retain individual wet guard hairs, and hold enough depth to see paw pressure and the incriminating object together. Check real-time playback for a human smile, sliding toes, or light that moves independently of the subject. Try a river otter hiding a fish behind a transparent rock pool wall.
 
@@ -44,7 +44,7 @@ For a new A5 film choose a familiar item as the scale reference and make one mat
 
 ### A6 · 史诗奇幻电影
 
-[最后一班云鲸](../examples/looks/A6.jpg) begins with the whale already at the cliff. Let its near fin bridge the last gap. Settle it before the fox places its paw. The glow must travel out from the touch, leaving the final silhouette visible. The pilot plays without the fox narrating the contact. Let the water and music finish the gesture. Check skyline continuity, locked terrain on the moving back and the delay in the falling water.
+[一不小心放了场烟花](../examples/looks/A6.jpg) starts with a sneeze on the roof. Golden flowers burst and fade. Start the [reply](../examples/looks/A6-next.jpg) on falling sparks. Rockets from the city must rise from below. Hold the last line until the answer is visible. [Board](dragon.json).
 
 For a new A6 film stage one small, readable choice inside an immense landscape. Anchor scale with two landmarks, distant haze and a near silhouette. One wind drives fur, cloth and mist with different inertia. The largest body moves the least. Avoid spectacle that hides the moment of choice. Try a mountain ibex tapping a single hoof to wake a glacier-sized sleeping bird.
 

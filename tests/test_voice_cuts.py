@@ -39,17 +39,17 @@ def main():
         d = Path(td)
         items = call("styles")
         assert {i["code"] for i in items} == {f"{letter}{n}" for letter in "AB" for n in range(1,7)}
-        for code, mode in [("A2","inner"),("A5","dialogue"),("A6","wordless"),("B1","wordless"),
+        for code, mode in [("A2","inner"),("A5","dialogue"),("A6","dialogue"),("B1","wordless"),
                            ("A3","dialogue"),("A4","inner"),("B3","inner"),("B5","wordless"),("B6","wordless")]:
             q = d/code
             call("new",q,"--style-pilot",code)
-            assert call("plan",q)["seconds"] == 8
+            assert call("plan",q)["seconds"] == (16 if code in {"A2", "A6"} else 8)
             assert (q/f"assets/{code}.jpg").is_file()
             assert read(q/"sound-plan.json")["mode"] == mode
             assert bool(read(q/"voice-plan.json")) == (mode != "wordless")
             assert not call("flow",q)["allow_click"] and call("status",q)["occupied"] == 0
         p = d/"sound"
-        call("new",p,"--style-pilot","A2","--mode","preview","--story-beat","explain")
+        call("new",p,"--style-pilot","A5","--mode","preview","--story-beat","explain")
         call("plan",p)
         assert read(p/"sound-plan.json")["mode"] == "narration"
         film = p/"film.json"
@@ -63,7 +63,7 @@ def main():
         call("plan",p)
         lines = read(p/"voice-plan.json")
         assert len(lines)==1 and lines[0]["file"]=="001.wav" and lines[0]["text"]=="台词"
-        call("ingest",p,"C01",ROOT/"media/looks/a2.mp4")
+        call("ingest",p,"C01",ROOT/"media/looks/a5.mp4")
         call("flow-watch",p,"C01","keep","--at","1.5","--note","Regression fixture")
         # No speech requested from a service. Use an audio excerpt to exercise the graph.
         for src, dest, seconds in [("voice-zh","001",1.1),("room","bed",8)]:

@@ -10,8 +10,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = {"A1", "B2", "B4"}
-PORTRAIT = {"A2", "A5", "A6", "B1"}
-WIDE = {"A3", "A4", "B3", "B5", "B6"}
+PORTRAIT = {"A5", "B1"}
+TWO = {"A2", "A6"}
+WIDE = TWO | {"A3", "A4", "B3", "B5", "B6"}
 STUDIES = PORTRAIT | WIDE
 SIZES = {"9:16": (720, 1280), "16:9": (1280, 720)}
 
@@ -36,7 +37,8 @@ def main():
 
     def preview(project, code, key, first, ratio):
         plan = call("plan", project)
-        assert plan["takes"] == plan["shots"] == 1 and plan["seconds"] == 8, code
+        count = 2 if first and code in TWO else 1
+        assert plan["takes"] == plan["shots"] == count and plan["seconds"] == 8*count, code
         film = read(project/"film.json")
         assert (film["style"], film["ratio"]) == (code, ratio), (code, ratio)
         prompt = (project/"prompts"/(key+".txt")).read_text(encoding="utf-8")
@@ -98,6 +100,11 @@ def main():
             prompt = preview(project, code, "C01", frame.name, ratio)
             assert film["world"] in prompt and take["prompt"] in prompt, code
             assert all(actor in prompt for actor in film["cast"].values()), code
+            if code in TWO:
+                assert styles[code]["seconds"] == styles[code]["planned_seconds"] == 16
+                assert film["takes"]["C02"]["first_frame"] == "assets/"+code+"-next.jpg"
+                assert (project/"assets"/(code+"-next.jpg")).read_bytes().startswith(b"\xff\xd8\xff")
+                assert film["shots"][1]["take"] == "C02"
             actions.add(take["prompt"])
             directions.add(LOOKS[code]["look"].strip())
         assert len(actions) == len(directions) == len(STUDIES) and "" not in directions
@@ -122,12 +129,15 @@ def main():
             assert read(project/"voice-plan.json") == [], code
             board = (project/"board.md").read_text(encoding="utf-8")
             for pilot, art in LOOKS.items():
-                details = [art["world"], *art["cast"].values(), pilot+".jpg"]
+                from looks import board as example
+                preset = example(pilot)
+                details = [preset["world"], *preset["cast"].values(), pilot+".jpg"]
+                details.extend(c["text"] for c in preset["captions"])
                 if "line" in art:
                     details.append(art["line"][3])
                 for detail in details:
                     assert detail not in prompt and detail not in board, (code, pilot, detail)
-        print("PASS: 12 palettes, 5 wide and 4 portrait pilots, 24 independent custom briefs, zero credits.")
+        print("PASS: 12 palettes, 7 wide and 2 portrait pilots, including both 16-second films, 24 independent custom briefs, zero credits.")
 
 
 if __name__ == "__main__":

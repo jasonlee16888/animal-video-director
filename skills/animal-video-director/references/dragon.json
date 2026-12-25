@@ -1,0 +1,63 @@
+{
+  "title": "一不小心放了场烟花",
+  "world": "High glazed rooftop overlooking a vast night city above mist. Deep blue sky on the RIGHT. One continuous VFX cinema shot.",
+  "cast": {
+    "D": "A single pearl white young Chinese dragon on the roof, aqua mane, amber antlers, red knot at neck."
+  },
+  "takes": {
+    "C01": {
+      "cast": [
+        "D"
+      ],
+      "seconds": 8,
+      "first_frame": "assets/A6.jpg",
+      "prompt": "The little dragon squeezes its eyes shut and its chest swells as it inhales. At 1.6s one sudden explosive SNEEZE jerks its head forward, whiskers whipping. A single bright GOLDEN SPARK shoots straight from its nostrils streaking up to the right into the night sky. Camera swoops backward and right following the spark, keeping the dragon at left. At 3s the spark BURSTS INTO A GIGANTIC SPHERICAL GOLDEN FIREWORK, then a cascade of huge golden peony fireworks blooms across the sky over the city and lights up the clouds and dragon. Dragon opens eyes wide, watches the falling sparks. Keep paws on roof. No speech."
+    },
+    "C02": {
+      "cast": [
+        "D"
+      ],
+      "seconds": 8,
+      "prompt": "The last embers fade into a dark sky. The white dragon lowers its head, gazing down to the silent city. At 2s, three clearly visible streaks of light LAUNCH FROM DISTANT ROOFTOPS FAR BELOW, heading UP into the sky, leaving trails rising from the city rather than the dragon. A wave of spectacular red and gold fireworks answers, one after another, across the entire skyline. Smooth crane out, dragon watching in left foreground, fireworks reflected in its eyes and mane. End wide on the city alive with lights. No talking.",
+      "first_frame": "assets/A6-next.jpg"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "take": "C01",
+      "src": [
+        0,
+        8
+      ],
+      "before": "屋脊上小白龙仰着头，眼睛紧闭，一口气越吸越长。",
+      "action": "它猛地打了个喷嚏，鼻尖窜出一道金色火星，直飞向夜空。",
+      "after": "小白龙抬头，金色的花朵化成一场流星雨。",
+      "check": "画面看得清主角动作和同框的直接结果，毛发、前爪、身体与环境始终衔接。"
+    },
+    {
+      "id": "S02",
+      "take": "C02",
+      "src": [
+        0,
+        8
+      ],
+      "before": "小白龙抬头，金色的花朵化成一场流星雨。",
+      "action": "小白龙看着最后的火星熄灭，低头朝城里张望。",
+      "after": "城里一座接一座屋顶往上升起火线，满天烟花照亮小白龙的脸。",
+      "check": "看得清动作起点、方向和结束状态。"
+    }
+  ],
+  "captions": [
+    {
+      "speaker": "D",
+      "start": 12.1,
+      "end": 15.85,
+      "text": "快看，他们在回应我呢！",
+      "direction": "看到城里放起烟花，惊喜地转向身边的人。"
+    }
+  ],
+  "sound_note": "喷嚏比火星早半拍。等城里烟花升起，才听到小白龙轻声说话。",
+  "story_beat": "call",
+  "brief": "小白龙打了个喷嚏，全城用烟花回应。"
+}

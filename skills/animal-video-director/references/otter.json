@@ -1,0 +1,70 @@
+{
+  "title": "别拍了",
+  "world": "Real wildlife film. Sea level, amber sunset on a teal bay. One continuous shot.",
+  "cast": {
+    "O": "One floating adult sea otter with pale cheeks holding a single large slippery blade of olive kelp on its tummy."
+  },
+  "takes": {
+    "C01": {
+      "cast": [
+        "O"
+      ],
+      "seconds": 8,
+      "first_frame": "assets/A2.jpg",
+      "prompt": "The camera drifts closer over the rippling water. At first the floating otter stares straight at the lens and blinks. By 2s it grips the top edge of its kelp tightly with BOTH front paws. At 3-5s in a single decisive upward tug it PULLS THE BIG GREEN SHEET FROM ITS BELLY UP AND OVER ITS OWN NOSE AND EYES, exactly like hiding its whole face under a blanket. The same wet kelp visibly slides across the fur, droplets falling off it. Hold the covered face as it floats away gently. Stay above water, keep paws and face in view throughout. No speaking or humans."
+    },
+    "C02": {
+      "cast": [
+        "O"
+      ],
+      "seconds": 8,
+      "prompt": "Continuous water-level wildlife shot. From this exact starting position, the SAME sea otter slowly pops its wet head up OUT of the water to peek, first the eyes then nose. The loose kelp stays down at the waterline. At 3s it stares squarely into the camera for TWO full seconds, blinking with dripping whiskers. At 6s it suddenly ducks straight back UNDER WATER disappearing completely, leaving only a little splash and spreading rings for one second. Hold camera on ripples. One real animal. No speech.",
+      "first_frame": "assets/A2-next.jpg"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "take": "C01",
+      "src": [
+        0,
+        8
+      ],
+      "before": "水面上咔嚓一声，海獭盯着靠近的镜头，两爪抓住海带边。",
+      "action": "海獭把肚皮上那片海带往上拉，盖住眼睛。",
+      "after": "海獭用海带挡住脸，潜入水面之下。",
+      "check": "画面看得清主角动作和同框的直接结果，毛发、前爪、身体与环境始终衔接。"
+    },
+    {
+      "id": "S02",
+      "take": "C02",
+      "src": [
+        0,
+        8
+      ],
+      "before": "海獭用海带挡住脸，潜入水面之下。",
+      "action": "快门停下，海獭探头看镜头。",
+      "after": "咔嚓，海獭又钻了回去。",
+      "check": "看得清动作起点、方向和结束状态。"
+    }
+  ],
+  "captions": [
+    {
+      "speaker": "O",
+      "start": 0.12,
+      "end": 2.49,
+      "text": "行，说好了，就一张啊。",
+      "direction": "同意但有条件。"
+    },
+    {
+      "speaker": "O",
+      "start": 12.2,
+      "end": 14.209999999999999,
+      "text": "哎，你不说就拍最后一张吗？",
+      "direction": "无可奈何地抱怨。"
+    }
+  ],
+  "sound_note": "镜头开始先听海獭开条件，快门连响。第二次露出眼睛后再按快门，最后给潜水声留足一秒。",
+  "story_beat": "excuse",
+  "brief": "说好只拍一张。海獭刚探出头，快门又响了。"
+}

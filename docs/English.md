@@ -16,7 +16,7 @@ Start with an idea, script, historical source or picture. Pick the framing indep
 
 ## Twelve styles, twelve films
 
-Click a cover to play. The aspect ratio below each title is the film’s actual format. The four portrait shorts have separately composed landscape cover art. A new project supports either framing in every style.
+Click a cover to play. The aspect ratio below each title is the film’s actual format. The two portrait shorts have separately composed landscape cover art. A new project supports either framing in every style.
 
 <table width="100%">
 <tr>
@@ -27,10 +27,10 @@ Click a cover to play. The aspect ratio below each title is the film’s actual 
 <sub>Local · 16:9 · 10s · <a href="../media/a1-voice-zh.mp4">MP4</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4"><img src="../media/gallery/a2.jpg" alt="Caught Red-Handed" width="100%"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4"><img src="../media/duet/otter.jpg" alt="Just One Photo" width="100%"></a><br>
 <b>A2 · Wildlife comedy</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4">▶ Caught Red-Handed</a><br>
-<sub>Flow · 9:16 · 8s · <a href="../media/looks/a2.mp4">MP4</a></sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4">▶ Just One Photo</a><br>
+<sub>Flow · 16:9 · 16s · <a href="../media/duet/otter.mp4">MP4</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4"><img src="../media/gallery/a3.jpg" alt="Half a Scarf" width="100%"></a><br>
@@ -53,10 +53,10 @@ Click a cover to play. The aspect ratio below each title is the film’s actual 
 <sub>Flow · 9:16 · 8s · <a href="../media/looks/a5.mp4">MP4</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4"><img src="../media/gallery/a6.jpg" alt="The Last Sky Whale" width="100%"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4"><img src="../media/duet/dragon.jpg" alt="Fireworks by Accident" width="100%"></a><br>
 <b>A6 · Epic fantasy</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4">▶ The Last Sky Whale</a><br>
-<sub>Flow · 9:16 · 8s · <a href="../media/looks/a6.mp4">MP4</a></sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4">▶ Fireworks by Accident</a><br>
+<sub>Flow · 16:9 · 16s · <a href="../media/duet/dragon.mp4">MP4</a></sub>
 </td>
 </tr>
 <tr>
@@ -101,7 +101,7 @@ Click a cover to play. The aspect ratio below each title is the film’s actual 
 </tr>
 </table>
 
-[Five wide studies](Widescreen.md) · [Four portrait studies](Portraits.md) · [Original local films](#films) · [Sound direction](../skills/animal-video-director/references/voices.md)
+[Two 16-second shorts](../README.md#twoshots) · [Five wide studies](Widescreen.md) · [Portrait archive](Portraits.md) · [Original local films](#films) · [Sound direction](../skills/animal-video-director/references/voices.md)
 
 ~~~text
 Use $animal-video-director to plan an eight-second portrait short in A2.
@@ -224,6 +224,9 @@ Keep the second camera locked and label the sequence as a simplified demonstrati
 <a id="words"></a>
 
 ## Who is talking?
+
+For a narrator and character lines in one film, choose `--speech-mode mixed`. Set each spoken cue’s `kind` to `narration` or `dialogue`. Assign a distinct speaker label to each voice. Supply recordings with `--voice-map` by speaker or override a single line. Subtitle-only cues stay silent. [See a timeline and recording map](../skills/animal-video-director/references/voices.md#mixed-speech-and-custom-recordings).
+
 
 The rabbit and hamster have Mandarin inner voices. The mouse calls to a sugar cube. The fox and the kitten need no lines. When separate stems are available, ask for a comparison cut on the same picture. Use --compare with cut or flow-finish. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
 

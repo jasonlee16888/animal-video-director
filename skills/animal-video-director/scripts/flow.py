@@ -236,16 +236,17 @@ def finish(root, f, a):
         need(end-start+1==len(shots), "select a contiguous pilot in film.json or cut an explicit range")
     warnings = []
     performance.check_sync(root,f,ledger)
+    recordings = a.speech or a.voice_map or a.voice
     if a.wordless or speech.wants_beds(f):
-        need(not (a.speech or a.voice), "cannot combine voice recordings with a wordless mix")
+        need(not recordings, "cannot combine voice recordings with a wordless mix")
         need(not a.compare, "comparison needs a voiced cut")
     need(not a.compare or f["sound"]=="mix", "comparison needs a sound mix")
     if a.compare:
-        need(a.voice or a.speech or any(t["role"]=="voice" for t in f["tracks"]),
+        need(recordings or any(t["role"]=="voice" for t in f["tracks"]),
              "comparison needs a voice track")
-    if not a.speech:
+    if not (a.speech or a.voice_map):
         plan(root,f)
-    if any(getattr(a,k) is not None for k in ("native_db","voice","speech","score","foley","room")):
+    if recordings or any(getattr(a,k) is not None for k in ("native_db","score","foley","room")):
         warnings = conform(root,f,a)["warnings"]
         f = load(root/"film.json")
     mode = speech.treatment(f)[0]

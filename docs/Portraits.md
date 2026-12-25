@@ -1,16 +1,16 @@
-# 一个镜头，四种讲法
+# 四条竖屏试拍记录
 
-[返回放映厅](../README.md#films) · [安装](../README.md#start) · [自动试拍流程](Flow.md)
+[返回 12 种画风](../README.md#films) · [安装](../README.md#start) · [自动试拍流程](Flow.md)
 
-下面是开拍用的四张首帧。点图看对应的 8 秒竖屏样片。每条只生成一次，剪辑用的特写都取自同一段运动画面。
+这里保留了最早的四次竖屏试拍。首页 A2 和 A6 已换成[海獭和小白龙的横屏短片](../README.md#twoshots)。点图看对应的 8 秒竖屏样片。每条只生成一次，剪辑用的特写都取自同一段运动画面。
 
 | A2 · 抓个正着 | A5 · 方糖救援队 | B1 · 伞往这边偏 | A6 · 最后一班云鲸 |
 |:---:|:---:|:---:|:---:|
-| [![浣熊叼着粉色甜甜圈，被手电照了个正着](../skills/animal-video-director/examples/looks/A2.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4) | [![小鼠蹲在茶匙上，用救生圈捞咖啡里的方糖](../skills/animal-video-director/examples/looks/A5.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4) | [![夕阳下，灰猫伸爪去接柴犬的红伞](../skills/animal-video-director/examples/looks/B1.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4) | [![悬崖边的小狐狸仰头，鲸鳍从云海里升起](../skills/animal-video-director/examples/looks/A6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4) |
+| [![浣熊叼着粉色甜甜圈，被手电照了个正着](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@13b32d62f536805a7e861defefa3433fd0bcf6c1/skills/animal-video-director/examples/looks/A2.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4) | [![小鼠蹲在茶匙上，用救生圈捞咖啡里的方糖](../skills/animal-video-director/examples/looks/A5.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4) | [![夕阳下，灰猫伸爪去接柴犬的红伞](../skills/animal-video-director/examples/looks/B1.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4) | [![悬崖边的小狐狸仰头，鲸鳍从云海里升起](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@13b32d62f536805a7e861defefa3433fd0bcf6c1/skills/animal-video-director/examples/looks/A6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4) |
 
 ## 成片里的三个瞬间
 
-每一行都取自同一条竖屏视频，从左往右看。首页的横版封面为独立构图，这里可以对照原片。
+每组三帧，从左往右看。下面保留了竖屏试拍当时的画面，方便对照首帧和成片。
 
 | 抓个正着 | 方糖救援队 |
 |---|---|
@@ -18,7 +18,7 @@
 | 伞往这边偏 | 最后一班云鲸 |
 | ![小猫走近柴犬](../media/details/b1.jpg) | ![狐狸接近鲸鳍](../media/details/a6.jpg) |
 
-## 让角色先做一件事，再决定要不要说话
+## 哪些台词留了下来
 
 ### 抓个正着
 
@@ -44,19 +44,21 @@
 
 **试着换个尺度**　一只山羊轻轻敲了敲冰面，整座冰川睁开眼睛。
 
-## 用同一张首帧试拍
+## 在本地查看首帧和原分镜
 
-从仓库根目录运行。把 A2 换成 A5、B1 或 A6，给每条片选一个新目录。下面的命令只在本地准备首帧、分镜、声音安排和提示词，不会上传或消费点数。
+从仓库根目录运行。以下用 A5 方糖救援队举例。换成 B1 可看雨伞，A2 和 A6 会打开新版横屏故事。每次请用一个新目录。下面的命令只在本地准备首帧、分镜、声音安排和提示词，不会上传或消费点数。
 
 ~~~bash
 AV="$PWD/skills/animal-video-director"
-P="../raccoon-board"
+P="../sugar-board"
 python3 "$AV/scripts/avd.py" styles
-python3 "$AV/scripts/avd.py" new "$P" --style-pilot A2
+python3 "$AV/scripts/avd.py" new "$P" --style-pilot A5
 python3 "$AV/scripts/avd.py" plan "$P"
 ~~~
 
 打开 `board.md` 看动作，`sound-plan.json` 看配音方式和检查项，`voice-plan.json` 看需要说的台词。分镜会保留开拍时的设想，样片可能因实拍结果改戏。新故事用 `--style A2 --idea "今天没开张"` 创建工程，再为新角色设计首帧。
+
+<a id="compare"></a>
 
 ## 同一段画面，听两种版本
 

@@ -6,7 +6,8 @@ pixels or infers an approved recording from a file name.
 from project import need
 import series
 
-MODES = ("auto", "inner", "dialogue", "narration", "wordless")
+MODES = ("auto", "inner", "dialogue", "narration", "mixed", "wordless")
+MIXED_KINDS = {"narration", "dialogue"}
 BEATS = {
     "visual": ("wordless", "动作本身交代结局，留出环境声和动作声。"),
     "excuse": ("inner", "画面和借口有反差，等角色愣住再让观众听见心声。"),
@@ -18,25 +19,55 @@ NOTES = {
     "inner": "先看反应再进心声，保留原有口型。一个念头连着录，字幕可以分两次出。",
     "dialogue": "明确对谁说、对方刚做了什么。按角色分轨，检查回应和嘴部动作。",
     "narration": "按意群录音。关键动作之前收句，不抢画面里的发现。",
+    "mixed": "旁白交代镜头外的信息，角色接过话头。把两轨放在一起听，留出回应和动作声。",
     "wordless": "让关键动作有自己的声音。保留空间感，尾音自然收住，不加解释性的台词。",
     "silent": "不输出音轨。字幕单独决定。",
 }
+
+
+def voice_note(f, cue):
+    """A public audition brief only. The host handles private voice references."""
+    return cue.get("voice_note", f.get("voice_cast", {}).get(cue.get("speaker", "lead")))
+
+
+def _mixed(cues):
+    roles = {}
+    for cue in cues:
+        kind = cue.get("kind")
+        need(kind in MIXED_KINDS, "mixed speech requires kind narration or dialogue on each spoken cue")
+        actor = cue.get("speaker")
+        need(isinstance(actor, str) and actor.strip(), "mixed speech requires a speaker on each spoken cue")
+        series._words(actor)
+        need(roles.setdefault(actor, kind) == kind, "use separate speaker labels for narration and dialogue")
+    need(set(roles.values()) == MIXED_KINDS, "mixed speech requires both narration and dialogue")
 
 
 def treatment(f):
     mode, beat = f.get("speech", "auto"), f.get("story_beat")
     need(mode in MODES, "unknown speech treatment")
     need(beat is None or beat in BEATS, "unknown story_beat")
+    cast_notes = f.get("voice_cast", {})
+    need(isinstance(cast_notes, dict), "voice_cast maps speaker labels to public audition notes")
+    for actor, note in cast_notes.items():
+        series._words(actor)
+        series._words(note)
     for c in f["captions"]:
         need(type(c.get("spoken", True)) is bool, "spoken must be a boolean")
+        if "voice_note" in c:
+            series._words(c["voice_note"])
     if f["sound"] == "silent":
         return "silent", "按静音要求处理。"
+    cues = [c for c in f["captions"] if c.get("spoken", True)]
+    if mode == "mixed":
+        _mixed(cues)
     if mode != "auto":
         return mode, "按指定的配音方式处理。"
+    if not wants_beds(f) and MIXED_KINDS <= {c.get("kind") for c in cues}:
+        _mixed(cues)
+        return "mixed", "按时间线交替安排旁白和角色对白。"
     if beat and not (beat=="visual" and "story" in f):
         return BEATS[beat]
     # Keep established projects with aligned speech and no subtitles voiced.
-    cues = [c for c in f["captions"] if c.get("spoken", True)]
     cast = {c.get("speaker", "lead") for c in cues}
     if len(cast) > 1:
         return "dialogue", "多个说话角色，分开录制后连起来听。"
@@ -72,6 +103,11 @@ def plan(f, timeline):
             notes.append(f"{index-1}、{index} 两条字幕紧邻。若是同一句话，连着录成一轨，用 --voice 对齐。")
         lines.append(dict(file=f"{index:03}.wav", speaker=actor, start=start, end=end,
                           text=c["text"], direction=series.direction(f,c)))
+        if mode == "mixed":
+            lines[-1]["kind"] = c["kind"]
+        note = voice_note(f, c)
+        if note:
+            lines[-1]["voice_note"] = note
     if mode == "wordless" and any(t["role"]=="voice" for t in f["tracks"]):
         notes.append("这次会跳过已有的人声轨。检查字幕是否还需要保留，确认背景里没有对白。")
     if lines and total-lines[-1]["end"] < .35:

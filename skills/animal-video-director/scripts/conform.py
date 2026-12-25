@@ -8,6 +8,46 @@ import speech
 from project import digest, dump, fingerprint, load, local, need, plan, probe, validate
 
 
+def mapped_recordings(path, lines):
+    """Resolve a private recording manifest. Never embed paths in project data."""
+    path = Path(path).resolve()
+    data = load(path)
+    need(isinstance(data, dict) and set(data) <= {"speakers", "lines"},
+         "voice map accepts speakers and lines only")
+    speakers, overrides = data.get("speakers", {}), data.get("lines", {})
+    need(isinstance(speakers, dict) and isinstance(overrides, dict),
+         "speakers and lines must be JSON objects")
+    keys = {Path(line["file"]).stem for line in lines}
+    need(set(overrides) <= keys, "unknown spoken line in voice map, use 001, 002, ...")
+    need(set(speakers) <= {line["speaker"] for line in lines}, "unknown speaker in voice map")
+    queues = {}
+    for actor, files in speakers.items():
+        files = [files] if isinstance(files, str) else files
+        need(isinstance(files, list) and files, "supply a filename or list of filenames per speaker")
+        queues[actor] = list(reversed(files))
+    paths = []
+    for line in lines:
+        key = Path(line["file"]).stem
+        if key in overrides:
+            name = overrides[key]
+        else:
+            queue = queues.get(line["speaker"])
+            need(queue, "missing voice recording for spoken line "+key)
+            name = queue.pop()
+        src = local(path.parent, name)
+        need(src.is_file(), "missing local file for spoken line "+key)
+        paths.append(src)
+    need(not any(queues.values()), "unused voice recording, check speaker lists and line overrides")
+    return paths
+
+
+def cue_identity(f, cue):
+    identity = [cue.get("speaker", "lead"), cue["text"]]
+    if cue.get("kind") or speech.voice_note(f, cue):
+        identity += [cue.get("kind"), speech.voice_note(f, cue)]
+    return identity
+
+
 def native_tracks(timeline, ledger, gain):
     for shot in timeline:
         take = shot["take"]
@@ -31,11 +71,11 @@ def check_conform(root, f, timeline, ledger, skip_voice=False):
     spoken = [t for t in managed if t.get("cue") is not None]
     if spoken:
         cues = speech.spoken(f)
-        need(len(spoken) == len(cues), "dialogue changed, rerun conform --speech")
+        need(len(spoken) == len(cues), "dialogue changed, rerun conform --speech or --voice-map")
         for t, cue in zip(spoken, cues):
-            need(t["cue"] == [cue.get("speaker", "lead"), cue["text"]]
+            need(t["cue"] == cue_identity(f, cue)
                  and t["at"] == cue["start"] and abs(t["at"]+t["seconds"]-cue["end"]) < .001,
-                 "cue changed, check recordings and rerun conform --speech")
+                 "cue changed, check recordings and rerun conform --speech or --voice-map")
     voices = sorted((t for t in f["tracks"] if not skip_voice and t["role"] == "voice"), key=lambda t:t["at"])
     for prev, curr in zip(voices, voices[1:]):
         if prev.get("avd_conform") or curr.get("avd_conform"):
@@ -51,11 +91,13 @@ def check_conform(root, f, timeline, ledger, skip_voice=False):
 def conform(root, f, args):
     timeline = validate(f)
     need(f["sound"] == "mix", "silent project, do not schedule audio")
-    need(not (args.speech and args.voice), "choose numbered speech or one aligned voice stem")
-    if args.speech or args.voice:
+    voice_map = getattr(args, "voice_map", None)
+    need(sum(bool(x) for x in (args.speech, args.voice, voice_map)) <= 1,
+         "choose numbered speech, a voice map or one aligned voice stem")
+    if args.speech or args.voice or voice_map:
         need(not speech.wants_beds(f),
              "wordless project, change speech direction before adding a voice")
-    inputs = {"voice": args.speech or args.voice, "room": args.room,
+    inputs = {"voice": args.speech or args.voice or voice_map, "room": args.room,
               "foley": args.foley, "score": args.score, "native": args.native_db}
     selected = {key for key,value in inputs.items() if value is not None}
     need(selected, "supply recordings or --native-db")
@@ -90,23 +132,20 @@ def conform(root, f, args):
         track = dict(avd_conform=role, role=role, file=rel, sha256=sha, at=at,
                      seconds=min(duration,total-at), db=db)
         if cue is not None:
-            track["cue"] = [cue.get("speaker", "lead"), cue["text"]]
+            track["cue"] = cue_identity(updated, cue)
         tracks.append(track)
 
-    if args.speech:
+    if args.speech or voice_map:
         cues = speech.spoken(updated)
-        need(cues, "numbered speech needs caption cues")
+        need(cues, "numbered speech or voice map needs caption cues")
         lines = load(local(root, "voice-plan.json"))
-        need(len(lines) == len(cues), "stale voice plan, rerun plan and check line order")
-        for i, (cue, line) in enumerate(zip(cues, lines)):
-            name = f"{i+1:03}.wav"
-            need(line["file"] == name and line["speaker"] == cue.get("speaker","lead")
-                 and line["text"] == cue["text"] and line["start"] == cue["start"],
-                 "stale voice plan, rerun plan and verify "+name)
+        need(lines == speech.plan(updated, timeline)[0], "stale voice plan, rerun plan and check line order")
+        files = (mapped_recordings(voice_map, lines) if voice_map else
+                 [local(Path(args.speech).resolve(), line["file"]) for line in lines])
+        for cue, src in zip(cues, files):
             # A visual-only subtitle can still bound the preceding cue.
             limit = next((c["start"] for c in updated["captions"] if c["start"]>cue["start"]),total)
-            recording(local(Path(args.speech).resolve(), name), "voice", at=cue["start"],
-                      cue=cue, limit=limit)
+            recording(src, "voice", at=cue["start"], cue=cue, limit=limit)
     elif args.voice:
         recording(args.voice, "voice")
     for role in ("score","foley","room"):

@@ -101,7 +101,7 @@ def init(root, a):
         need(not a.ratio or a.ratio == ratio, f"pilot expects {ratio}, use --style and --idea for a new composition")
         need(not a.idea.strip(), "use --style with --idea for a custom story, or --style-pilot alone")
         sheet = looks.board(pilot)
-        frames.append(f"{pilot}.jpg")
+        frames.extend(Path(t["first_frame"]).name for t in sheet["takes"].values())
     elif a.template:
         need(not a.idea.strip(), "use --story with --idea for a new brief, or --template alone")
         need(a.template in ("cinema","flow-test","overtime","five-minutes","holiday"),"unknown storyboard")
@@ -154,7 +154,8 @@ def init(root, a):
         sources += "\n"+"\n\n".join([src["title"],src.get("url",""),src["record"],src["invention"]])+"\n"
     if pilot:
         method = "local animation frame" if looks.LOOKS[pilot].get("renderer") else "AI-generated study"
-        sources += f"\nassets/{pilot}.jpg · original {ratio} {method} for {sheet['title']}. Still image only.\n"
+        for name in frames:
+            sources += f"\nassets/{name} · {ratio} {method} for {sheet['title']}. Still image only.\n"
     write(root/"sources.md", sources)
     write(root/"cast"/"episode.md", "# Scene, prop state, character knowledge and last pose\n")
     return {"created":str(root), "style":sheet["style"], "mode":a.mode}

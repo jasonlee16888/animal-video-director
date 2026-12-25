@@ -29,9 +29,9 @@ Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
 ~~~
 
-## Nine eight-second studies
+## Nine style studies
 
-`styles` lists the films and the studies separately by type. Use one starter per empty project. For the exact example use --style-pilot with A2, A5, A6 or B1 for 9:16 and A3, A4, B3, B5 or B6 for 16:9. The default mode only plans. Each study copies a local first frame, assembles one eight-second take and drafts the sound direction. The installed package contains no pilot sound or videos. Only link a sample when the catalogue has a published video. A new shoot makes a fresh performance. B3 and B6 are local demonstrations, with their own motion code. For model tests use --mode preview in the new project and follow the usual [Flow workflow](flow.md) within the approved limits.
+`styles` lists the films and the studies separately by type. Use one starter per empty project. For the exact example use --style-pilot with A5 or B1 for 9:16 and A2, A3, A4, A6, B3, B5 or B6 for 16:9. The default mode only plans. A2 and A6 copy two frames and plan two consecutive eight-second takes. Other studies copy one frame for eight seconds. Preview stops after one take. For the whole story use auto only within an approved budget. Inspect the first result and match the second frame to that footage before continuing. The installed package contains no pilot sound or videos. Only link a sample when the catalogue has a published video. A new shoot makes a fresh performance. B3 and B6 are local demonstrations, with their own motion code. For model tests use --mode preview in the new project and follow the usual [Flow workflow](flow.md) within the approved limits.
 
 ~~~sh
 python3 "$AV/scripts/avd.py" styles
@@ -86,6 +86,8 @@ python3 "$AV/scripts/avd.py" review "$P" proof01 --at 1.5
 ~~~
 
 ## Compose audio and finish
+
+For a narrator who hands the story to the characters, choose `new "$P" --story --idea "..." --speech-mode mixed`. Set `speaker` and `kind` (`narration` or `dialogue`) on each spoken cue. See [the example with custom voices](voices.md#mixed-speech-and-custom-recordings) for casting preferences, per-line directions and a mix of user recordings and other approved performances. Run `plan` before importing. Both `conform` and `flow-finish` accept one of `--voice-map FILE` for custom filenames by role or line, `--speech DIR` for numbered WAVs, or `--voice FILE` for an aligned full voice stem.
 
 Choose the [speech approach](voices.md) before recording. For a spoken mix, use --require-voice during cut. Add --compare for a matching speech-free alternate, or use --wordless alone to omit separate human voices. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is discarded by default. Use [conform](conform.md) to align approved recordings and optionally enable the reviewed native track. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
 

@@ -33,7 +33,7 @@ def parser():
     q.add_argument("--story",action="store_true",help="author an input-led film with story review before shooting")
     starter=q.add_mutually_exclusive_group()
     starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes","holiday"])
-    starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="8-second sample board and reference frame")
+    starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="sample board and first frames (8 or 16 seconds)")
     starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
     q.add_argument("--style",choices=STYLES)
     q.add_argument("--ratio",choices=FORMATS)
@@ -72,6 +72,8 @@ def parser():
         dialogue=q.add_mutually_exclusive_group()
         dialogue.add_argument("--speech",type=Path,metavar="DIR")
         dialogue.add_argument("--voice",type=Path)
+        dialogue.add_argument("--voice-map",type=Path,metavar="FILE",
+                              help="private JSON mapping speakers and/or spoken line numbers to local recordings")
         for role in ("room","foley","score"):
             q.add_argument("--"+role,type=Path)
         q.add_argument("--score-db",type=float,default=-12)
@@ -132,6 +134,9 @@ def main():
                          seconds=8, ratio=v["ratio"], sample=base+"looks/"+k.lower()+".mp4",
                          bundled="first frame + storyboard", planned_seconds=8,
                          frame=str(ROOT/"examples"/"looks"/f"{k}.jpg"))
+            if v.get("short"):
+                entry.update(sample=base+"duet/"+v["short"]+".mp4", seconds=16, planned_seconds=16,
+                             bundled="two starting frames + storyboard", takes=2)
             if v.get("renderer"):
                 entry.update(type="local animation", renderer=str(ROOT/v["renderer"]),
                              bundled="first frame + storyboard + silent renderer")
