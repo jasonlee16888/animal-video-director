@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Animal Video Director. Local CLI. This program never signs in or submits a paid request."""
+import sys
+sys.dont_write_bytecode=True
+import argparse
+import json
+import shutil
+import os
+from pathlib import Path
+from project import (ROOT,STYLES,FORMATS,MODES,init,load,lock,plan,job,need,run)
+from finish import cut,review
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    subs = p.add_subparsers(dest="cmd",required=True)
+    def sub(name,help):
+        q=subs.add_parser(name,help=help)
+        q.add_argument("project",type=Path)
+        return q
+    subs.add_parser("doctor",help="check tools")
+    q=sub("new","initialize an episode, optionally from a series or the cinema plan")
+    q.add_argument("--idea",default="")
+    q.add_argument("--template",choices=["cinema"])
+    q.add_argument("--style",choices=STYLES,default="B2")
+    q.add_argument("--ratio",choices=FORMATS)
+    q.add_argument("--mode",choices=MODES,default="plan")
+    q.add_argument("--sound",choices=("silent","mix"),default="mix")
+    q.add_argument("--cast-from",metavar="PROJECT")
+    sub("plan","validate film.json, write prompts, board and edit list")
+    sub("status","show media gaps, uncertain jobs and credit exposure")
+    q=sub("budget","record an already approved credit cap")
+    q.add_argument("amount",type=float)
+    q=sub("hold","reserve one externally quoted take before the agent submits it")
+    q.add_argument("id")
+    q.add_argument("take")
+    q.add_argument("credits",type=float)
+    q.add_argument("--model",required=True)
+    q.add_argument("--retake",action="store_true")
+    q=sub("job","record submission state or reconcile a charge")
+    q.add_argument("id")
+    q.add_argument("state",choices=("submitted","uncertain","spent","void"))
+    q.add_argument("note",help="external job label or billing evidence, no private URL")
+    q=sub("ingest","verify and copy an original clip into the project")
+    q.add_argument("take")
+    q.add_argument("file")
+    q.add_argument("--job")
+    q.add_argument("--replace",action="store_true")
+    q=sub("cut","render an immutable master or an isolated preview")
+    q.add_argument("version")
+    q.add_argument("--preview",metavar="FIRST[:LAST]")
+    q.add_argument("--hd",action="store_true",help="1920x1080 or 1080x1920 instead of 720p")
+    q.add_argument("--mute",action="store_true",help="explicitly request a silent review")
+    q.add_argument("--burn",action="store_true")
+    q.add_argument("--font",default="Noto Sans CJK SC")
+    q.add_argument("--cover",type=float,help="seconds relative to this export")
+    q=sub("review","extract contact frames or record a real review")
+    q.add_argument("version")
+    q.add_argument("--at",type=float)
+    q.add_argument("--field",choices=("picture","listening","audience"))
+    q.add_argument("--verdict",choices=("pass","revise"))
+    q.add_argument("--note")
+    q.add_argument("--captioned",action="store_true")
+    return p
+
+
+def main():
+    a=parser().parse_args()
+    if a.cmd=="doctor":
+        print(json.dumps({name:shutil.which(name) for name in
+                          ["ffmpeg","ffprobe","g++","pkg-config","fc-match"]},indent=2))
+        for name in ["ffmpeg","ffprobe"]:
+            need(shutil.which(name),f"install {name}")
+        filters=run(["ffmpeg","-hide_banner","-filters"]).stdout
+        print("Optional burned captions:", " subtitles " in filters)
+        return
+    root=a.project.resolve()
+    need(root!=ROOT and ROOT not in root.parents,"write episode files outside the installed skill")
+    if a.cmd=="new":
+        need(a.idea.strip() or a.template,"supply --idea or --template cinema")
+        need(not (a.template and a.cast_from),"select only one starter")
+        result=init(root,a)
+    else:
+        f=load(root/"film.json")
+        with lock(root):
+            if a.cmd=="plan":
+                result=plan(root,f)
+            elif a.cmd=="cut":
+                result=cut(root,f,a)
+            elif a.cmd=="review":
+                result=review(root,a)
+            else:
+                result=job(root,f,a)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+
+
+if __name__=="__main__":
+    try:
+        main()
+    except (OSError,ValueError,KeyError,TypeError,IndexError,AttributeError) as e:
+        sys.exit("AVD: "+str(e))

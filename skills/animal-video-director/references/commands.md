@@ -1,0 +1,79 @@
+# Working project and local commands
+
+## Environment
+
+Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. Check libass and fonts for burned captions. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For A1 add a C++17 compiler. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
+
+~~~sh
+AV=/absolute/path/to/animal-video-director
+P=/absolute/path/to/new-episode
+python3 "$AV/scripts/avd.py" doctor
+python3 "$AV/scripts/avd.py" new "$P" --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
+~~~
+
+Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits.
+
+~~~sh
+python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
+~~~
+
+## Direct a new episode
+
+Edit the newly created film.json yourself. The initialized record is deliberately blank for a fresh brief. The agent authors the episode. Do not ask the user to supply JSON. See cinema.json for the complete five-take case. This minimal self-contained silent shot shows the input contract.
+
+~~~json
+{
+  "brief": "The dog returns a discarded alarm",
+  "title": "Snooze", "mode": "preview", "style": "B2",
+  "ratio": "9:16", "fps": 24, "sound": "silent",
+  "world": "Dawn. Put the bed above the floor mat, two stacked depth planes. Cool diffuse light.",
+  "cast": {"D1": "Small shiba, white throat, indigo collar. Leads with the left ear."},
+  "takes": {
+    "C01": {
+      "cast": ["D1"], "seconds": 4,
+      "prompt": "A red alarm rolls from the bed onto the mat. The dog catches its strap between the teeth, lifts it clear and puts it back on the pillow. Low static camera. Hold the reaction."
+    }
+  },
+  "shots": [
+    {"id":"S01","take":"C01","src":[0,1.5],"before":"Clock slipping","action":"Dog intercepts it","after":"Strap taut","check":"No jaw clipping"},
+    {"id":"S02","take":"C01","src":[1.5,4],"before":"Dog has strap","action":"Lift and release","after":"Clock back on pillow","check":"Pillow compresses after contact"}
+  ],
+  "tracks": [], "captions": []
+}
+~~~
+
+- Use relative local paths inside P. Keep IDs alphanumeric with optional underscores or hyphens. Intervals are seconds, start inclusive, end exclusive. Prefer exact frame multiples. Output times are derived from shot order. Never edit edit.json as the source of truth.
+- Run plan to write board.md, edit.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.
+- Use status after any interruption. Recheck flagged sources and regenerate only if needed. To import a replacement, add --replace. The previous file stays in takes. If a prompt has changed, review any existing take for relevance before re-ingesting it. Never count previously rejected footage as paid again.
+
+~~~sh
+python3 "$AV/scripts/avd.py" plan "$P"
+python3 "$AV/scripts/avd.py" status "$P"
+python3 "$AV/scripts/avd.py" ingest "$P" C01 "$P/assets/action.mp4"
+python3 "$AV/scripts/avd.py" cut "$P" proof01 --preview S01:S02
+python3 "$AV/scripts/avd.py" review "$P" proof01 --at 1.5
+~~~
+
+## Compose audio and finish
+
+For a mix, put files in audio/ and change sound to mix. Source-video sound is deliberately discarded. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
+
+~~~json
+{"role":"foley","file":"audio/contact.wav","at":8,"in":0.1,"seconds":0.42,"db":-3}
+~~~
+
+Use non-overlapping captions like the following. Each export clips and remaps caption and audio ranges. A captioned master is optional. Check the actual font with fc-match and sample a frame containing every needed writing system. Leave out captions if the film has no language or text.
+
+~~~json
+{"start":0.35,"end":1.6,"text":"谁又把闹钟捡回来了"}
+~~~
+
+After approval set mode to auto in film.json. Use a new version name for every export. Omit --burn when there are no captions. Use --mute for an explicitly silent review. Every export includes a cover, contact sheet, timeline, film snapshot and review report. The master is clean.mp4, with optional captions.srt and captioned.mp4. The preview file is preview.mp4.
+
+~~~sh
+python3 "$AV/scripts/avd.py" cut "$P" v01 --cover 1.25 --hd
+python3 "$AV/scripts/avd.py" cut "$P" v02 --burn --font "Noto Sans CJK SC"
+python3 "$AV/scripts/avd.py" review "$P" v02 --captioned --at 0.8
+~~~
+
+On a long project build and review smaller chapter masters, then assemble those in a separate parent project. Keep neutral audio stems and frame-accurate chapter handles. The final file may need lower compression than an early preview. B4 uses nearest-neighbour resizing. For its default 384×216 grid prefer --hd.

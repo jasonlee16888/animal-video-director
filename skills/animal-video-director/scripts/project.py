@@ -1,0 +1,263 @@
+"""Project records. All time values are seconds, all paths inside a project are relative."""
+import hashlib
+import json
+import math
+import os
+from contextlib import contextmanager
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import tempfile
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parents[1]
+STYLES = ("A1", "B2", "B4")
+FORMATS = {"16:9": (1280, 720), "9:16": (720, 1280)}
+MODES = ("plan", "preview", "auto")
+
+
+def need(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as inp:
+        for block in iter(lambda: inp.read(2**20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as tmp:
+        tmp.write(text)
+    os.replace(tmp.name, path)
+
+
+def dump(path, data):
+    write(path, json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def local(root, path):
+    need(isinstance(path, str) and not Path(path).is_absolute(), "use project-relative paths")
+    resolved = (root / path).resolve()
+    need(root in resolved.parents, "path escapes project")
+    return resolved
+
+
+def ident(s):
+    need(isinstance(s, str) and re.fullmatch("[A-Za-z0-9][A-Za-z0-9_-]{0,55}", s),
+         f"invalid ID: {s}")
+    return s
+
+
+def number(n, label="time"):
+    need(type(n) in (int, float) and math.isfinite(n) and n >= 0, f"invalid {label}")
+    return n
+
+
+def run(args, cwd=None):
+    r = sp.run(list(map(str,args)), stdin=sp.DEVNULL, stdout=sp.PIPE,
+               stderr=sp.PIPE, encoding="utf-8", errors="replace", cwd=cwd)
+    if r.returncode:
+        raise ValueError(f"{args[0]} failed\n{r.stderr[-2400:]}")
+    return r
+
+
+def probe(path, kind):
+    need(path.is_file(), f"missing {path.name}")
+    data = json.loads(run(["ffprobe", "-v", "error", "-protocol_whitelist", "file,pipe",
+                           "-show_streams", "-show_format", "-of", "json", path]).stdout)
+    stream = next((s for s in data["streams"] if s["codec_type"] == kind
+                   and not s.get("disposition", {}).get("attached_pic", 0)), None)
+    need(stream, f"{path.name} lacks {kind}")
+    duration = float(stream.get("duration") or data["format"]["duration"])
+    need(math.isfinite(duration) and duration > 0, "unknown duration")
+    return stream, duration
+
+
+def init(root, a):
+    need(not root.exists() or not any(root.iterdir()), "choose a new or empty project folder")
+    root.mkdir(exist_ok=True, parents=True)
+    for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
+        (root/folder).mkdir()
+    if a.template:
+        sheet = load(ROOT / "references" / "cinema.json")
+        if a.ratio:
+            need(a.ratio == sheet["ratio"], "the cinema shot plan is composed for 9:16")
+    else:
+        sheet = dict(title=a.idea, style=a.style, ratio=a.ratio or "9:16", fps=24,
+                     cast={}, world="", shots=[], takes={}, tracks=[], captions=[])
+        if a.cast_from:
+            prior = load(Path(a.cast_from)/"film.json")
+            sheet.update(cast=prior["cast"], world=prior["world"])
+    sheet.update(mode=a.mode, sound=a.sound, brief=a.idea or sheet["title"])
+    dump(root/"film.json", sheet)
+    dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
+    write(root/"sources.md", "# Sources, permissions and adaptation boundaries\n")
+    write(root/"cast"/"episode.md", "# Scene, prop state, character knowledge and last pose\n")
+    return {"created":str(root), "style":sheet["style"], "mode":a.mode}
+
+
+def validate(f):
+    need(f["style"] in STYLES and f["mode"] in MODES, "invalid style or mode")
+    need(f["ratio"] in FORMATS and f["fps"] in (24,25,30,48,50,60), "ratio/fps unsupported")
+    need(f["sound"] in ("silent","mix"), "sound must be silent or mix")
+    need(f["shots"] and f["takes"] and f["cast"] and f["world"].strip(), "fill cast/world/takes/shots first")
+    for actor, info in f["cast"].items():
+        ident(actor)
+        need(info.strip(), "empty cast entry")
+    for key, take in f["takes"].items():
+        ident(key)
+        need(number(take["seconds"]) > 0 and take["prompt"].strip(), f"missing action for {key}")
+        need(take["cast"] and all(i in f["cast"] for i in take["cast"]), f"unknown cast in {key}")
+    timeline = []
+    ids = set()
+    total = 0
+    for s in f["shots"]:
+        i = ident(s["id"])
+        need(i not in ids, "duplicate shot "+i)
+        ids.add(i)
+        t = f["takes"][s["take"]]
+        a,b = map(number, s["src"])
+        need(a < b <= t["seconds"]+.00001, "source trim out of bounds "+i)
+        frames = round((b-a)*f["fps"])
+        need(frames >= 1, "empty shot "+i)
+        need(all(s[x].strip() for x in ("before","action","after","check")), "missing beats "+i)
+        need(s["before"] != s["after"], "show a change of state in "+i)
+        timeline.append(dict(s, start=total/f["fps"], end=(total+frames)/f["fps"],frames=frames))
+        total += frames
+    for tr in f["tracks"]:
+        need(tr["role"] in ("voice","foley","room","score"), "unknown audio role")
+        need(-80 <= float(tr.get("db",0)) <= 12, "invalid gain")
+        at = number(tr["at"])
+        need(at < total/f["fps"] and number(tr["seconds"]) > 0 and
+             at+tr["seconds"] <= total/f["fps"]+.001, "track outside film")
+        number(tr.get("in",0))
+    prev = 0
+    for cap in f["captions"]:
+        need(prev <= number(cap["start"]) < number(cap["end"]) <= total/f["fps"]+.001 and cap["text"].strip(),
+             "invalid caption interval or overlap")
+        prev = cap["end"]
+    return timeline
+
+
+def prompt(f, key):
+    t = f["takes"][key]
+    cast = "\n".join(actor+" / "+f["cast"][actor] for actor in t["cast"])
+    return (f'{key} · {f["style"]} · {f["ratio"]} · {t["seconds"]}s · 1 take\n'
+            + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
+            + "No text, no logos, no embedded sound. Maintain anatomy, prop ownership and light direction.\n")
+
+
+def plan(root, f):
+    tl = validate(f)
+    for k in f["takes"]:
+        write(root/"prompts"/(k+".txt"), prompt(f,k))
+    dump(root/"edit.json",tl)
+    body = ["# "+f["title"], "", f'{f["style"]} / {f["ratio"]} / {tl[-1]["end"]:.2f} s',""]
+    for s in tl:
+        body.extend([f'## {s["id"]}   {s["start"]:.2f}–{s["end"]:.2f} s   /   {s["take"]}',"",
+                     s["before"]+" → "+s["action"]+" → "+s["after"],"",s["check"],""])
+    write(root/"board.md","\n".join(body))
+    return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
+            "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}
+
+
+@contextmanager
+def lock(root):
+    file = root/".avd-lock"
+    try:
+        file.touch(exist_ok=False)
+    except FileExistsError:
+        raise ValueError("Project locked. Check for another process and reconcile jobs before clearing the lock.")
+    try:
+        yield
+    finally:
+        file.unlink(missing_ok=True)
+
+
+def status(f,l):
+    spend = sum(j["credits"] for j in l["jobs"].values() if j["state"] != "void")
+    unknown = [i for i,j in l["jobs"].items() if j["state"] in ("held","submitted","uncertain")]
+    return dict(budget=l["budget"],occupied=spend,unresolved=unknown,
+                missing=[k for k in f["takes"] if k not in l["media"]],mode=f["mode"])
+
+
+def fingerprint(f, key):
+    return hashlib.sha256(prompt(f,key).encode()).hexdigest()
+
+
+def job(root, f, a):
+    l = load(root/"ledger.json")
+    info = status(f,l)
+    if a.cmd == "status":
+        info["recheck"] = [k for k,m in l["media"].items()
+            if k not in f["takes"] or fingerprint(f,k)!=m["plan"] or not local(root,m["path"]).exists()]
+        return info
+    if a.cmd == "budget":
+        need(number(a.amount,"budget") >= info["occupied"], "budget below occupied credits")
+        l["budget"] = a.amount
+    elif a.cmd == "hold":
+        validate(f)
+        need(f["mode"] != "plan", "planning mode cannot generate")
+        need(a.take in f["takes"] and ident(a.id) not in l["jobs"], "unknown take or duplicate job ID")
+        need(not info["unresolved"], "reconcile the in-flight job before another submission")
+        need(number(a.credits,"quote")+info["occupied"] <= l["budget"], "over budget")
+        need(a.take not in l["media"] or a.retake, "already imported, use --retake for an intentional retry")
+        l["jobs"][a.id] = dict(state="held",time=now(),take=a.take,credits=a.credits,
+                             model=a.model,plan=fingerprint(f,a.take),history=[])
+    elif a.cmd == "job":
+        j = l["jobs"][a.id]
+        valid = {"held":{"submitted","uncertain","void","spent"},
+                 "submitted":{"uncertain","spent","void"}, "uncertain":{"submitted","spent","void"}}
+        need(a.state in valid.get(j["state"],set()), "invalid transition")
+        need(a.note.strip(), "record task reference or billing evidence")
+        j["history"].append([now(),a.state,a.note])
+        j["state"] = a.state
+    elif a.cmd == "ingest":
+        validate(f)
+        t = f["takes"][a.take]
+        src = Path(a.file).resolve()
+        need(src.suffix.lower() in (".mp4",".mkv",".mov",".webm",".m4v"),"unsupported container")
+        s,d = probe(src,"video")
+        width,height = FORMATS[f["ratio"]]
+        need(abs((s["width"]/s["height"])/(width/height)-1)<.018, "recompose for the chosen aspect ratio")
+        need(d+.5/f["fps"] >= max((x["src"][1] for x in f["shots"] if x["take"]==a.take),default=0),
+             "source too short for planned trim")
+        run(["ffmpeg","-v","error","-xerror","-protocol_whitelist","file,pipe","-i",src,
+             "-map","0:v:0","-f","null","-"])
+        sha = digest(src)
+        for k,m in l["media"].items():
+            need(k==a.take or sha!=m["sha256"],"duplicate media, reuse the same take in shots")
+        if a.job:
+            j = l["jobs"][a.job]
+            need(j["take"]==a.take and j["state"] in ("submitted","uncertain","spent")
+                 and j["plan"]==fingerprint(f,a.take), "job or version mismatch")
+            j["state"] = "spent"
+            j["history"].append([now(),"received",sha])
+        old = l["media"].get(a.take)
+        if old and old["sha256"]!=sha:
+            need(a.replace,"use --replace to archive the previous version")
+            l.setdefault("previous",[]).append([a.take,old])
+        rel = "takes/"+a.take+"-"+sha[:16]+src.suffix.lower()
+        dst = local(root,rel)
+        if not dst.exists():
+            shutil.copyfile(src,dst)
+        need(digest(dst)==sha,"media integrity error")
+        l["media"][a.take] = dict(path=rel,sha256=sha,plan=fingerprint(f,a.take),
+                                 job=a.job,seconds=d,width=s["width"],height=s["height"])
+    dump(root/"ledger.json",l)
+    return status(f,l)
