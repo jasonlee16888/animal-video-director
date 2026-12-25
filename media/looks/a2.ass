@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Story,Noto Sans CJK SC,50,&HF1F8FF,&H000000FF,&H332517,&H24190D,-1,0,0,0,100,100,0,0,1,3.2,1.75,2,24,24,247,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.62,0:00:02.40,Story,,0,0,247,,{\an2\fs47\fad(40,45)}那个……
+Dialogue: 0,0:00:02.52,0:00:03.74,Story,,0,0,247,,{\an2\fs47\fad(40,45)}我来{\c&HB8A5FF&}退货{\c&HF1F8FF&}的。
