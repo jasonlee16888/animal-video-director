@@ -130,7 +130,7 @@
 <sub>救生圈还没到，方糖快化了。</sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><img src="media/duet/dragon.jpg" alt="小白龙抬头看金色烟花在夜空散开" width="100%"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><img src="media/duet/dragon-gold-b959ce04.jpg" alt="小白龙抬头看金色烟花在夜空散开" width="100%"></a><br>
 <b>A6 · 史诗奇幻电影</b><br>
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4">▶ 一不小心放了场烟花</a><br>
 <sub>小白龙打了个喷嚏，整座城都醒了。</sub>
@@ -206,7 +206,7 @@
 
 > 小白龙在屋顶打了个喷嚏。一颗火星蹿出去，砰的一声，照亮了半边天。
 
-[![小白龙打喷嚏，金色火星在夜空散开，城里升起红色烟花](media/duet/dragon-scenes.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
+[![小白龙打喷嚏，金色火星在夜空散开，城里升起红色烟花](media/duet/dragon-skyline-294dbda6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
 
 金色的火星慢慢落下去。小白龙刚一低头，城里就升起了三道亮光。
 
