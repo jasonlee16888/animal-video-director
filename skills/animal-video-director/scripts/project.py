@@ -96,6 +96,12 @@ def init(root, a):
     if a.template:
         need(a.template in ("cinema","flow-test"),"unknown storyboard")
         sheet = load(ROOT / "references" / (a.template+".json"))
+        if a.template=="flow-test":
+            name="flow-seat-first.jpg"
+            shutil.copyfile(ROOT/"examples"/"a1"/name,root/"assets"/name)
+            sheet["takes"]["C01"]["first_frame"]="assets/"+name
+        if a.template=="cinema":
+            sheet["pilot"]="C02"
         if a.ratio:
             need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
     else:
@@ -138,6 +144,9 @@ def validate(f):
         need(frames >= 1, "empty shot "+i)
         need(all(s[x].strip() for x in ("before","action","after","check")), "missing beats "+i)
         need(s["before"] != s["after"], "show a change of state in "+i)
+        if "punch" in s:
+            z,x,y=map(number,s["punch"])
+            need(1 <= z <= 2 and x <= 1 and y <= 1, "punch expects [zoom 1..2, left 0..1, top 0..1]")
         timeline.append(dict(s, start=total/f["fps"], end=(total+frames)/f["fps"],frames=frames))
         total += frames
     for tr in f["tracks"]:
@@ -200,12 +209,18 @@ def lock(root):
 def status(f,l):
     spend = sum(j["credits"] for j in l["jobs"].values() if j["state"] != "void")
     unknown = [i for i,j in l["jobs"].items() if j["state"] in ("held","submitted","uncertain")]
+    count=sum(j["state"]!="void" for j in l["jobs"].values())
     return dict(budget=l["budget"],occupied=spend,unresolved=unknown,
+                generations=count,max_generations=l.get("max_generations"),
                 missing=[k for k in f["takes"] if k not in l["media"]],mode=f["mode"])
 
 
 def fingerprint(f, key):
-    return hashlib.sha256(prompt(f,key).encode()).hexdigest()
+    t = f["takes"][key]
+    data = prompt(f,key)
+    if "first_frame" in t or "resolution" in t:
+        data += json.dumps([t.get("first_frame"),t.get("resolution")])
+    return hashlib.sha256(data.encode()).hexdigest()
 
 
 def job(root, f, a):
@@ -217,12 +232,17 @@ def job(root, f, a):
         return info
     if a.cmd == "budget":
         need(number(a.amount,"budget") >= info["occupied"], "budget below occupied credits")
+        if a.max_generations is not None:
+            need(a.max_generations >= info["generations"], "generation cap below committed count")
+            l["max_generations"]=a.max_generations
         l["budget"] = a.amount
     elif a.cmd == "hold":
         validate(f)
         need(f["mode"] != "plan", "planning mode cannot generate")
         need(a.take in f["takes"] and ident(a.id) not in l["jobs"], "unknown take or duplicate job ID")
         need(not info["unresolved"], "reconcile the in-flight job before another submission")
+        need(info["max_generations"] is None or info["generations"] < info["max_generations"],
+             "generation limit reached")
         need(number(a.credits,"quote")+info["occupied"] <= l["budget"], "over budget")
         need(a.take not in l["media"] or a.retake, "already imported, use --retake for an intentional retry")
         l["jobs"][a.id] = dict(state="held",time=now(),take=a.take,credits=a.credits,
@@ -239,7 +259,13 @@ def job(root, f, a):
         validate(f)
         t = f["takes"][a.take]
         src = Path(a.file).resolve()
-        need(src.suffix.lower() in (".mp4",".mkv",".mov",".webm",".m4v"),"unsupported container")
+        suffix = src.suffix.lower()
+        if not suffix:
+            # Some supported browser downloads use a bare UUID.
+            with src.open("rb") as inp:
+                need(inp.read(12)[4:8]==b"ftyp", "expected an MP4 file")
+            suffix = ".mp4"
+        need(suffix in (".mp4",".mkv",".mov",".webm",".m4v"),"unsupported container")
         s,d = probe(src,"video")
         width,height = FORMATS[f["ratio"]]
         need(abs((s["width"]/s["height"])/(width/height)-1)<.018, "recompose for the chosen aspect ratio")
@@ -260,7 +286,7 @@ def job(root, f, a):
         if old and old["sha256"]!=sha:
             need(a.replace,"use --replace to archive the previous version")
             l.setdefault("previous",[]).append([a.take,old])
-        rel = "takes/"+a.take+"-"+sha[:16]+src.suffix.lower()
+        rel = "takes/"+a.take+"-"+sha[:16]+suffix
         dst = local(root,rel)
         if not dst.exists():
             shutil.copyfile(src,dst)

@@ -12,6 +12,24 @@ Give a coding agent an idea. Watch the hardest shot first, then finish the short
 
 </div>
 
+## The Best Seat · One take, a different ending
+
+[![An outdoor movie, a wooden crate and one very unlucky rabbit](../media/flow-seat-preview.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4)
+
+[Watch the 8-second Mandarin cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) · [MP4](../media/flow-seat-zh.mp4) · [SRT](../media/flow-seat-zh.srt) · [ASS](../media/flow-seat-zh.ass)
+
+The white rabbit jumped down early. That gave the grey rabbit just enough time to say thanks. The team kept the unexpected move and changed the ending in post. The screen composite, Mandarin voice, subtitles, score and sound edit came after the Flow take.
+
+~~~text
+Use $animal-video-director and Google Flow to make an eight-second vertical short.
+A hamster holding a giant acorn sees the elevator overload light. It takes off its tiny hat.
+Check the quote first. Generate at most one video with a cap of 10 Flow credits.
+No automatic retakes. Watch what happens, edit the joke, then add a dry English
+voice-over, timed captions and foley. Deliver a captioned cut and a clean master.
+~~~
+
+Use a browser-capable agent with signed-in Flow, file transfer and audio tools. The [browser helper](../skills/animal-video-director/scripts/flow_browser.js) works with a compatible host tab. The [shoot guide](../skills/animal-video-director/references/flow.md) covers current pricing checks and recovery. The CLI handles media and accounting locally. To avoid spending, ask for a quote only or import footage you already have.
+
 <a id="films"></a>
 
 | A1 · Cinematic 3D | B2 · Illustrated animation | B4 · Pixel theatre |
@@ -135,7 +153,7 @@ python3 "$AV/scripts/dub.py" media/a1.mp4 ../my-dub --voice ../speech.wav
 - **A first test.** Use the [8-second Flow guide and opening frame](Flow.md) for a single landscape shot. Check the quote before generating. This is independent of the 32-second portrait board.
 
 - **Local animation.** The three examples run offline without video credits. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
-- **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. Live Google Flow submission has not been tested here. The CLI tracks approved costs and imports files without signing in or ordering generations.
+- **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. The earlier eight-second sample used one real generation. The new workflow was checked against the live composer and original download, with submission tested offline. No second paid take was ordered.
 - **A series.** Carry the established cast and world into the next episode with `new --cast-from`. Retain the approved character art and rebuild poses for the new story.
 - **A publishing kit.** Request a spoiler-free [cover frame](../media/acorn-cover.jpg), two titles, a short post and a pinned comment. For the hamster, try “The exact amount of food I mean when I say we’re out of snacks.” Publication requires a separate instruction.
 

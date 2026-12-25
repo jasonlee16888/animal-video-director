@@ -1,0 +1,18 @@
+# Match audio to the edited picture
+
+Use a mix project after watching the actual action and setting shot trims. Listen to each take. Keep embedded sound only if it is cleared, useful, and free of unwanted speech and music. Omit `--native-db` on a fresh edit to discard it. For a silent project skip this stage.
+
+Run `plan` after the last edit. For spoken caption cues, prepare one approved dry WAV per line in `voice-plan.json` order, starting at `001.wav`. Trim pre-roll and long tails on copies. Never put voice identifiers, continuation files or credentials in the episode.
+
+~~~sh
+python3 "$AV/scripts/avd.py" plan "$P"
+python3 "$AV/scripts/avd.py" conform "$P" --speech "$P/lines" --native-db -6 \
+  --score "$P/music.wav" --score-db -12
+python3 "$AV/scripts/avd.py" cut "$P" mix01 --require-voice --burn
+~~~
+
+- `--speech DIR` keeps each planned cue start and measures the WAV to set the cue end. Resolve timing collisions by revising the line or cut. Never accelerate dialogue to fit. Recheck pronunciation and caption legibility after export.
+- Use `--voice FILE` instead for a full-length, already aligned voice stem (50 ms tolerance). Time captions by listening, or leave them empty for a text-free cut. Omit both voice options for a wordless scene.
+- `--native-db N` takes the first audio stream from each ingested shot at the same source trim, in final shot order. Use only after ingesting all shots. Rerun after a recut. For selective restoration or shifted impacts, prepare an aligned `--foley FILE` or `--room FILE` instead. Avoid doubling the same sound.
+- `--room`, `--foley`, and `--score` accept local stems starting at film zero. Short beds stop naturally, longer ones trim to the film. Prepare fades and a deliberate music ending before import. Score gain defaults to −12 dB. The export mixer ducks the beds under speech.
+- Repeating a supplied option replaces only that managed group in `film.json`. Other groups and hand-placed tracks stay. To drop a group, remove its entries with the corresponding `avd_conform` value (voice, native, room, foley, score). Recheck picture, caption timing and mix whenever the edit changes. Keep all source media and internal records private.

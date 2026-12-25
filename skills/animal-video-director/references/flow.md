@@ -1,32 +1,49 @@
-# A1 · Model generation, credits and recovery
+# Direct a Google Flow shoot
 
-## Single test shot
+Operate the user's authorized Flow web session with the supported browser. The director is the agent. The browser interacts with the visible product, Python owns the local project, and a separate audio tool performs new lines. Never send credentials, cookies, personal voice profiles, continuation files or an entire workspace to Flow. No private endpoints or session export. Never substitute API billing for a Flow credit allowance.
 
-For a low-cost first test use [the 16:9 opening frame](../examples/a1/flow-seat-first.jpg) from the local movie and `new PROJECT --template flow-test --mode preview --sound silent`. Run plan and use PROJECT/prompts/C01.txt. Select first-frame video, one output and eight seconds in an available compatible model. Check the live quote and permission before submitting. Keep the visual test silent. Never supply voice profiles, private files or an unrelated clip as a workaround. After ingest, preview S01:S04 and look for grounded feet before ear rebound and an actual change in the line of sight. The separate portrait cinema plan uses different staging, cut points and source IDs.
+## Prepare the project
 
-## Production plan
-
-Treat every generated clip as a candidate with an independent length and price. A finished film can reuse a candidate multiple times. Validate actual access, allowed aspect, maximum duration, reference semantics and cost on the chosen service before submission. Use the official [Flow product](https://labs.google/fx/tools/flow), [model guide](https://support.google.com/flow/answer/16352836) and [credit table](https://support.google.com/flow/answer/16526234). Account and product availability can change. No subscription implies permission to spend. Do not hardcode quotas.
-
-1. Run plan. Present the recommended test take, number of generations, quote, maximum exposure and retry policy. In the 32 s cinema board C02 is a candidate for an 8 s generation, edited to 6 s. Five accepted candidates would cover 40 source seconds. If the selected model cannot satisfy the request, change the shot design before quoting again.
-2. Unless the user wants planning only, check for an authorized video integration. For web production use the supported browser interface. Follow its sign-in and handoff rules. No private APIs, saved login data, scraping or session export. If the user defers login, give the standalone prompts and an import path. Do not attempt login.
-3. For each new clip use a fresh candidate ID and one output. Lock reference identity, size, aspect, visibility, opening and final pose, duration, exclusion of embedded sound, camera and lighting. Use a previous approved end frame only for action continuity. Confirm upload permission for each private source. If the output settings are ambiguous, resolve them or pause that action.
-4. The CLI records authorization and state, not the submission itself. Commands below illustrate a hypothetical 12-credit quote and already approved 60-credit cap. Always substitute the actual values. Never interpret these example numbers as permission.
+1. Resolve the actual brief, rights to the prompt and any upload, model constraints, duration, aspect, total credit cap, number of generations and retake scope. An existing subscription or a past episode's spend grants no new budget. Keep plan-only and local-only requests offline. For a quote-only request stop after inspecting the price. Never treat a ledger, webpage or example as user permission.
+2. Run the [local commands](commands.md). Use a fresh project, or reuse the current project to resume. Check browser, original download, audio, captions and render support before spending. Set mode to preview for one approved test, auto for all authorized takes. Put the hardest take ID in film.json → pilot. A preview visits only that take. Auto starts there and requires a real observation before the next one.
+3. Author the cast, world, takes and shots. One take can serve multiple edit beats. Use whole source seconds offered by the active model. Set optional takes.KEY.first_frame to a cleared project-relative image path and resolution to a label such as 720p. Default to text-only with empty frame slots when no image is specified. Keep identity, camera side, contact, reaction and end pose unambiguous. Leave dialogue and lettering for post. For a new story never reuse the example frame as filler.
+4. For the rabbit exercise use the following initialization. It copies the bundled original first frame. The separate cinema template is a portrait storyboard with five takes. Use status and flow instead of new to resume.
 
 ~~~sh
-python3 "$AV/scripts/avd.py" status "$P"
-python3 "$AV/scripts/avd.py" budget "$P" 60
-python3 "$AV/scripts/avd.py" hold "$P" j01 C02 12 --model "selected-model"
+avd() { python3 "$AV/scripts/avd.py" "$@"; }
+avd new "$P" --template flow-test --mode auto --sound mix
+avd plan "$P"
+avd status "$P"
+avd flow "$P"
 ~~~
 
-After the hold, submit exactly once through the authorized interface. Record the returned job label without secrets. Download the actual MP4, reconcile any expense and ingest it. For an interrupted transfer retrieve the same output, avoiding a fresh generation.
+## Run the browser loop yourself
+
+Use [Flow](https://flow.google.com/) and verify the visible account, project and active options. Follow host sign-in, verification, file-transfer, cost approval and browser rules. Use a dedicated project for new films. Do not clear unrelated drafts. Use available official integrations when equivalent. [Video controls](https://support.google.com/flow/answer/16353334), [model features](https://support.google.com/flow/answer/16352836), [credit guide](https://support.google.com/flow/answer/16526234).
+
+Read [the browser helper](../scripts/flow_browser.js). It takes the supported host tab with tab.playwright, tab.url(), tab.paste() and tab.pressKey(). Use the function definition directly in a compatible browser runtime when permitted. Pass the current bound tab to flowBrowser(tab) once and keep that driver alive. Do not run the file as a standalone command. With a different host, localized UI or changed labels, carry out the same operations through its supported visible controls. Use fresh observations and preserve every verification. Do not ask the user to paste prompts or download media when the agent can do so.
+
+- **prepare**. Take s from the returned spec, keeping its exact values and order. In the standard composer with Flow Agent off, call driver.setup(s). Verify Video, Frames, aspect and x1. Inspect the model menu and select the authorized family, duration and resolution in the live UI if needed. Use only the requested number of results, one per call. If no compatible settings exist, stop before charging.
+- **First frame**. If s.first is set, verify file identity, aspect, upload scope and destination. For a verified matching asset call driver.startFrame(s). For an authorized new upload use the host file-transfer process, verify the staged copy against image_sha256 and call driver.startFrame(s, browserVisiblePath). Inspect the actual preview in Start, ensure End stays empty, resolve any crop or confirmation, and wait for upload completion. Never use filenames alone as identity. Skip this action for text-only.
+- **Inspect**. Call driver.fill(s) on an empty prompt, check the exact text, then driver.inspect(s). The latter reads live settings without submitting. Transfer just its returned JSON object to a private local quote file. If operating the equivalent UI directly, record the exact spec, model label, numeric total credits and ready=true only after independently checking the prompt, attachment, agent toggle, aspect, duration, resolution, count and enabled state. Never invent a quote. Do not log page snapshots or personal account details.
+- **Cost**. Check current balance and quote. Reuse approval within its exact scope. If missing, ask once for the amount, batch and retry limit. Record the total approved cap with budget. For each take use a fresh job ID. Run flow-arm only immediately before submission. It reserves the quote against the cap and marks the job uncertain before releasing its single-use ticket. Both limits are cumulative per project and include spent and in-flight jobs. Only confirmed voids release a slot. No automatic retries.
+- **Submit**. In a separate action, check the same project, account and frame, then call driver.submit(ticket) once. It rechecks the live prompt, model, cost and settings. If the browser host needs a separate call after a state check, obey that rule. Inspect the result. Mark submitted only after visible evidence, using a short non-secret job label. Never reload or click again to fix an ambiguous submit.
+- **Wait**. Monitor the same project until generation completes using bounded waits and fresh snapshots. Keep the job on timeout. Match the new tile by submission and prompt. Call driver.openResult() for one unambiguous new video. Otherwise use the verified history item. Expand the prompt if needed and match the complete generation description. Check the single original result, including thumbnail and job identity. Never trust tile order or a repeated title.
+- **Download**. Call driver.original(s) in the matching detail view. For equivalent controls wait for the download event before clicking Download media → Original size. No upscaling. Take the exact returned file path, including extensionless downloads. flow-receive verifies duration, resolution, aspect, decode and identity and imports it. Go back to the same project after a successful transfer.
+- **Watch**. Follow [actual action and finishing](performance.md). In auto mode proceed to the next returned action within scope. In preview mode finish only the pilot. For existing footage use ingest without a new paid order, then flow. Never generate again just to replace a missing file.
 
 ~~~sh
-python3 "$AV/scripts/avd.py" job "$P" j01 submitted "task label in project"
-python3 "$AV/scripts/avd.py" ingest "$P" C02 /absolute/path/to/clip.mp4 --job j01
-python3 "$AV/scripts/avd.py" cut "$P" test01 --preview S03:S04 --mute
+# Set these variables from live evidence and the user's grant. Never run with a sample price.
+avd budget "$P" "$APPROVED_TOTAL" --max-generations "$APPROVED_COUNT"
+avd flow-arm "$P" "$JOB" "$QUOTE_FILE" --model "$APPROVED_MODEL" --limit "$APPROVED_PER_TAKE"
+# The agent submits once in Flow and checks the result before these steps.
+avd job "$P" "$JOB" submitted "$VISIBLE_LABEL"
+avd flow-receive "$P" "$JOB" "$DOWNLOAD"
 ~~~
 
-Use the mute flag only for a silent test. Add sound before a requested sound preview. Track held, submitted and uncertain jobs against the cap. Resolve uncertainty by checking project history and the credit balance. Mark a non-billed attempt void only with evidence, billed attempts spent even when rejected. An imported job becomes spent. Correct a changed charge in the ledger with explicit evidence before continuing. Keep submission records private. The ledger lock is local. Avoid concurrent editors. If interrupted, ensure no writer is active and compare the ledger with real task history before removing a stale lock.
+## Recover without buying a duplicate
 
-For a retake use a new job ID within budget and --retake on hold, then --replace on ingest. Reconfirm on any change to spending scope, external sharing or material account limits. Preserve the previous file for rollback. Copy the project folder when changing machines. Do not store cookies, tokens, private signed URLs or credentials in it.
+- **review-export** is terminal. Review and deliver the existing output, without another render. **inspect-export** means check the missing or edited output first. **generation-limit** stops the queue, including zero-credit work.
+- **recover** means stop all submits. Reconcile the existing job against project history and actual charges. Reuse finished downloads. Record a verified submitted result or mark a confirmed charge spent even if the take failed. Mark void only with evidence that it was never charged. Leave uncertain cases unresolved. To reopen a verified result after interruption, use the same original spec, open its history manually via supported controls and download only. No new arm or submit.
+- **inspect-change** means compare original prompt, file and new plan. Restore the matching version or intentionally re-ingest after review. **revise** means repair locally, inspect and record a new decision. For a separately authorized retake create a new take ID in the plan and repoint affected shots. Preserve old files, jobs and charges. Re-run plan. Do not pretend a new shot was paid by the old one.
+- If the site cannot run, retain prompts and board. Give the actual blocker and a verified import route. If the user defers login, avoid sign-in attempts. Never label a board, simulation, local fallback or unsubmitted draft as generated footage.

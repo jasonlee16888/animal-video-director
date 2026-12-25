@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 from project import (ROOT,STYLES,FORMATS,MODES,init,load,lock,plan,job,need,run)
 from finish import cut,review
+import flow
 
 
 def parser():
@@ -31,6 +32,7 @@ def parser():
     sub("status","show media gaps, uncertain jobs and credit exposure")
     q=sub("budget","record an already approved credit cap")
     q.add_argument("amount",type=float)
+    q.add_argument("--max-generations", type=int, help="approved cumulative generation count for this project")
     q=sub("hold","reserve one externally quoted take before the agent submits it")
     q.add_argument("id")
     q.add_argument("take")
@@ -46,6 +48,26 @@ def parser():
     q.add_argument("file")
     q.add_argument("--job")
     q.add_argument("--replace",action="store_true")
+    flow.add_commands(sub)
+    def recordings(q):
+        dialogue=q.add_mutually_exclusive_group()
+        dialogue.add_argument("--speech",type=Path,metavar="DIR")
+        dialogue.add_argument("--voice",type=Path)
+        for role in ("room","foley","score"):
+            q.add_argument("--"+role,type=Path)
+        q.add_argument("--score-db",type=float,default=-12)
+        q.add_argument("--native-db",type=float)
+    recordings(sub("conform","fit speech, effects, score or reviewed native audio to the edit"))
+    q=sub("flow-finish","align audio, render watched footage, check both cuts and package the edit")
+    q.add_argument("version")
+    recordings(q)
+    q.add_argument("--wordless",action="store_true",help="allow mix with no voice")
+    captions=q.add_mutually_exclusive_group()
+    captions.add_argument("--captioned",action="store_true",help="require burned captions")
+    captions.add_argument("--sidecars",action="store_true",help="no burn-in")
+    q.add_argument("--hd",action="store_true")
+    q.add_argument("--cover",type=float)
+    q.add_argument("--font",default="Noto Sans CJK SC")
     q=sub("cut","render an immutable master or an isolated preview")
     q.add_argument("version")
     q.add_argument("--preview",metavar="FIRST[:LAST]")
@@ -92,6 +114,13 @@ def main():
         with lock(root):
             if a.cmd=="plan":
                 result=plan(root,f)
+            elif a.cmd=="flow-finish":
+                result=flow.finish(root,f,a)
+            elif a.cmd=="flow" or a.cmd.startswith("flow-"):
+                result=flow.process(root,f,a)
+            elif a.cmd=="conform":
+                from conform import conform
+                result=conform(root,f,a)
             elif a.cmd=="cut":
                 result=cut(root,f,a)
             elif a.cmd=="review":

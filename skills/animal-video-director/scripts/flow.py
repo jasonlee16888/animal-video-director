@@ -1,0 +1,198 @@
+"""Local side of a single-flight Flow shoot. The host controls the signed-in browser."""
+import re
+from argparse import Namespace
+from pathlib import Path
+from project import (digest, dump, fingerprint, ident, job, load, local, need, now,
+                     number, probe, prompt, status, validate)
+
+
+def add_commands(sub):
+    sub("flow", "get the next browser, recovery, review or finishing action")
+    p = sub("flow-arm", "reserve a verified quote once, just before the browser click")
+    p.add_argument("id")
+    p.add_argument("quote", type=Path, help="JSON returned by the live browser check")
+    p.add_argument("--model", required=True, help="authorized model displayed by Flow")
+    p.add_argument("--limit", required=True, type=float, help="approved maximum per take")
+    p = sub("flow-receive", "accept the original downloaded video, including extensionless files")
+    p.add_argument("id")
+    p.add_argument("file", type=Path)
+    p = sub("flow-watch", "record actual action and an editorial decision against this exact file")
+    p.add_argument("take")
+    p.add_argument("decision", choices=("keep","adapt","revise"))
+    p.add_argument("--at", type=float, required=True, help="observed contact or turn in source seconds")
+    p.add_argument("--picture", type=Path, help="optional timing-matched picture composite for this take")
+    p.add_argument("--note", required=True, help="visible result and planned edit")
+
+
+def order(f):
+    used = list(dict.fromkeys(s["take"] for s in f["shots"]))
+    first = f.get("pilot", used[0])
+    need(first in used, "pilot must be an edited take")
+    sequence = [first] + [k for k in used if k != first]
+    return sequence[:1] if f["mode"] == "preview" else sequence
+
+
+def package(root, f, key):
+    t = f["takes"][key]
+    image = t.get("first_frame")
+    spec = dict(take=key, prompt=" ".join(prompt(f,key).split()), seconds=t["seconds"],
+                ratio=f["ratio"], resolution=t.get("resolution","720p"), outputs=1, first=None)
+    if image:
+        path = local(root, image)
+        need(path.is_file() and path.suffix.lower() in (".jpg",".jpeg",".png",".webp"),
+             "check the start-frame file")
+        spec.update(first=path.name, image_sha256=digest(path))
+    return spec
+
+
+def next_step(root, f, ledger, render=False):
+    validate(f)
+    info = status(f,ledger)
+    if info["unresolved"]:
+        return dict(action="recover", jobs=info["unresolved"], allow_click=False)
+    if f["mode"] == "plan":
+        return dict(action="plan", allow_click=False)
+    for k in order(f):
+        m = ledger["media"].get(k)
+        if not m:
+            billed = [key for key,j in ledger["jobs"].items() if j["take"]==k and j["state"]=="spent"]
+            if billed:
+                return dict(action="recover", jobs=billed, allow_click=False)
+            if info["max_generations"] is not None and info["generations"] >= info["max_generations"]:
+                return dict(action="generation-limit", take=k, allow_click=False)
+            return dict(action="prepare", spec=package(root,f,k), allow_click=False,
+                        remaining=info["budget"]-info["occupied"])
+        src = local(root,m["path"])
+        if (m["plan"] != fingerprint(f,k) or not src.is_file() or digest(src)!=m["sha256"]):
+            return dict(action="inspect-change",take=k,allow_click=False)
+        review = m.get("observed",{})
+        if review.get("sha256")!=m["sha256"]:
+            return dict(action="watch", take=k, file=str(src), seconds=m["seconds"],
+                        checks=[s["check"] for s in f["shots"] if s["take"]==k],allow_click=False)
+        if review["decision"]=="revise":
+            return dict(action="revise",take=k,note=review["note"],allow_click=False)
+    last = ledger.get("flow_export")
+    if last and not render:
+        directory = local(root,"exports/"+ident(last["version"]))
+        if (directory/"film.json").is_file() and load(directory/"film.json")==f and last["media"]==sources(f,ledger):
+            for name, sha in last["files"].items():
+                path=local(directory,name)
+                if not path.is_file() or digest(path)!=sha:
+                    return dict(action="inspect-export", path=str(path), allow_click=False)
+            return dict(action="review-export", directory=str(directory), allow_click=False)
+    return dict(action="finish-preview" if f["mode"]=="preview" else "finish",
+                takes=order(f), allow_click=False)
+
+
+def sources(f, ledger):
+    return {key:[m["sha256"],m.get("picture",{}).get("sha256")]
+            for key,m in ledger["media"].items() if key in order(f)}
+
+
+def process(root, f, a):
+    ledger = load(root/"ledger.json")
+    if a.cmd=="flow":
+        return next_step(root,f,ledger)
+    if a.cmd=="flow-arm":
+        step = next_step(root,f,ledger)
+        need(step["action"]=="prepare","resolve the current step first: "+step["action"])
+        spec = step["spec"]
+        q = load(a.quote)
+        need(q["spec"]==spec and q["ready"] is True, "stale or incomplete composer check")
+        model = a.model.strip()
+        need(model and model==q["model"] and len(model)<=80 and not re.search(r'[:/\n]',model),
+             "model changed or invalid")
+        charge = number(q["credits"],"quoted credits")
+        need(charge<=number(a.limit,"per-take limit"), "quote exceeds approved per-take limit")
+        need(number(ledger["budget"],"approved budget") >= charge + status(f,ledger)["occupied"],
+             "over budget")
+        key = spec["take"]
+        # Persist before releasing the click instruction. A crash on either side is ambiguous.
+        job(root,f,Namespace(cmd="hold",id=a.id,take=key,credits=charge,model=model,retake=False))
+        job(root,f,Namespace(cmd="job",id=a.id,state="uncertain",note="Flow click reserved, verify history before resuming"))
+        return dict(action="submit-once", id=a.id, spec=spec, model=model, credits=charge)
+    if a.cmd=="flow-receive":
+        rec = ledger["jobs"][ident(a.id)]
+        key = rec["take"]
+        need(rec["state"] in ("submitted","uncertain","spent"), "confirm the submitted job")
+        prior = ledger["media"].get(key)
+        if prior:
+            need(prior["job"]==a.id and prior["sha256"]==digest(a.file),
+                 "take already exists, review the intended replacement")
+            return next_step(root,f,ledger)
+        stream,duration = probe(a.file.resolve(),"video")
+        need(abs(duration-f["takes"][key]["seconds"])<=max(.05,1/f["fps"]),
+             "unexpected download duration, check result and trim plan")
+        expected = f["takes"][key].get("resolution","720p")
+        need(str(min(stream["height"],stream["width"]))+"p" == expected,
+             "wrong downloaded resolution, choose Original size")
+        job(root,f,Namespace(cmd="ingest",take=key,file=a.file,job=a.id,replace=False))
+    elif a.cmd=="flow-watch":
+        key = ident(a.take)
+        m = ledger["media"][key]
+        need(m["plan"]==fingerprint(f,key) and digest(local(root,m["path"]))==m["sha256"],
+             "inspect changed source before reviewing")
+        need(number(a.at)<m["seconds"] and a.note.strip(), "give a source timestamp and an observation")
+        if a.picture:
+            import shutil
+            pic = a.picture.resolve()
+            stream, seconds = probe(pic,"video")
+            need(pic.suffix.lower()==".mp4" and (stream["width"],stream["height"])==(m["width"],m["height"])
+                 and abs(seconds-m["seconds"])<.51/f["fps"],"match source size and timing")
+            sha = digest(pic)
+            rel = "takes/"+key+"-picture-"+sha[:16]+".mp4"
+            dest = local(root,rel)
+            if not dest.exists():
+                shutil.copyfile(pic,dest)
+            need(digest(dest)==sha, "picture copy changed")
+            m["picture"] = dict(path=rel,sha256=sha)
+        m["observed"] = dict(decision=a.decision, at=a.at, note=a.note, sha256=m["sha256"], time=now())
+        dump(root/"ledger.json",ledger)
+    return next_step(root,f,load(root/"ledger.json"))
+
+
+def finish(root, f, a):
+    """Render only watched footage. Keep private project files out of the delivery kit."""
+    from finish import cut
+    from conform import conform
+    from project import plan
+    import tempfile
+    from zipfile import ZipFile, ZIP_DEFLATED
+    ledger = load(root/"ledger.json")
+    step = next_step(root, f, ledger, render=True)
+    need(step["action"] in ("finish","finish-preview"), "resolve Flow step: "+step["action"])
+    target = local(root, "exports/"+ident(a.version))
+    need(not target.exists(), "choose a fresh version name")
+    preview = f["mode"]=="preview"
+    shots = [s for s in f["shots"] if s["take"] in step["takes"]]
+    if preview:
+        start, end = [f["shots"].index(s) for s in (shots[0],shots[-1])]
+        need(end-start+1==len(shots), "select a contiguous pilot in film.json or cut an explicit range")
+    warnings = []
+    if not a.speech:
+        plan(root,f)
+    if any(getattr(a,k) is not None for k in ("native_db","voice","speech","score","foley","room")):
+        warnings = conform(root,f,a)["warnings"]
+        f = load(root/"film.json")
+    options = Namespace(version=a.version, preview=(shots[0]["id"]+":"+shots[-1]["id"]) if preview else None,
+        hd=a.hd, mute=False, require_voice=(f["sound"]=="mix" and not a.wordless),
+        burn=False if a.sidecars else (True if a.captioned else None), cover=a.cover, font=a.font)
+    result = cut(root,f,options)
+    result["audio_warnings"] = warnings
+    if "captioned" in result:
+        with tempfile.TemporaryDirectory(dir=target) as td:
+            archive = Path(td)/"edit-kit.zip"
+            with ZipFile(archive,"x",compression=ZIP_DEFLATED) as bundle:
+                for key in ("path","srt","ass"):
+                    file = Path(result[key])
+                    bundle.write(file,"clean"+file.suffix)
+            with ZipFile(archive) as bundle:
+                need(bundle.testzip() is None,"failed to verify edit kit")
+            archive.replace(target/archive.name)
+            result["kit"] = str(target/archive.name)
+    files = [Path(result[k]) for k in ("path","captioned","srt","ass","kit") if k in result]
+    ledger["flow_export"] = dict(version=a.version, media=sources(f,ledger),
+                                 files={file.name:digest(file) for file in files})
+    dump(root/"ledger.json",ledger)
+    result["review"] = "check picture and listen to the export before delivery"
+    return result

@@ -4,15 +4,60 @@
 
 # Animal Video Director · 动物视频导演
 
-### 用动物拍一条关于内卷的短片。全片别提“内卷”。
-
-灰兔买了张电影票。不到十秒，它又为同一场电影掏了一次钱。
+### 灰兔等了一整场电影，只想看最后那几秒。
 
 **你给一句话，AI 助手负责选角、编剧、试拍、剪辑、角色配音、音效和字幕。**
 
-[看三部短片](#films)　·　[快速上手](#start)　·　[挑画风](#styles)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
+[看 Flow 实拍](#flow)　·　[三种画风](#films)　·　[快速上手](#start)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
 
 </div>
+
+<a id="flow"></a>
+
+## 同一张电影票，两个结局
+
+<table width="100%">
+<tr>
+<td width="57%" align="center">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4"><img src="media/flow-seat-preview.gif" width="100%" alt="两只兔子守着银幕等彩蛋，白兔跳上木箱，灰兔探头"></a>
+<br><b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4">▶ 打开声音看完这 8 秒</a></b>
+</td>
+<td width="43%">
+
+**《最佳观影位》彩蛋版**
+
+“嘘，彩蛋来了。”
+
+前排那只白兔，偏偏在这时跳上了木箱。
+
+**Google Flow · 720p · 24 fps**<br>
+普通话配音、同步字幕、原创配乐
+
+[下载 MP4](media/flow-seat-zh.mp4)　·　[看首帧](skills/animal-video-director/examples/a1/flow-seat-first.jpg)　·　[镜头拆解](docs/Flow.md#cut)
+
+</td>
+</tr>
+</table>
+
+这条片只在 Flow 里生成了一次。白兔没有按剧本一直站在木箱上，它自己跳了下来。剪辑时，我们把它跳下来的那一刻留给灰兔说“谢了啊”。笑点藏在后面两秒。
+
+### 让导演自动拍一条
+
+把这段发给[装好 Skill](#start) 并能操作浏览器的助手。预算数字可以自己改。
+
+~~~text
+用 $animal-video-director 和 Google Flow 拍一条 8 秒竖屏动画。
+一只仓鼠抱着最后一颗坚果去坐电梯，电梯提示超重。
+它犹豫半天，摘下了自己的小帽子。
+这条只允许生成 1 次，最多 10 点，超出就停下，不自动重拍。
+看完实际动作再写一句中文独白，配同步字幕、音效和原创配乐，直接给我成片。
+~~~
+
+**想先看价格**，把预算那句换成“只查这条片的实际报价，先别提交”。**已经有素材**，直接说“用这条视频做后期，别再花点数”。
+
+需要已登录的 Flow 网页、能够上传和下载的浏览器助手，以及可用的配音工具或录音。助手会核对模型与费用，按授权提交，取回原片，看动作改戏，再混音和导出。命令行负责本地工作，不保管 Google 登录信息。
+
+[查看完整流程和实测范围](docs/Flow.md)　·　[查看浏览器操作代码](skills/animal-video-director/scripts/flow_browser.js)　·　[断点恢复](skills/animal-video-director/references/flow.md)
 
 <a id="films"></a>
 
@@ -26,7 +71,7 @@
 
 <div align="center">
 
-**点动图看完整有声片**　·　[用 Google Flow 试拍 8 秒](docs/Flow.md)　·　[下载视频和中英字幕](#downloads)　·　[查看制作源码](skills/animal-video-director/examples)
+**点动图看完整有声片**　·　[自动拍一条 Flow 短片](#flow)　·　[下载视频和中英字幕](#downloads)　·　[查看制作源码](skills/animal-video-director/examples)
 
 </div>
 
@@ -310,10 +355,11 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 
 <a id="downloads"></a>
 
-### 片库与双语字幕
+### 片库与可编辑字幕
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
+| 最佳观影位 · Flow 彩蛋版 · 8 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) | [MP4](media/flow-seat-zh.mp4) | [中文 SRT](media/flow-seat-zh.srt) · [样式 ASS](media/flow-seat-zh.ass) |
 | 最佳观影位 · 10 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) |
 | 再存一颗 · 20 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) |
 | 第一只刹车的企鹅 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/en.srt) |
@@ -338,13 +384,13 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 | | 本地动画 | 视频模型 |
 |---|---|---|
 | 适合 | 动作时机、物体接触、像素队列、固定角色续集 | 复杂镜头、自然材质、风格探索 |
-| 实际做法 | 由助手编排动作，运行三维、绘图或像素程序，再剪辑 | 拆成独立镜头，先试一条，确认后继续生成并导入 |
+| 实际做法 | 由助手编排动作，运行三维、绘图或像素程序，再剪辑 | 助手操作 Flow 网页，核价、逐条生成、下载原片，审片后再续拍 |
 | 费用和账号 | 仓库内三条样片能离线复现，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
 | 仓库提供 | 三部可播放样片、原始动画程序、分轨声音、双语字幕 | [32 秒竖屏分镜](skills/animal-video-director/references/cinema.json)、[模型拍摄和断点恢复](skills/animal-video-director/references/flow.md) |
 
-**[拿这张高清首帧去 Google Flow 试拍 8 秒](docs/Flow.md)**。用首帧生视频测试同一个动作，只生成一次，检查落地、耳朵回弹和遮挡。页面有可复制的提示词和导入方式。
+**[从首帧到 8 秒彩蛋版](docs/Flow.md)**。可以先看样片，再拿自己的故事试拍。选只看试拍时，导演只做最难的一个镜头。选自动成片时，导演会在授权范围内继续制作。
 
-**同一故事可以换拍法。** 首页的《最佳观影位》是 10 秒本地三维片。另一个 32 秒竖屏版本写了 5 段素材、10 个剪辑镜头和单独的字幕时间表。它多拍了一排兔子接连买箱子的过程，最后狐狸还推出了加高款。这个版本目前是分镜方案，尚未通过 Google Flow 实拍。
+**同一故事可以换拍法。** 片库里的《最佳观影位》原版是 10 秒本地三维片。另一个 32 秒竖屏版本写了 5 段素材、10 个剪辑镜头和单独的字幕时间表。它多拍了一排兔子接连买箱子的过程，最后狐狸还推出了加高款。这个版本目前是分镜方案，尚未通过 Google Flow 实拍。
 
 <a id="kit"></a>
 
@@ -433,9 +479,12 @@ python3 "$AV/scripts/avd.py" status ../cinema-plan
 python3 tests/workflow.py
 python3 tests/dubbing.py
 python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
+python3 tests/flow.py
+python3 tests/test_conform.py
+node tests/flow_browser.js
 ~~~
 
-第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。技术检查不能判断观众有没有笑，最终要看完整成片。
+第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。后三条分别检查生成任务的恢复、对白与原声对齐、网页操作的防重复提交逻辑。最后一条用 Node.js 和模拟页面，不访问账号。技术检查不能判断观众有没有笑，最终要看完整成片。
 
 [导演指令](skills/animal-video-director/SKILL.md) · [画风手册](skills/animal-video-director/references/styles.md) · [工程命令](skills/animal-video-director/references/commands.md) · [字幕制作](skills/animal-video-director/references/captions.md) · [成片复查](skills/animal-video-director/references/review.md)
 
@@ -459,7 +508,7 @@ python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
 
 **需要 Google AI Pro、API Key 或独立显卡吗？**
 
-复现三部样片无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。模型路线需另查可用权限与额度，脚本不会自动登录或扣费。
+复现三部样片无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。Flow 路线需要已登录的浏览器。助手只在本次授权的条数和点数范围内点生成。登录失效时先恢复登录，下载失败时先找原任务。
 
 **声音从哪里来？能加旁白吗？**
 

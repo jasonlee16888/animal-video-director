@@ -1,71 +1,101 @@
-# 用 Google Flow 试拍《最佳观影位》
+# 从一张首帧到 8 秒动物喜剧
 
-先拍一条 **8 秒、16:9、单镜头** 的动作测试。想看的是白兔的脚有没有踩实、耳朵能不能刚好挡住那艘船。两个角色、一只木箱，暂时别让狐狸进场。
+[回到首页](../README.md#flow) · [播放中文成片](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) · [下载 MP4](../media/flow-seat-zh.mp4) · [中文 SRT](../media/flow-seat-zh.srt) · [样式 ASS](../media/flow-seat-zh.ass)
 
-[打开 Google Flow](https://labs.google/fx/tools/flow) · [官方操作说明](https://support.google.com/flow/answer/16353334) · [支持的功能](https://support.google.com/flow/answer/16352836) · [额度说明](https://support.google.com/flow/answer/16526234)
+| 开拍前 | 拍完后 |
+|:---:|:---:|
+| [![露天影院，白兔还在木箱下](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)](../skills/animal-video-director/examples/a1/flow-seat-first.jpg) | [![白兔跃上木箱，挡住灰兔](../media/flow-seat-cover.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) |
+| 本地三维动画的第一帧 | Flow 镜头中白兔起跳落地的一刻 |
 
-## 1　用这张图做首帧
+## 把这几句话交给助手
 
-[![露天电影开场，白兔还在地上，银幕中有一艘帆船](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)
-
-[打开 1920 × 1080 首帧](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)，用文件页的下载按钮保存原图。这一帧来自本地三维样片，画面里没有字幕。不要上传带字视频或私人音色。
-
-## 2　让助手准备试拍
-
-~~~text
-用 $animal-video-director 试拍《最佳观影位》。调用 flow-test 分镜，
-使用 A1 示例里的 flow-seat-first.jpg 做首帧，横屏 16:9，8 秒，只要一个结果。
-先检查 Google Flow 网页里可用的模型和这次需要的点数，报给我，先不提交。
-~~~
-
-需要具备相应权限的 Google 账号、受支持的地区和可操作的浏览器。用网页手动做也可以。新建项目，选视频生成，把首帧放在起始帧位置。选择支持这些参数的模型，输出数设为 1，提交前核对界面上的费用。模型和报价以实际显示为准。
-
-### 网页里可直接复制的提示词
+### 只查价格
 
 ~~~text
-一镜到底，8 秒，16:9，按上传的首帧开场。傍晚的露天影院，暖黄灯串，绒毛三维动画。
-始终只有两只兔子。镜头越过左前景灰兔的肩膀。橙围巾白兔站在木箱右侧，银幕上有一艘白帆船。
-0–1.5 秒，先让观众看清帆船。灰兔专心看电影，白兔低头看看木箱。
-1.5–3 秒，白兔屈腿，向左前方跳上木箱。脚掌先落稳，长耳朵晚半拍弹起，恰好挡住帆船。
-3–6.5 秒，灰兔往左右各探一次头，镜头轻轻跟着它的视线移动。帆船在耳边只露出一瞬。
-6.5–8 秒，灰兔回正，耳朵慢慢垂下来。远处海面一直有细小的波光。
-保持两只兔子的毛色、围巾、体型和前后关系。木箱固定在原地，双脚不穿过箱面。
-全程不切镜头，不添角色，不加台词、文字、字幕或配乐。
+用 $animal-video-director 的 flow-test 分镜和配套首帧，
+在 Google Flow 里核对 16:9、8 秒、720p、单条视频的实时费用。
+只查价格，不生成。
 ~~~
 
-## 3　看清这三个动作，再决定要不要续拍
+### 一次授权，拍到成片
 
-| 暂停位置 | 看什么 | 哪些情况要重拍 |
+~~~text
+用 $animal-video-director 在 Google Flow 拍一条新的 8 秒露天影院短片。
+用 flow-test 自带的首帧，横屏。允许上传这张首帧。
+只生成一条，最多 10 点，不追加、不升清、不自动重拍。
+按实际动作改戏，给灰兔配普通话内心独白，保留停顿，加同步字幕和音效。
+直接给我带字幕成片和一个含无字幕版、SRT、ASS 的剪辑包。
+~~~
+
+数字是指令示例。请按自己能接受的点数和条数填写。模型、时长和实时费用以当前账号页面为准。想保留审核权，加一句“只给我看试拍，后面等我确认”。
+
+### 有片了，直接做后期
+
+~~~text
+用这条 MP4 做后期。不要再生成视频。
+先看角色实际在第几秒接触道具、转头、停顿，顺着这些动作重写笑点。
+保留能用的现场声，重新对齐对白和字幕，给我看成片。
+~~~
+
+## 助手会操作到哪一步
+
+| 阶段 | 助手做什么 | 什么时候会停 |
 |---|---|---|
-| 约 1 秒 | 帆船和木箱都能认出来 | 开场船就被挡住 |
-| 约 3 秒 | 脚先踩实，耳尖再回弹 | 箱子自己移动、脚悬空、船突然消失 |
-| 约 6 秒 | 灰兔歪头，观众短暂看到帆船 | 变成切镜、换角色、耳朵穿模 |
+| 选镜头 | 写角色、动作、前后状态和首帧要求，先试最容易穿帮的一镜 | 只要求分镜或报价 |
+| 网页试拍 | 在 Flow 标准视频创作框选择起始帧、比例、模型、时长、分辨率和单个输出，回读报价 | 未登录、上传未获允许、费用不明确、超出预算 |
+| 取回视频 | 等待原任务完成，匹配生成记录，选原始尺寸，校验文件、比例和时长 | 任务状态不明，先核对记录，不重复点击 |
+| 审片与改戏 | 看实拍，选保留、局部改剪或暂停重拍。全自动模式逐镜继续 | 人设变了、动作无法挽救、授权次数用完 |
+| 声音 | 按实际停顿录制对白、匹配字幕时间，拟音跟接触点对齐，人声出现时压低背景 | 缺少可用录音或配音工具时注明缺项 |
+| 交付 | 导出带字幕版、无字幕版、SRT、ASS 和剪辑包。抽帧、检查音轨，再完整观看 | 能解码不等于实际看过，未做的检查会单列 |
 
-通过后再做后半段和声音。将原始 MP4 下载到工程目录，或交给助手导入。先检查画面，再按新动作的位置放拟音和中文独白。原样片是 10 秒剪辑，声轨不能原封不动套到这 8 秒上。
+需要能操作网页、上传文件和取回下载的助手，已登录且可用的 [Google Flow](https://flow.google.com/)，以及本地 Python 3.9+、FFmpeg、ffprobe。烧字幕需要 libass 和中文字体。新配音和配乐还需要可用的声音工具，已有录音也能用。
 
-<details>
-<summary>在本地生成分镜和导入已下载的片段</summary>
+**自动操作由 AI 助手在当前会话里完成。** 网页辅助代码适配英文版标准创作框和受支持的浏览器标签页接口。界面语言或布局变动时，助手要根据当前页面重新核对。单独运行 Python 只能管理工程、账本和本地制作。无需把密码、登录凭证或私人音色写进仓库。
 
-从仓库根目录运行，换一个尚未使用的输出目录。
+<a id="cut"></a>
 
-~~~bash
+## 实拍拆解 · 这一条为什么没重拍
+
+第一版剧本写的是白兔一直站在箱子上，灰兔左右探头都看不到船。生成结果到了第 4.55 秒，白兔主动跳了下来。于是让灰兔先道谢，再揭晓它到底错过了什么。
+
+[![彩蛋版动态预览，点开播放有声成片](../media/flow-seat-preview.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4)
+
+| 时间 | 画面处理 | 灰兔说了什么 |
+|---|---|---|
+| 0.12–1.62 秒 | 先看清船和木箱 | 嘘，彩蛋来了 |
+| 2.40–4.10 秒 | 脚掌踩实后切近，让观众跟着探头 | 哎，哥们儿，往边上挪挪 |
+| 4.68–5.43 秒 | 白兔跳下，视线恢复 | 谢了啊 |
+| 6.39–7.65 秒 | 银幕换成片尾，台词停半拍，两对耳朵垂下来 | 谢早了 |
+
+银幕里的“全剧终”是这条片单独做的后期合成，字放在耳尖上方。换故事时由助手按新画面设计，通用命令不会自动给所有视频套同一个片尾。
+
+**实测范围**　这条横屏样片用了 1 次 Veo 3.1 Lite 生成，当次花费 10 点。升级时在已登录网页验证了首帧、文案、设置和报价，并重新下载了原片。新提交逻辑用了模拟网页测试，未再付费生成。复测时复用了原有画面合成和声音素材。32 秒竖屏版仍是分镜方案。
+
+## 本地开发和恢复任务
+
+在仓库根目录执行。下面三条命令可离线检查任务，不会花点数。
+
+~~~sh
 AV="$PWD/skills/animal-video-director"
-P="$PWD/../flow-seat-test"
-python3 "$AV/scripts/avd.py" new "$P" --template flow-test --mode preview --sound silent
-python3 "$AV/scripts/avd.py" plan "$P"
-python3 "$AV/scripts/avd.py" status "$P"
+P="$PWD/../flow-seat"
+avd() { python3 "$AV/scripts/avd.py" "$@"; }
+avd new "$P" --template flow-test --mode auto --sound mix
+avd plan "$P"
+avd flow "$P"
 ~~~
 
-打开 `prompts/C01.txt` 查看单镜提示词。若由助手发起计费生成，先按[生成记录说明](../skills/animal-video-director/references/flow.md)记录真实授权和报价。下面演示导入自行下载的 8 秒视频。
+需要实拍时，助手按[浏览器执行说明](../skills/animal-video-director/references/flow.md)完成核价和授权检查，再调用[网页辅助代码](../skills/animal-video-director/scripts/flow_browser.js)。`flow-arm` 会先占用对应额度，`flow-receive` 会导入同一条任务的原始下载。中断后回到原目录运行 `avd status "$P"` 和 `avd flow "$P"`。如果看到 `recover`，先从历史记录取回原任务。
 
-~~~bash
-python3 "$AV/scripts/avd.py" ingest "$P" C01 "$P/assets/flow-output.mp4"
-python3 "$AV/scripts/avd.py" cut "$P" test01 --preview S01:S04 --mute
-python3 "$AV/scripts/avd.py" review "$P" test01 --at 2.9
+已有视频可以跳过网页。将 `SOURCE` 设为自己的原片路径。按实际观片记录填写时点和备注，修改 film.json 中的镜头与台词后，再把录音放进 lines 目录，按 001.wav、002.wav 排列。
+
+~~~sh
+avd ingest "$P" C01 "$SOURCE"
+avd flow "$P"
+# 在实际看片后填写 TURN_SECONDS 和 OBSERVATION
+avd flow-watch "$P" C01 adapt --at "$TURN_SECONDS" --note "$OBSERVATION"
+avd plan "$P"
+# 以下使用已录好的对白和已对齐的拟音
+avd flow-finish "$P" v01 --speech "$P/lines" --foley "$P/impacts.wav" --captioned
 ~~~
 
-`exports/test01/preview.mp4` 是静音试拍。若生成结果时长不同，先按实际时间改分镜，保留完整动作。命令行不登录 Google、不代扣额度，也不直接调用视频 API。
-
-</details>
-
-[回到三部样片](../README.md#films)
+[实际动作与后期](../skills/animal-video-director/references/performance.md) · [分轨和原声选项](../skills/animal-video-director/references/conform.md) · [Google 官方视频说明](https://support.google.com/flow/answer/16353334) · [模型与功能](https://support.google.com/flow/answer/16352836) · [额度说明](https://support.google.com/flow/answer/16526234)

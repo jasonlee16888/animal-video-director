@@ -58,6 +58,9 @@ def cut(root, f, a):
         tl=tl[names.index(pair[0]):names.index(pair[-1])+1]
         need(tl, "preview range reversed")
     l = load(root/"ledger.json")
+    if f["sound"]=="mix" and not a.mute:
+        from conform import check_conform
+        check_conform(root,f,validate(f),l)
     fps = f["fps"]
     w,h=FORMATS[f["ratio"]]
     if a.hd:
@@ -76,17 +79,25 @@ def cut(root, f, a):
         need(k in l["media"],"missing source "+k)
         record=l["media"][k]
         need(record["plan"]==fingerprint(f,k), f"{k} production notes changed, inspect and re-ingest")
-        path=local(root,record["path"])
+        picture=record.get("picture",record)
+        path=local(root,picture["path"])
         if k not in checks:
-            need(digest(path)==record["sha256"],"source changed "+k)
+            need(digest(path)==picture["sha256"],"source changed "+k)
+            if "picture" in record:
+                need(digest(local(root,record["path"]))==record["sha256"],"source changed "+k)
+                checks[k+"/picture"]=picture["sha256"]
             checks[k]=record["sha256"]
         need(s["src"][1] <= record["seconds"]+.5/fps, "trim outside imported media")
         # Repeated inputs keep discontiguous trims independent. No input audio is mapped.
         sources.extend(["-protocol_whitelist","file,pipe","-i",path])
         method = "neighbor" if f["style"]=="B4" else "lanczos"
+        crop = ""
+        if "punch" in s:
+            z,x,y=s["punch"]
+            crop=f"crop=trunc(iw/{z}/2)*2:trunc(ih/{z}/2)*2:(iw-ow)*{x}:(ih-oh)*{y},"
         filters.append(f'[{i}:v:0]setpts=PTS-STARTPTS,trim=start={s["src"][0]},'
                        f'setpts=PTS-STARTPTS,fps={fps},trim=end_frame={s["frames"]},'
-                       f'scale={w}:{h}:flags={method},setsar=1,format=yuv420p,setpts=N/({fps}*TB)[v{i}]')
+                       f'{crop}scale={w}:{h}:flags={method},setsar=1,format=yuv420p,setpts=N/({fps}*TB)[v{i}]')
         video.append(f"[v{i}]")
     filters.append("".join(video)+f"concat=n={len(tl)}:v=1:a=0,settb=1/{fps},setpts=N[outv]")
     sound = f["sound"]=="mix" and not a.mute

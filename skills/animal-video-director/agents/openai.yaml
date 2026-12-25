@@ -1,4 +1,4 @@
 interface:
   display_name: "动物视频导演 · Animal Video Director"
-  short_description: "把一句话、文章或剧本拍成电影三维、彩色手绘或像素风动物短片"
-  default_prompt: "用 $animal-video-director 把内卷拍成一场兔子的露天电影，先试最难演的一幕。"
+  short_description: "用 Google Flow 或本地动画拍动物短片，按实际动作剪辑、配音和加字幕"
+  default_prompt: "用 $animal-video-director 拍两只兔子看露天电影的 8 秒喜剧。用 Google Flow，先核价，按实际动作剪辑，加中文配音和字幕。"

@@ -2,7 +2,7 @@
 
 ## Environment
 
-Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captioned export, use FFmpeg with the ass filter (libass) and install a matching font such as Noto Sans CJK SC. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For A1 add a C++17 compiler. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
+Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captioned export, use FFmpeg with the ass filter (libass) and install a matching font such as Noto Sans CJK SC. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For the local A1 renderer add a C++17 compiler. The [Google Flow route](flow.md) uses a browser-capable agent. Follow [the performance edit](performance.md) for flow-watch and flow-finish. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
 
 ~~~sh
 AV=/absolute/path/to/animal-video-director
@@ -56,7 +56,7 @@ python3 "$AV/scripts/avd.py" review "$P" proof01 --at 1.5
 
 ## Compose audio and finish
 
-For a spoken mix, use --require-voice during cut. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is deliberately discarded. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
+For a spoken mix, use --require-voice during cut. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is discarded by default. Use [conform](conform.md) to align approved recordings and optionally enable the reviewed native track. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
 
 ~~~json
 {"role":"foley","file":"audio/contact.wav","at":8,"in":0.1,"seconds":0.42,"db":-3}
