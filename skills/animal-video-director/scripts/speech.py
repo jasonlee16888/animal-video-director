@@ -33,7 +33,7 @@ def treatment(f):
         return "silent", "按静音要求处理。"
     if mode != "auto":
         return mode, "按指定的配音方式处理。"
-    if beat:
+    if beat and not (beat=="visual" and "story" in f):
         return BEATS[beat]
     # Keep established projects with aligned speech and no subtitles voiced.
     cues = [c for c in f["captions"] if c.get("spoken", True)]
@@ -42,13 +42,15 @@ def treatment(f):
         return "dialogue", "多个说话角色，分开录制后连起来听。"
     if cues or any(t["role"] == "voice" for t in f["tracks"]):
         return "inner", "保留已有单人台词或已对齐的人声。"
+    if "story" in f:
+        return "inner", "先写角色的心声，再按输入与实拍决定对白、解说或明确无声处理。"
     return "wordless", "没有待说的台词，保留环境和动作声。"
 
 
 def wants_beds(f):
     """An explicit visual decision survives an old voice stem in a recut."""
     return f.get("speech") == "wordless" or (
-        f.get("speech","auto") == "auto" and f.get("story_beat") == "visual")
+        "story" not in f and f.get("speech","auto") == "auto" and f.get("story_beat") == "visual")
 
 
 def spoken(f):

@@ -8,6 +8,16 @@
 |:---:|:---:|:---:|:---:|
 | [![浣熊叼着粉色甜甜圈，被手电照了个正着](../skills/animal-video-director/examples/looks/A2.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4) | [![小鼠蹲在茶匙上，用救生圈捞咖啡里的方糖](../skills/animal-video-director/examples/looks/A5.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4) | [![夕阳下，灰猫伸爪去接柴犬的红伞](../skills/animal-video-director/examples/looks/B1.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4) | [![悬崖边的小狐狸仰头，鲸鳍从云海里升起](../skills/animal-video-director/examples/looks/A6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4) |
 
+## 成片里的三个瞬间
+
+每一行都取自同一条竖屏视频，从左往右看。首页的横版封面为独立构图，这里可以对照原片。
+
+| 抓个正着 | 方糖救援队 |
+|---|---|
+| ![浣熊退回店里](../media/details/a2.jpg) | ![白鼠收绳](../media/details/a5.jpg) |
+| 伞往这边偏 | 最后一班云鲸 |
+| ![小猫走近柴犬](../media/details/b1.jpg) | ![狐狸接近鲸鳍](../media/details/a6.jpg) |
+
 ## 让角色先做一件事，再决定要不要说话
 
 ### 抓个正着

@@ -97,12 +97,14 @@ def init(root, a):
     pilot = getattr(a, "style_pilot", None)
     if pilot:
         need(not a.style or a.style == pilot, "style conflicts with the selected pilot")
-        need(not a.ratio or a.ratio == "9:16", "portrait pilot expects 9:16")
+        ratio = looks.LOOKS[pilot]["ratio"]
+        need(not a.ratio or a.ratio == ratio, f"pilot expects {ratio}, use --style and --idea for a new composition")
         need(not a.idea.strip(), "use --style with --idea for a custom story, or --style-pilot alone")
         sheet = looks.board(pilot)
         frames.append(f"{pilot}.jpg")
     elif a.template:
-        need(a.template in ("cinema","flow-test","overtime","five-minutes"),"unknown storyboard")
+        need(not a.idea.strip(), "use --story with --idea for a new brief, or --template alone")
+        need(a.template in ("cinema","flow-test","overtime","five-minutes","holiday"),"unknown storyboard")
         sheet = load(ROOT / "references" / (a.template+".json"))
         if a.ratio:
             need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
@@ -112,6 +114,10 @@ def init(root, a):
             sheet["takes"]["C01"]["first_frame"]="assets/"+name
         if a.template=="cinema":
             sheet["pilot"]="C02"
+        if a.template=="holiday":
+            world=sheet["world"]
+            series.preset(root,sheet)
+            sheet["world"]=world
         if a.template in ("overtime","five-minutes"):
             series.preset(root,sheet)
         if a.template=="overtime":
@@ -137,11 +143,18 @@ def init(root, a):
         sheet["story_beat"] = a.story_beat
     if getattr(a,"speech_mode",None):
         sheet["speech"] = a.speech_mode
+    if getattr(a,"story",False) and "story" not in sheet:
+        import story
+        sheet["story"]=story.scaffold()
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
     sources = "# Sources, permissions and adaptation boundaries\n"
+    if sheet.get("story",{}).get("source"):
+        src=sheet["story"]["source"]
+        sources += "\n"+"\n\n".join([src["title"],src.get("url",""),src["record"],src["invention"]])+"\n"
     if pilot:
-        sources += f"\nassets/{pilot}.jpg · original AI-generated portrait study for {sheet['title']}. Still image only.\n"
+        method = "local animation frame" if looks.LOOKS[pilot].get("renderer") else "AI-generated study"
+        sources += f"\nassets/{pilot}.jpg · original {ratio} {method} for {sheet['title']}. Still image only.\n"
     write(root/"sources.md", sources)
     write(root/"cast"/"episode.md", "# Scene, prop state, character knowledge and last pose\n")
     return {"created":str(root), "style":sheet["style"], "mode":a.mode}
@@ -247,9 +260,21 @@ def plan(root, f):
     dump(root/"sound-plan.json",sound)
     body.extend(["## 配音安排 · "+sound["mode"], "", sound["reason"], sound["direction"], ""])
     body.extend("- "+note for note in sound["checks"])
+    summary={"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
+             "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}
+    if "story" in f:
+        import story
+        report=story.assess(root,f,tl,write=True)
+        summary["story"]=report["state"]
+        summary["issues"]=report["issues"]
+        body.extend(["","## 剧本复核", "", f["brief"], ""])
+        body.extend(str(f["story"].get(k,"")) for k in ("goal","hook","payoff","sound"))
+        body.extend(["","## 分镜承接",""])
+        body.extend(f'- {edge.get("from")} → {edge.get("to")}  {edge.get("why")}'
+                    for edge in f["story"].get("links",[]))
+        body.extend(["", " ".join(report["issues"]+report["notes"])])
     write(root/"board.md","\n".join(body))
-    return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
-            "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}
+    return summary
 
 
 @contextmanager
@@ -299,6 +324,8 @@ def job(root, f, a):
         series.check(root,f)
         validate(f)
         need(f["mode"] != "plan", "planning mode cannot generate")
+        import story
+        story.require(root,f)
         need(a.take in f["takes"] and ident(a.id) not in l["jobs"], "unknown take or duplicate job ID")
         need(not info["unresolved"], "reconcile the in-flight job before another submission")
         need(info["max_generations"] is None or info["generations"] < info["max_generations"],

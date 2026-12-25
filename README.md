@@ -4,13 +4,120 @@
 
 # Animal Video Director · 动物视频导演
 
-### 17:59，电脑合上一半，老板发来一句“帮我跑一下数据”。
+### 给一句话、一篇文章或一段剧本，让动物来演。
 
-**给 AI 一个生活里的小尴尬，拍成一集动物短剧。选画风、拍分镜、配音和加字幕，下一集还能找回同一只仓鼠。**
+**12 种画风，12 条有声样片。导演从你的内容里选视角、写分镜，再把动作、配音和字幕剪到一起。**
 
-[看 24 秒成片](#overtime)　·　[拍下一集](#sequel)　·　[快速安装](#start)　·　[七种画风](#films)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[封面和文案](#kit)　·　[常见问题](#faq)
+[看 24 秒成片](#overtime)　·　[拍下一集](#sequel)　·　[快速安装](#start)　·　[12 种画风](#films)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[封面和文案](#kit)　·　[常见问题](#faq)
 
 </div>
+
+<a id="films"></a>
+
+## 12 种画风，点封面看完整样片
+
+先看《围巾分你一半》里，麻雀是怎么钻进毛线里的。再看《面团不服》，河马以为自己搞定了面团。同样是定格风格，一个动作让人心软，另一个动作让人笑出声。
+
+<table width="100%">
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4"><img src="media/gallery/a1.jpg" alt="两只兔子坐在木箱上看露天电影" width="100%"></a><br>
+<b>A1 · 电影三维</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4">▶ 最佳观影位</a><br>
+<sub>本地 · 16:9 · 10s · <a href="media/a1-voice-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4"><img src="media/gallery/a2.jpg" alt="浣熊叼着粉色甜甜圈被手电照住" width="100%"></a><br>
+<b>A2 · 超写实动物电影</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4">▶ 抓个正着</a><br>
+<sub>Flow · 9:16 · 8s · <a href="media/looks/a2.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4"><img src="media/gallery/a3.jpg" alt="雪地里红狐狸用围巾给麻雀搭了一个窝" width="100%"></a><br>
+<b>A3 · 羊毛毡定格动画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4">▶ 围巾分你一半</a><br>
+<sub>Flow · 16:9 · 8s · <a href="media/looks/a3.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4"><img src="media/gallery/a4.jpg" alt="戴厨师帽的河马俯身查看面团" width="100%"></a><br>
+<b>A4 · 黏土定格动画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4">▶ 面团不服</a><br>
+<sub>Flow · 16:9 · 8s · <a href="media/looks/a4.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><img src="media/gallery/a5.jpg" alt="茶匙上的小鼠试图救回咖啡里的方糖" width="100%"></a><br>
+<b>A5 · 微缩世界摄影</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4">▶ 方糖救援队</a><br>
+<sub>Flow · 9:16 · 8s · <a href="media/looks/a5.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4"><img src="media/gallery/a6.jpg" alt="红围巾狐狸站在山崖上向云鲸伸爪" width="100%"></a><br>
+<b>A6 · 史诗奇幻电影</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4">▶ 最后一班云鲸</a><br>
+<sub>Flow · 9:16 · 8s · <a href="media/looks/a6.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><img src="media/gallery/b1.jpg" alt="柴犬给灰色小猫撑伞" width="100%"></a><br>
+<b>B1 · 日系治愈动画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4">▶ 伞往这边偏</a><br>
+<sub>Flow · 9:16 · 8s · <a href="media/looks/b1.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4"><img src="media/gallery/b2.jpg" alt="仓鼠伸爪接住一颗橡果" width="100%"></a><br>
+<b>B2 · 彩色手绘</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4">▶ 再存一颗</a><br>
+<sub>本地 · 16:9 · 20s · <a href="media/b2-voice-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4"><img src="media/gallery/b3.jpg" alt="戴护目镜的蜜蜂迎着雏菊飞去" width="100%"></a><br>
+<b>B3 · 美式复古动画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4">▶ 花粉过敏</a><br>
+<sub>本地 · 16:9 · 8s · <a href="media/looks/b3.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4"><img src="media/gallery/b4.jpg" alt="红围巾企鹅在冰面上打喷嚏" width="100%"></a><br>
+<b>B4 · 像素剧场</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4">▶ 第一只刹车的企鹅</a><br>
+<sub>本地 · 16:9 · 20s · <a href="media/b4-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4"><img src="media/gallery/b5.jpg" alt="丹顶鹤和锦鲤之间溅起一滴墨" width="100%"></a><br>
+<b>B5 · 东方水墨动画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4">▶ 点水</a><br>
+<sub>Flow · 16:9 · 8s · <a href="media/looks/b5.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4"><img src="media/gallery/b6.jpg" alt="黑猫腾空扑向一个小黑点" width="100%"></a><br>
+<b>B6 · 极简黑白漫画</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4">▶ 鼻尖上的黑点</a><br>
+<sub>本地 · 16:9 · 8s · <a href="media/looks/b6.mp4">MP4</a></sub>
+</td>
+</tr>
+</table>
+
+**画幅和画风分开选。** 12 种都能新建横屏或竖屏分镜。这里的数字标注原片比例。4 张竖片封面按原来的角色和场景重新构图，点开保留竖屏原片。播放受限时可点 MP4 下载。
+
+[五条横屏新片的动作和声音](docs/Widescreen.md)　·　[四条竖屏片的首帧与实拍](docs/Portraits.md)　·　[最早三部本地动画](#local-films)　·　[安装](#start)
+
+### 从你给的内容开始
+
+可以发故事、历史材料、知识点、一张照片，甚至只指定一个动作。给了原稿就按原稿导演，指定台词、事实和结局都会保留。历史改编会单列有据可查的内容和为镜头新增的情节。画风只影响画面和表演，题材由你定。
+
+~~~text
+用 $animal-video-director 拍一只寄居蟹搬进了宇航员的头盔。
+横屏 16:9，12 秒，只听海水和壳碰到玻璃的声音。
+最后留在头盔映出的星空上。无字，无配音，先看分镜。
+~~~
+
+对于完整故事，开拍前先把片名、寓意和导演笔记拿掉，只留画面、台词和观众能听到的声音。看完能不能讲清发生了什么？有关键步骤需要猜，就回到那一镜修改。助手复述、自检和真实观众反馈分开记录。
+
+[分镜与盲读方法](skills/animal-video-director/references/story.md)　·　[40 秒年假分镜示例，未拍摄](skills/animal-video-director/references/holiday.json)
 
 <a id="overtime"></a>
 
@@ -41,52 +148,6 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 </td>
 </tr>
 </table>
-
-<a id="films"></a>
-
-## 七种画风，先挑一只想追下去的主角
-
-**点动图，开声音看完整的 8 秒。** 这四条竖屏短片各用一个 Google Flow 镜头，剪辑时按角色实际做出的动作决定要不要说话。
-
-<table width="100%">
-<tr>
-<td width="25%" align="center" valign="top">
-<b>A2 · 超写实动物电影</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4"><img src="media/looks/a2.gif" width="100%" alt="浣熊叼着粉色甜甜圈，被手电照了个正着"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4">▶ 抓个正着</a></b><br>
-一口没吃，能退吗<br><sub>普通话心声</sub><br><a href="media/looks/a2.mp4">MP4</a> · <a href="media/looks/a2.srt">SRT</a> · <a href="media/looks/a2.ass">ASS</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>A5 · 微缩世界摄影</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4"><img src="media/looks/a5.gif" width="100%" alt="小鼠蹲在茶匙上，用救生圈捞咖啡里的方糖"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4">▶ 方糖救援队</a></b><br>
-救援队只有一把茶匙<br><sub>普通话喊话</sub><br><a href="media/looks/a5.mp4">MP4</a> · <a href="media/looks/a5.srt">SRT</a> · <a href="media/looks/a5.ass">ASS</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>B1 · 日系治愈动画</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4"><img src="media/looks/b1.gif" width="100%" alt="夕阳下，灰猫伸爪去接柴犬的红伞"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4">▶ 伞往这边偏</a></b><br>
-它把伞让给了小猫<br><sub>雨声与电车</sub><br><a href="media/looks/b1.mp4">MP4</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>A6 · 史诗奇幻电影</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4"><img src="media/looks/a6.gif" width="100%" alt="悬崖边的小狐狸仰头，鲸鳍从云海里升起"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4">▶ 最后一班云鲸</a></b><br>
-末班车从云里游来<br><sub>配乐与水声</sub><br><a href="media/looks/a6.mp4">MP4</a>
-</td>
-</tr>
-</table>
-
-浣熊嘴里还叼着甜甜圈，先听它怎么给自己找借口。再看最后一条，狐狸伸出爪子后，试着听听蓝光亮起来的那一刻。
-
-[四张首帧和拍摄拆解](docs/Portraits.md)　·　[另外三种画风，电影三维、彩色手绘、像素剧场](#local-films)　·　[安装](#start)
-
-~~~text
-用 $animal-video-director 拍超写实动物喜剧《今天没开张》。
-海獭守着空空的摊位叹气，爪子底下却露出了三枚贝壳。
-等贝壳碰出声音，再让它在心里说一句。别让它张嘴。
-先看 8 秒竖屏分镜、台词和声音安排，暂不生成视频。
-~~~
 
 <a id="sequel"></a>
 
@@ -230,7 +291,7 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 
 <a id="styles"></a>
 
-## 三部本地动画，逐镜拆开看
+## 最早三部本地动画，逐镜拆开看
 
 | 想让观众注意什么 | 先试这一种 | 适合拍什么 |
 |---|---|---|
@@ -392,7 +453,7 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 
 《抓个正着》里，“那个……”和“我来退货的”是一口气说完的。字幕分两次出现，声音不用拆成两次录。《最后一班云鲸》拿掉了结尾的独白，留给水滴、风声和光圈。[听四条短片](#films)
 
-导演会先看动作，再选心声、对白、旁白或无对白。指定台词会保留。想听两版，可以直接说“保持同一段画面，再给我一版去掉人声的”。有独立分轨时，两版共用同一段画面，省去重拍。
+完整叙事短片默认配角色声音、同步字幕和现场声。试拍可以只听环境和动作，配音、字幕也能分别指定。指定台词会保留。想听两版，可以直接说“保持同一段画面，再给我一版去掉人声的”。有独立分轨时，两版共用同一段画面，省去重拍。
 
 **[听仓鼠反悔](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4)　·　[听灰兔吐槽](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4)　·　[对比没有人声的版本](#downloads)**
 
@@ -465,7 +526,7 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 
 ### 片库与可编辑字幕
 
-[四部竖屏短片及两组中文字幕](#films)　·　[首帧与分镜命令](docs/Portraits.md)
+[四部竖屏短片及两组中文字幕](docs/Portraits.md)　·　[首帧与分镜命令](docs/Portraits.md)
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
@@ -496,8 +557,8 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 |---|---|---|
 | 适合 | 动作时机、物体接触、像素队列、固定角色续集 | 复杂镜头、自然材质、风格探索 |
 | 实际做法 | 由助手编排动作，运行三维、绘图或像素程序，再剪辑 | 助手操作 Flow 网页，核价、逐条生成、下载原片，审片后再续拍 |
-| 费用和账号 | 三部本地动画能离线复现，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
-| 仓库提供 | 三部可播放样片、原始动画程序、分轨声音、双语字幕 | [32 秒竖屏分镜](skills/animal-video-director/references/cinema.json)、[模型拍摄和断点恢复](skills/animal-video-director/references/flow.md) |
+| 费用和账号 | 五部本地动画可离线渲染画面，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
+| 仓库提供 | 五套动画源码。最初三部还带分轨声音和双语字幕 | [32 秒竖屏分镜](skills/animal-video-director/references/cinema.json)、[模型拍摄和断点恢复](skills/animal-video-director/references/flow.md) |
 
 **[从首帧到 8 秒彩蛋版](docs/Flow.md)**。可以先看样片，再拿自己的故事试拍。选只看试拍时，导演只做最难的一个镜头。选自动成片时，导演会在授权范围内继续制作。
 
@@ -595,10 +656,14 @@ python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
 python3 tests/flow.py
 python3 tests/test_conform.py
 python3 tests/test_voice_cuts.py
+python3 tests/test_styles.py
+python3 tests/test_story.py
 node tests/flow_browser.js
 ~~~
 
-第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。接下来检查生成任务恢复、对白与原声对齐、四个试拍模板、两版画面一致性和片尾声音。最后一条用 Node.js 和模拟页面，不访问账号。技术检查不能判断观众有没有笑，最终要看完整成片。
+第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。接下来检查生成任务恢复、对白与原声对齐、九个试拍模板、两版画面一致性和片尾声音。最后一条用 Node.js 和模拟页面，不访问账号。技术检查不能判断观众有没有笑，最终要看完整成片。
+
+画风测试检查 12 套配色、9 个试拍工程和 24 个不同画幅的自定义项目。故事测试覆盖原句保留、镜头衔接、改稿后重新复核、无字幕和无配音要求。
 
 [导演指令](skills/animal-video-director/SKILL.md) · [画风手册](skills/animal-video-director/references/styles.md) · [工程命令](skills/animal-video-director/references/commands.md) · [字幕制作](skills/animal-video-director/references/captions.md) · [成片复查](skills/animal-video-director/references/review.md)
 
@@ -618,15 +683,15 @@ node tests/flow_browser.js
 
 **能发竖屏吗？**
 
-新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。[打工仓鼠第一集](#overtime)用的就是 9:16。[四部新试拍](#films)也是竖屏，三部本地动画采用 16:9。
+新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。[打工仓鼠第一集](#overtime)用的就是 9:16。[四部竖屏试拍](docs/Portraits.md)和[五部横屏试拍](docs/Widescreen.md)有对应的首帧和分镜。
 
 **需要 Google AI Pro、API Key 或独立显卡吗？**
 
-复现三部本地动画样片无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。Flow 路线需要已登录的浏览器。助手只在本次授权的条数和点数范围内点生成。登录失效时先恢复登录，下载失败时先找原任务。
+复现本地动画画面无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。Flow 路线需要已登录的浏览器。助手只在本次授权的条数和点数范围内点生成。登录失效时先恢复登录，下载失败时先找原任务。
 
 **声音从哪里来？能加旁白吗？**
 
-灰兔、仓鼠的普通话台词，以及三部本地动画的拟音、环境声或配乐都由 Sound 生成并分轨混音。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
+灰兔、仓鼠的普通话台词，以及最早三部本地动画的拟音、环境声或配乐都由 Sound 生成并分轨混音。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
 
 **怎么只改结尾，其他地方别动？**
 

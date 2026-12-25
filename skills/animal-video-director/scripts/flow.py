@@ -88,6 +88,10 @@ def next_step(root, f, ledger, render=False):
                 return dict(action="recover", jobs=billed, allow_click=False)
             if info["max_generations"] is not None and info["generations"] >= info["max_generations"]:
                 return dict(action="generation-limit", take=k, allow_click=False)
+            import story
+            issue = story.check(root,f)
+            if issue:
+                return issue
             return dict(action="prepare", spec=package(root,f,k), allow_click=False,
                         remaining=info["budget"]-info["occupied"])
         src = local(root,m["path"])
@@ -120,6 +124,11 @@ def next_step(root, f, ledger, render=False):
             return dict(action="follow", note=str(exc), allow_click=False)
         if updates:
             return dict(action="follow",changes=updates,allow_click=False)
+    if f["mode"]=="auto":
+        import story
+        issue = story.check(root,f)
+        if issue:
+            return issue
     last = ledger.get("flow_export")
     if last and not render:
         directory = local(root,"exports/"+ident(last["version"]))

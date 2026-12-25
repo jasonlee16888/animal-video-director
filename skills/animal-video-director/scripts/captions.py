@@ -11,6 +11,11 @@ from project import ROOT, LOCAL_STYLES, STYLES, load, need, number, probe, run, 
 
 # Light, emphasis, edge, shadow. The two layout planes keep a prop or a landing clear.
 COLORS = {
+    "A3": ("FFFAEC", "FFC751", "263950", "102034"),
+    "A4": ("FFFDF0", "FFDD72", "462644", "34203C"),
+    "B3": ("FFF5C7", "FFB34E", "172435", "101725"),
+    "B5": ("FFFBF1", "FF9570", "28211F", "272723"),
+    "B6": ("FFFFFF", "FFFFFF", "090909", "000000"),
     "A1": ("FFFBF2", "FFD17F", "17162A", "101329"),
     "A2": ("FFF8F1", "FFA5B8", "172533", "0D1924"),
     "B1": ("FFF8E4", "FFCC82", "4A293A", "291D32"),

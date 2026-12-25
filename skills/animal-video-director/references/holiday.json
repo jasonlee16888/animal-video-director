@@ -1,0 +1,264 @@
+{
+  "title": "好不容易休个年假",
+  "brief": "40 秒竖屏职场喜剧。仓鼠飞去海边听浪，刚坐下就被老板叫回酒店开个五分钟的会。第二天坐上返程飞机，她才又听见海。",
+  "style": "A1",
+  "ratio": "9:16",
+  "fps": 24,
+  "pilot": "C05",
+  "cast": {
+    "R": "One golden hamster clerk, huge cream cheeks, green glasses, knitted mint cardigan and burgundy bow."
+  },
+  "world": "Handmade cinematic 3D miniatures, tactile felt and soft fur, expressive natural movement. One hamster only. Her right paw owns a small coral-pink spiral conch with a cream lip, her left handles the navy phone. Keep anatomical sides. Leave uncluttered space above her ears for post captions.",
+  "story_beat": "exchange",
+  "story": {
+    "target_seconds": 40,
+    "required_lines": ["方便开个会吗？就五分钟。", "假期玩得开心吗？"],
+    "goal": "仓鼠想趁这一天年假，躺在海边听一天真的海浪。",
+    "hook": "头三秒，她一爪拖箱子奔向飞机，一爪把海螺贴在耳边。海螺里的小小一声浪，到了沙滩一下子铺开。",
+    "payoff": "老板在返程飞机起飞前问她玩得开不开心。她放下手机，把出发时那只海螺重新贴回耳边。",
+    "sound": "真海浪刚盖过海螺声就被手机打断，随后又被玻璃门截断。老板两次来电用同一声振动，最后只让海螺里那点浪声回来。",
+    "constraints": [
+      "老板始终是电话画外音。来电、会议和散会靠声音与动作交代，手机和电脑都不出现可读界面。",
+      "同一只粉海螺从右爪到桌面，再回到右爪。深蓝手机在另一侧，两个道具不能互换。",
+      "酒店纱帘停在窗边，海平线始终露出。看清日头落下和夜里窗上的倒影，再切清晨仍停在地面的返程飞机。",
+      "最后的问句收完，留四秒给仓鼠。她不答话，不加旁白、解释字幕或笑声。"
+    ],
+    "links": [
+      {"from": "S01", "to": "S02", "why": "她带着海螺赶飞机去听海。到了沙滩，她把螺口从耳边拿开，直接听浪。"},
+      {"from": "S02", "to": "S03", "why": "躺椅刚承住她的重量，扶手上的手机就响了。她睁眼，伸爪接听。"},
+      {"from": "S03", "to": "S04", "why": "听见只要五分钟，她点了头，背还靠着躺椅。身后一排浪正好砸下来。"},
+      {"from": "S04", "to": "S05", "why": "碎浪冲进话筒，老板嫌吵，叫她回酒店。她从椅背上直起身。"},
+      {"from": "S05", "to": "S06", "why": "她照办回房，推上玻璃门。风停了，浪声也被关在外面。"},
+      {"from": "S06", "to": "S07", "why": "老板听清了，接着让她重过方案。她留在电脑前，窗外的太阳却一路沉进海里。"},
+      {"from": "S07", "to": "S08", "why": "老板说散会时天已全黑。她这才从屏幕前抬头，玻璃上只映出自己的脸。"},
+      {"from": "S08", "to": "S09", "why": "夜里她收起桌边的海螺。天亮就得返程，同一只螺已经搁在机舱座位上她的膝头。"},
+      {"from": "S09", "to": "S10", "why": "听到老板问假期玩得怎样，她停了一拍，把手机从耳边放下，换另一只耳朵去听海螺。"},
+      {"from": "S01", "to": "S10", "why": "出发时她笑着听了半秒就拖箱子往前跑。返程时同一个姿势，她听到画面结束也没把海螺拿开。"}
+    ]
+  },
+  "takes": {
+    "C01": {
+      "seconds": 8,
+      "cast": ["R"],
+      "prompt": "0–3s, bright airport concourse, jet at the gate beyond glass. Tracking alongside her brisk skipping steps, she tows a yellow roller case with her left paw, pink conch pressed to her right ear, grinning. At 3s cut directly to a sunny beach, front view, blue and white striped deck chair, sea behind. She flops into the canvas and lowers the conch to her lap, eyes closed. At 6.5s a face-down navy phone rattles on the broad armrest by her left paw, screen right. Her eyes snap open and look down at it."
+    },
+    "C02": {
+      "seconds": 8,
+      "cast": ["R"],
+      "prompt": "Same bright beach, blue and white striped deck chair, breaking waves visible behind her. Front medium shot. Conch stays on her lap under her right paw. Her left paw lifts the navy phone from the armrest on screen right to her left ear. She mouths a short greeting, then listens with her back still against the chair. At 5s give a small relieved nod and a short reply. At 7s a large wave breaks behind her, throwing up white foam. She flinches toward the phone. Keep her dry."
+    },
+    "C03": {
+      "seconds": 8,
+      "cast": ["R"],
+      "prompt": "0–3.5s, same beach chair, white surf behind her. Phone still at her left ear. Her smile drops, she sits bolt upright clutching the pink shell in her right paw and starts to stand. Hard cut at 3.5s to the seaside hotel room in bright afternoon light. She sits at a desk beside a partly open glass balcony door on screen right. Pink shell to the left of an open laptop, navy speakerphone to its right. With her left paw she slides the door shut at 6.5s. A billowing sheer curtain settles at the edge, leaving the sun and sea visible. She turns to the laptop."
+    },
+    "C04": {
+      "seconds": 8,
+      "cast": ["R"],
+      "prompt": "Locked three-quarter view of the same hotel desk. Laptop back toward us, pink conch screen left and navy phone screen right. Closed glass door, still sheer curtain along its right edge, clear ocean horizon. For five seconds compress the afternoon into night. She keeps typing while the sun visibly sinks below the sea, a band of orange light slides off the desk, and the glass becomes a dark mirror. Resume real time. She stops typing, turns to her small reflection, then picks up the shell in her right paw. End with the shell against her chest."
+    },
+    "C05": {
+      "seconds": 8,
+      "cast": ["R"],
+      "prompt": "Early morning inside a parked airliner. Front medium close-up, oval window with wing and sunlit tarmac. Her right paw holds the pink conch on her lap, screen left. Left paw brings the navy phone to her left ear. Listen, mouth still. At 4s hold her blank stare for a beat. Lower the phone to her lap, then slowly lift the conch to her right ear, cream opening touching fur at 6.5s. She closes her eyes. Hold through the end with only a small breath. Keep both props in view, no smile or speech."
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "take": "C01",
+      "src": [0, 3],
+      "before": "机场落地窗外停着飞机，右耳边贴着一只粉海螺",
+      "action": "跟着她往前跑。左爪拖的小黄箱在地砖接缝上颠了一下，她笑出了门牙",
+      "after": "她拖着箱子越跑越快，耳边传出一阵细小的浪声",
+      "check": "首帧能认出海螺、拉杆箱和飞机。右爪托住螺口，箱轮跟地，不等片名。",
+      "screen": "飞机停在玻璃窗外，戴绿眼镜的仓鼠把粉海螺贴在右耳边，咧着嘴拖着小黄箱一路小跑。箱轮声里夹着一阵细细的浪声。"
+    },
+    {
+      "id": "S02",
+      "take": "C01",
+      "src": [3, 8],
+      "before": "她还举着海螺，身后换成一片蓝海",
+      "action": "一屁股坐进条纹躺椅，右爪放低海螺。她闭眼往后一靠，左边扶手上的手机震起来",
+      "after": "眼睛睁开，视线落在深蓝手机上",
+      "check": "坐下后帆布才下陷。真浪声先单独响一拍，6.5 秒振动，手机在画面右边。",
+      "screen": "海浪一下子响了起来。她往沙滩椅里一躺，刚把海螺放到膝上闭了眼，扶手上的手机就嗡嗡响。"
+    },
+    {
+      "id": "S03",
+      "take": "C02",
+      "src": [0, 5],
+      "before": "她低头盯着振动的手机",
+      "action": "左爪拿起手机贴上左耳，轻声打招呼。老板开口时，她的背刚离开椅布又慢慢靠回去",
+      "after": "手机贴耳，右爪仍搭在膝上的海螺上",
+      "check": "拿起才停振，仓鼠打完招呼闭嘴听。老板只出声，身后的海面留在画内。",
+      "screen": "她拿起手机贴上左耳，背从躺椅上抬起一点，又慢慢靠了回去。"
+    },
+    {
+      "id": "S04",
+      "take": "C02",
+      "src": [5, 8],
+      "before": "她靠在椅背上听着电话",
+      "action": "她小幅点一下头。答应声刚落，身后的浪头砸出一排白沫，耳朵跟着一抖",
+      "after": "她把手机往耳边按紧了一点",
+      "check": "先答应，再出白浪和拍岸声。碎浪留在身后，手机和海螺都不换爪。",
+      "screen": "她点了下头。背后一排大浪轰地拍下来，她一缩脖子，把手机贴得更紧了。"
+    },
+    {
+      "id": "S05",
+      "take": "C03",
+      "src": [0, 3.5],
+      "before": "白沫还在往后退，她靠着躺椅听电话",
+      "action": "老板说到酒店，她嘴角落下来，右爪攥住海螺，身子猛地坐直，顺势起身",
+      "after": "身体前倾，椅布刚刚回弹",
+      "check": "听到去向才离座。起身途中切去酒店，不拍走完全程。",
+      "screen": "她嘴角的笑收了起来，抓紧海螺从躺椅上起身，身后的条纹椅布弹了回去。"
+    },
+    {
+      "id": "S06",
+      "take": "C03",
+      "src": [3.5, 8],
+      "before": "酒店桌上电脑开着，手机开了免提，阳台门留着一道缝，白纱帘被吹起",
+      "action": "她左爪推严玻璃门。门扣响的同时海声收住，纱帘落回窗边。她转向电脑",
+      "after": "窗外还能看见太阳下的海，屋里只剩电话里的声音",
+      "check": "门合上才削掉浪声，纱帘不遮海平线。画面左边是海螺，右边是手机，屏幕背对观众。",
+      "screen": "酒店里，她推上玻璃门，白纱帘垂了下来，海浪声也断了。桌上的手机和粉海螺分放在电脑两边。"
+    },
+    {
+      "id": "S07",
+      "take": "C04",
+      "src": [0, 5],
+      "before": "阳光铺满桌面，她已经在敲键盘",
+      "action": "固定机位压缩时间。太阳落进海里，橙色光带从键盘退到桌沿再消失，她的两爪一直在敲",
+      "after": "窗外全黑，玻璃映出一副绿眼镜，键盘声还在",
+      "check": "白昼、橙红落日、黑窗倒影依次可辨。纱帘垂在右侧，电脑、海螺和手机保持原位。",
+      "screen": "她敲着键盘，窗外的太阳一点点沉进海里。最后一条橙光从桌上退尽，键盘还在响。"
+    },
+    {
+      "id": "S08",
+      "take": "C04",
+      "src": [5, 8],
+      "before": "天已黑透，两爪还在键盘上",
+      "action": "等散会两个字落地，键盘停。她转向窗户，对着玻璃里的自己看了一拍，右爪捞起海螺",
+      "after": "她把海螺抱在胸前，身后是黑漆漆的窗",
+      "check": "回到正常速度。倒影随她转头，海螺从桌面拿起后原处留空。",
+      "screen": "键盘声停了。她扭头看向窗户，黑玻璃上映着自己的脸，她伸爪把粉海螺抱进怀里。"
+    },
+    {
+      "id": "S09",
+      "take": "C05",
+      "src": [0, 4],
+      "before": "天又亮了，海螺在她膝头，舷窗外是停机坪",
+      "action": "同样的手机振动声。她左爪举起手机接听，老板问话时，她的眼睛停在舷窗外",
+      "after": "问句结束，她嘴巴闭着，手机还贴在左耳上",
+      "check": "清晨光线、椭圆舷窗、机翼和静止的地面同时出现。返程提示单独后期排字，在问句前退净。",
+      "screen": "晨光从飞机舷窗照进来，机翼下是停机坪。手机又响了，她把它举到左耳边，右爪按着膝上的海螺。"
+    },
+    {
+      "id": "S10",
+      "take": "C05",
+      "src": [4, 8],
+      "before": "她盯着窗外，左耳边是手机",
+      "action": "停半拍。左爪把手机放回膝上，右爪才慢慢把海螺举到右耳。螺口贴住耳朵，她闭上眼",
+      "after": "她闭眼听着，海螺一直没放下",
+      "check": "先放手机再举海螺。38.5 秒螺口碰到耳边才回第一镜的小浪声，最后一秒半留住呼吸，不补台词。",
+      "screen": "她一声没吭，放下手机，把粉海螺贴上右耳。她闭上眼睛，一阵细细的浪声又响了起来。"
+    }
+  ],
+  "tracks": [],
+  "sound_note": "R 和 BOSS 分轨录普通话，老板始终经手机传来。0 秒箱轮轻跳，海螺里一小阵窄而轻的浪声。3 秒换成宽阔的沙滩实声，帆布吱呀。6.5 秒手机振动，拿起即停。15 秒一记拍岸声，避开两边台词。22.5 秒玻璃门咔哒，海声骤弱，电话变成桌面免提。键盘由疏到密，散会后停。32 秒机舱低鸣和同样的手机振动。36 秒后不加人声，38.5 秒原样重放片头海螺声，机舱底噪仍在。全片不用配乐。",
+  "captions": [
+    {
+      "start": 0.25,
+      "end": 2.75,
+      "speaker": "R",
+      "text": "休年假喽！听海去！",
+      "direction": "普通话心声，跑起来带着笑，喽字扬起来，后半句一口气冲出去。",
+      "accent": "年假",
+      "position": "top"
+    },
+    {
+      "start": 8.875,
+      "end": 9.875,
+      "speaker": "R",
+      "text": "喂，老板？",
+      "direction": "这句对着听筒说，刚才的笑还没收住，叫老板时音量低一截。",
+      "position": "top"
+    },
+    {
+      "start": 10.125,
+      "end": 12.875,
+      "speaker": "BOSS",
+      "text": "方便开个会吗？就五分钟。",
+      "direction": "普通话，电话画外音。像顺路问件小事，问完略停，不等回答就轻轻补上后半句。",
+      "accent": "五分钟",
+      "position": "top"
+    },
+    {
+      "start": 13.125,
+      "end": 14.625,
+      "speaker": "R",
+      "text": "五分钟？行。",
+      "direction": "对着听筒小声确认，停一下，点头时才说行。",
+      "position": "top"
+    },
+    {
+      "start": 16.125,
+      "end": 19,
+      "speaker": "BOSS",
+      "text": "你那儿浪声太大了，回酒店吧。",
+      "direction": "普通话，电话画外音。等浪头过去，先稍微提高嗓门，后半句恢复平常语气。",
+      "accent": "回酒店",
+      "position": "top"
+    },
+    {
+      "start": 22.625,
+      "end": 23.875,
+      "speaker": "BOSS",
+      "text": "这就清楚了。",
+      "direction": "普通话，桌面免提画外音。玻璃门合上后才开口，语气很满意。",
+      "position": "top"
+    },
+    {
+      "start": 24.375,
+      "end": 26.5,
+      "speaker": "BOSS",
+      "text": "方案咱们从头过一遍。",
+      "direction": "普通话，桌面免提画外音。语速从容，重音放在从头，尾音自然落下。",
+      "accent": "从头",
+      "position": "top"
+    },
+    {
+      "start": 29.125,
+      "end": 30.125,
+      "speaker": "BOSS",
+      "text": "行，散会。",
+      "direction": "普通话，桌面免提画外音。短促平淡，说完立即收声。",
+      "position": "top"
+    },
+    {
+      "start": 32,
+      "end": 33.625,
+      "text": "第二天清晨 · 返程航班",
+      "spoken": false,
+      "position": "top",
+      "emphasis": "fade"
+    },
+    {
+      "start": 33.875,
+      "end": 36,
+      "speaker": "BOSS",
+      "text": "假期玩得开心吗？",
+      "direction": "普通话，电话画外音。和昨天同一个人，真心寒暄，开心两个字带一点笑，问完留白。",
+      "position": "top"
+    }
+  ],
+  "publicity": {
+    "title": "打工仓鼠｜好不容易休个年假",
+    "headline": "好不容易\n休个年假",
+    "position": "top",
+    "until": 8,
+    "post": "为了听一天海，她特意请了年假。刚往躺椅上一靠，手机响了。",
+    "tags": ["打工仓鼠", "年假", "职场日常"]
+  }
+}

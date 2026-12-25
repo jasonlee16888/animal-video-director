@@ -4,13 +4,110 @@
 
 # Animal Video Director
 
-### One minute before clock-out, the boss asks a hamster to run the numbers.
+### Give an animal a role in your story.
 
-Give a coding agent an idea. Watch the hardest shot first, then finish the short with sound, story captions and a clean master.
+Start with an idea, script, historical source or picture. Pick the framing independently of the style. Keep source facts and invented actions separate. Check a cold reading before shooting, then finish the cut with sound and timed captions.
 
-[Seven styles](#portraits)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
+[Twelve styles](#portraits)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
 </div>
+
+<a id="portraits"></a>
+
+## Twelve styles, twelve films
+
+Click a cover to play. The aspect ratio below each title is the film’s actual format. The four portrait shorts have separately composed landscape cover art. A new project supports either framing in every style.
+
+<table width="100%">
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4"><img src="../media/gallery/a1.jpg" alt="The Best Seat" width="100%"></a><br>
+<b>A1 · Cinematic 3D</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4">▶ The Best Seat</a><br>
+<sub>Local · 16:9 · 10s · <a href="../media/a1-voice-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4"><img src="../media/gallery/a2.jpg" alt="Caught Red-Handed" width="100%"></a><br>
+<b>A2 · Wildlife comedy</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a2.mp4">▶ Caught Red-Handed</a><br>
+<sub>Flow · 9:16 · 8s · <a href="../media/looks/a2.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4"><img src="../media/gallery/a3.jpg" alt="Half a Scarf" width="100%"></a><br>
+<b>A3 · Needle felt</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4">▶ Half a Scarf</a><br>
+<sub>Flow · 16:9 · 8s · <a href="../media/looks/a3.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4"><img src="../media/gallery/a4.jpg" alt="Dough Fights Back" width="100%"></a><br>
+<b>A4 · Clay animation</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4">▶ Dough Fights Back</a><br>
+<sub>Flow · 16:9 · 8s · <a href="../media/looks/a4.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><img src="../media/gallery/a5.jpg" alt="Sugar Rescue" width="100%"></a><br>
+<b>A5 · Tabletop macro</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4">▶ Sugar Rescue</a><br>
+<sub>Flow · 9:16 · 8s · <a href="../media/looks/a5.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4"><img src="../media/gallery/a6.jpg" alt="The Last Sky Whale" width="100%"></a><br>
+<b>A6 · Epic fantasy</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a6.mp4">▶ The Last Sky Whale</a><br>
+<sub>Flow · 9:16 · 8s · <a href="../media/looks/a6.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><img src="../media/gallery/b1.jpg" alt="A Little More Shelter" width="100%"></a><br>
+<b>B1 · Painted cels</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4">▶ A Little More Shelter</a><br>
+<sub>Flow · 9:16 · 8s · <a href="../media/looks/b1.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4"><img src="../media/gallery/b2.jpg" alt="Just One More" width="100%"></a><br>
+<b>B2 · Hand-drawn color</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4">▶ Just One More</a><br>
+<sub>Local · 16:9 · 20s · <a href="../media/b2-voice-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4"><img src="../media/gallery/b3.jpg" alt="Allergic to Pollen" width="100%"></a><br>
+<b>B3 · Vintage cartoon</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4">▶ Allergic to Pollen</a><br>
+<sub>Local · 16:9 · 8s · <a href="../media/looks/b3.mp4">MP4</a></sub>
+</td>
+</tr>
+<tr>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4"><img src="../media/gallery/b4.jpg" alt="The First to Brake" width="100%"></a><br>
+<b>B4 · Pixel theater</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4">▶ The First to Brake</a><br>
+<sub>Local · 16:9 · 20s · <a href="../media/b4-zh.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4"><img src="../media/gallery/b5.jpg" alt="A Ripple" width="100%"></a><br>
+<b>B5 · Chinese ink wash</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4">▶ A Ripple</a><br>
+<sub>Flow · 16:9 · 8s · <a href="../media/looks/b5.mp4">MP4</a></sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4"><img src="../media/gallery/b6.jpg" alt="One Spot" width="100%"></a><br>
+<b>B6 · Black and white</b><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4">▶ One Spot</a><br>
+<sub>Local · 16:9 · 8s · <a href="../media/looks/b6.mp4">MP4</a></sub>
+</td>
+</tr>
+</table>
+
+[Five wide studies](Widescreen.md) · [Four portrait studies](Portraits.md) · [Original local films](#films) · [Sound direction](../skills/animal-video-director/references/voices.md)
+
+~~~text
+Use $animal-video-director to plan an eight-second portrait short in A2.
+An otter tells itself business has been terrible. All three clams are under its paws.
+Let the shells click before we hear the excuse. Start with the board only.
+~~~
 
 ## Office Hamster · Episode 01
 
@@ -35,49 +132,6 @@ Plan the 24-second sequel with voice directions and cover copy. No generation ye
 ~~~
 
 Episode 02 is an [unfilmed storyboard](../skills/animal-video-director/references/five-minutes.json). Start a different story with [the same actor](../skills/animal-video-director/references/series.md). Inspect [contact frames and adjacent shots](../skills/animal-video-director/references/dailies.md), match [lines and inserts](../skills/animal-video-director/references/acting.md) to the observed actions and draft [a cover and post](../skills/animal-video-director/references/publicity.md). Software flags motion changes. A visual review is still necessary for identity and anatomy. Each episode starts with its own zero budget.
-
-<a id="portraits"></a>
-
-## Four portrait films, eight seconds each
-
-Click a loop for the full cut with sound. Each started from one original image and one Flow take. The raccoon needs an excuse. The mouse needs to be heard over a swirl of coffee. The last two rely on gestures and sound.
-
-<table width="100%">
-<tr>
-<td width="25%" align="center" valign="top">
-<b>A2 · Wildlife comedy</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4"><img src="../media/looks/a2.gif" width="100%" alt="A raccoon caught carrying a pink doughnut"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4">▶ Caught in the Act</a></b><br>
-<sub>Mandarin inner voice</sub><br><a href="../media/looks/a2.mp4">MP4</a> · <a href="../media/looks/a2.srt">SRT</a> · <a href="../media/looks/a2.ass">ASS</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>A5 · Tabletop macro</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4"><img src="../media/looks/a5.gif" width="100%" alt="A mouse on a teaspoon pulls a lifebuoy"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4">▶ Sugar Cube Rescue</a></b><br>
-<sub>Mandarin call</sub><br><a href="../media/looks/a5.mp4">MP4</a> · <a href="../media/looks/a5.srt">SRT</a> · <a href="../media/looks/a5.ass">ASS</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>B1 · Painted animation</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4"><img src="../media/looks/b1.gif" width="100%" alt="A kitten reaches for a red umbrella"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4">▶ Room for Two</a></b><br>
-<sub>Rain and a train</sub><br><a href="../media/looks/b1.mp4">MP4</a>
-</td>
-<td width="25%" align="center" valign="top">
-<b>A6 · Epic fantasy</b><br><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4"><img src="../media/looks/a6.gif" width="100%" alt="A fox on a cliff meets a city-sized whale"></a><br>
-<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4">▶ The Last Sky Whale</a></b><br>
-<sub>Score and water</sub><br><a href="../media/looks/a6.mp4">MP4</a>
-</td>
-</tr>
-</table>
-
-[First frames and production notes in Chinese](Portraits.md) · [Three local animation styles](#films) · [Sound direction](../skills/animal-video-director/references/voices.md)
-
-~~~text
-Use $animal-video-director to plan an eight-second portrait short in A2.
-An otter tells itself business has been terrible. All three clams are under its paws.
-Let the shells click before we hear the excuse. Start with the board only.
-~~~
 
 ## The Best Seat · One take, a different ending
 
@@ -219,7 +273,7 @@ python3 "$AV/scripts/dub.py" media/a1.mp4 ../my-dub --voice ../speech.wav
 
 - **A first test.** Use the [8-second Flow guide and opening frame](Flow.md) for a single landscape shot. Check the quote before generating. This is independent of the 32-second portrait board.
 
-- **Local animation.** The three examples run offline without video credits. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
+- **Local animation.** A1, B2 and B4 run offline. B3 and B6 also include silent local renderers. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
 - **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. The earlier eight-second sample used one real generation. The office story used three additional eight-second clips. The updated edit workflow was checked with those existing clips offline.
 - **A series.** Carry the established cast and world into the next episode with `new --cast-from`. Retain the approved character art and rebuild poses for the new story.
 - **A publishing kit.** Request a spoiler-free [cover frame](../media/acorn-cover.jpg), two titles, a short post and a pinned comment. For the hamster, try “The exact amount of food I mean when I say we’re out of snacks.” Publication requires a separate instruction.

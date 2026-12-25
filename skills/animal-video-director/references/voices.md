@@ -2,6 +2,8 @@
 
 ## Decide who is speaking
 
+Complete stories default to a performed voice, timed subtitles in the requested language, and room or action sounds. For Chinese briefs use Mandarin and Simplified Chinese by default. With story enabled, visual alone never cancels speech. Choose explicit wordless for a no-voice request. Bare pilots and older projects keep the automatic table below. Use subtitles=false for an unlettered story master while keeping the internal recording cues.
+
 Watch the turn without audio. Decide what words add. A joke can need a lie, a rescue a shout, a reunion just two wet footsteps. Assign the scene's dominant `story_beat` in film.json, or pass `--story-beat` to new. Judge the actual performance again after ingest. Never classify by animal, style or duration alone.
 
 | What the audience needs | story_beat | Auto choice | Direction |

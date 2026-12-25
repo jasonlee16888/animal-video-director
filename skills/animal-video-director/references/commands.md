@@ -1,5 +1,17 @@
 # Working project and local commands
 
+## Start with a brief
+
+Read [story direction](story.md). For a new full film add --story to new. Supply any subject as --idea, then author the plan in film.json. The story flag is independent of subject and style. Set AV and P as below. Use this optional command sequence to try the holiday example in an empty folder.
+
+~~~sh
+python3 "$AV/scripts/avd.py" new "$P" --template holiday
+python3 "$AV/scripts/avd.py" plan "$P"
+python3 "$AV/scripts/avd.py" story "$P"
+~~~
+
+A plan can be inspected freely. A story-review response before a new take or final export calls for a current reading, never an automatic payment. Review the local reading-form.json as described in the story guide. Raw footage, reviewed audio, authority to upload and a budget remain separate.
+
 ## Environment
 
 Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captioned export, use FFmpeg with the ass filter (libass) and install a matching font such as Noto Sans CJK SC. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For the local A1 renderer add a C++17 compiler. The [Google Flow route](flow.md) uses a browser-capable agent. Follow [the performance edit](performance.md) for flow-watch and flow-finish. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.
@@ -8,7 +20,7 @@ Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captio
 AV=/absolute/path/to/animal-video-director
 P=/absolute/path/to/new-episode
 python3 "$AV/scripts/avd.py" doctor
-python3 "$AV/scripts/avd.py" new "$P" --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
+python3 "$AV/scripts/avd.py" new "$P" --story --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
 ~~~
 
 Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Follow [series continuity](series.md) for locked appearance, verified references and voice directions. Use --cast-preset hamster to start fresh with the office hamster. Use --template overtime for the three original setups or --template five-minutes for the unfilmed sequel. Each plans 24 s at 9:16. Both start with zero budget. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. A1 and B2 also include Mandarin voice-over. Use --voice none to keep the other sounds alone. See [speech](voices.md) for alternate tracks. Choose --lang en or --lang none independently of --silent.
@@ -17,9 +29,9 @@ Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
 ~~~
 
-## Four portrait studies
+## Nine eight-second studies
 
-`styles` lists the films and the studies separately by type. Use one starter per empty project. For the exact example choose A2, B1, A5 or A6 with --style-pilot. The default mode only plans. Each study copies a local first frame, assembles one eight-second take and drafts the sound direction. The installed package contains no pilot sound or videos. The sample links point to the four completed shorts. A new shoot makes a fresh performance. When the user orders a test shoot use --mode preview in the new project and follow the usual [Flow workflow](flow.md) within the approved limits.
+`styles` lists the films and the studies separately by type. Use one starter per empty project. For the exact example use --style-pilot with A2, A5, A6 or B1 for 9:16 and A3, A4, B3, B5 or B6 for 16:9. The default mode only plans. Each study copies a local first frame, assembles one eight-second take and drafts the sound direction. The installed package contains no pilot sound or videos. Only link a sample when the catalogue has a published video. A new shoot makes a fresh performance. B3 and B6 are local demonstrations, with their own motion code. For model tests use --mode preview in the new project and follow the usual [Flow workflow](flow.md) within the approved limits.
 
 ~~~sh
 python3 "$AV/scripts/avd.py" styles
@@ -27,7 +39,14 @@ python3 "$AV/scripts/avd.py" new "$P" --style-pilot A6
 python3 "$AV/scripts/avd.py" plan "$P"
 ~~~
 
-For new characters, use --style with --idea instead. This carries over only the visual treatment. Fill in the custom story, design a new reference frame and set takes.C01.first_frame to its project-relative path. The look is prepended to each model prompt automatically. Read [the corresponding study](styles.md) for contact checks and audio. Do not use a sample's cast or location unless requested. A wide composition needs its own frame.
+For the B3 and B6 samples, render the wide silent picture in an empty working folder on Linux with libcairo.so.2 and FFmpeg. B3 also requires Bash and a C++17 compiler. Add original audio with the usual production workflow. Use a new output file for each render.
+
+~~~sh
+bash "$AV/examples/b3/bee.sh" bee.mp4
+python3 "$AV/examples/b6/cat.py" cat.mp4
+~~~
+
+For new characters, use --story, --style and --idea instead. This carries over only the visual treatment. Fill in the custom story, design a new reference frame and set takes.C01.first_frame to its project-relative path. The look is prepended to each model prompt automatically. Read [the corresponding study](styles.md) for contact checks and audio. Do not use a sample's cast or location unless requested. Use --ratio explicitly. Either format needs a frame composed for that format.
 
 ## Direct a new episode
 

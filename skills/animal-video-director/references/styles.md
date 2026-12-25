@@ -1,4 +1,6 @@
-# Seven visual styles
+# Twelve visual styles
+
+Use 16:9 or 9:16 for a custom film in any style. The ratios below describe the supplied examples. Compose each view around the action and check the extremities of the movement before shooting.
 
 ## A1 · 电影三维
 
@@ -45,6 +47,40 @@ For a new A5 film choose a familiar item as the scale reference and make one mat
 [最后一班云鲸](../examples/looks/A6.jpg) begins with the whale already at the cliff. Let its near fin bridge the last gap. Settle it before the fox places its paw. The glow must travel out from the touch, leaving the final silhouette visible. The pilot plays without the fox narrating the contact. Let the water and music finish the gesture. Check skyline continuity, locked terrain on the moving back and the delay in the falling water.
 
 For a new A6 film stage one small, readable choice inside an immense landscape. Anchor scale with two landmarks, distant haze and a near silhouette. One wind drives fur, cloth and mist with different inertia. The largest body moves the least. Avoid spectacle that hides the moment of choice. Try a mountain ibex tapping a single hoof to wake a glacier-sized sleeping bird.
+
+## Five widescreen studies · 横屏试拍
+
+Use the following boards as acting targets. For an exact study use --style-pilot. For new material select --style and --ratio and build a fresh frame.
+
+### A3 · 羊毛毡定格动画
+
+[围巾分你一半](../examples/looks/A3.jpg) brings a fox and a small bird together in the snow. Let the fox nudge the loose end of its yellow scarf toward the bird. Pause as the fringe reaches the bird's toes. The bird nestles into the wool and closes its eyes. Give the yarn a soft scrape and the bird one sleepy chirp. Time the brief spoken invitation before contact and leave the cuddle uncaptioned.
+
+For a new A3 film, rim-light the loose fibers against a cool background. Move the puppet in small steps and let the fabric settle a beat later. Keep the knitted loops traceable from one end to the other. Check for flickering fur, sliding feet and cloth that passes through a paw.
+
+### A4 · 黏土定格动画
+
+[面团不服](../examples/looks/A4.jpg) starts with a hippo chef poised over a mound of dough. Press the center down until the edges bulge. Lift the palm, hold the dent for a beat, then spring the dough into the hippo's snout. Let the tall hat wobble last. Pair a sticky release with a muffled slap. Keep the impact clear of captions.
+
+For a new A4 film, use raking light to reveal thumbprints in matte clay. Shape each stage of compression around the point of contact. Check the side view for lost volume, a floating base or a sudden jump between the release and the hit.
+
+### B3 · 美式复古动画
+
+[花粉过敏](../examples/looks/B3.jpg) follows a bee with flying goggles. Time the boast before the flower makes contact. Hold a squint for the inhale, then send the bee tumbling on the sneeze. The scarf trails the turn. Give the pollen a tight start and a loose drift. [Render the original scene](../examples/b3/bee.sh) with Bash, g++ and Cairo in an empty project directory on Linux. Pass a fresh MP4 path. The renderer produces silent picture. Add the approved voice and foley separately.
+
+For new B3 scenes use an inked outline and painted layers with distinct parallax speeds. Favor long curves in the windup, a decisive contact frame and a short recovery. Check the eye line at high speed, especially when the whole body rotates. Avoid rubber limbs detaching and untethered scenery.
+
+### B5 · 东方水墨动画
+
+[点水](../examples/looks/B5.jpg) suspends a crane's beak just above its reflection. Let the koi curl, flick its tail and splash the crane. Snap the neck back as the first drop lands. Let the widening rings break the reflection while a pale wash blooms across the distant peaks. Follow the splash with one drop from the beak. Leave the water clear of captions.
+
+For a new B5 film, reserve vermilion for the two points of attention. Use dry strokes for weight on rock and diluted ink for distance. Hold the paper grain still as the brush shapes change. Check for a drifting shoreline, a detached reflection or ink that obscures the contact.
+
+### B6 · 极简黑白漫画
+
+[鼻尖上的黑点](../examples/looks/B6.jpg) stages two attempts at catching one bouncing dot. Give the first miss a light tap. Land heavily on the second pounce. A closer camera lets the eyes find the dot at the end. [Render the original scene](../examples/b6/cat.py) with Python 3 and Cairo in an empty project directory on Linux. Supply a fresh MP4 path. Use --study instead to inspect the poses. Add the sound separately.
+
+For a new B6 scene reduce the set to one reference line. Alternate large black shapes with unmarked paper. Hold each key pose at thumbnail scale. Keep the small prop legible against negative space, avoid black limbs merging at the payoff and keep captions away from the floor line. Both local studies require FFmpeg with libx264 and libcairo.so.2.
 
 ## Originality test
 

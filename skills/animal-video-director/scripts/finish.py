@@ -73,6 +73,8 @@ def cut(root, f, a):
         for key in {s["take"] for s in tl}:
             if key in l["media"]:
                 need(not issue_step(root,f,l,key), "unresolved visual review for "+key)
+    import story
+    scripted_voice=story.delivery(root,f,a)
     exclude_voice = getattr(a,"wordless",False) or speech.wants_beds(f)
     if f["sound"]=="mix" and not a.mute:
         from conform import check_conform
@@ -125,7 +127,7 @@ def cut(root, f, a):
     tracks=[]
     voices=[]
     compare = getattr(a,"compare",False)
-    must_speak=getattr(a,"require_voice",False) or compare
+    must_speak=getattr(a,"require_voice",False) or compare or scripted_voice
     need(not (exclude_voice and must_speak), "wordless conflicts with required voice or comparison")
     need(sound or not must_speak,"voice needs a non-muted mix")
     if sound:
@@ -189,6 +191,8 @@ def cut(root, f, a):
             report["wordless"].update(voice_tracks=0,ducking=False,speech_mode="wordless")
         caps=[dict(cap,start=y,end=z) for cap,y,z,_ in segment(f["captions"],start,end,"start")
               if round(y*100)<round(z*100)]
+        if f.get("subtitles") is False:
+            caps=[]
         if caps and a.burn is not False:
             sub=captions.render(mp4,d,caps,f["style"],a.font)
             report["captioned"]=inspect(sub,fps,frames,sound)

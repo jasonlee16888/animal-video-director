@@ -2,6 +2,8 @@
 
 Run cut and inspect review.json. A green decode means the container, audio length and video frame count passed basic checks. A warning requires inspection. No warnings does not imply good performance.
 
+For a new story compare the export against the original input and [cold reading](story.md). Identify each requested beat by its visible evidence. Check source-sensitive material and the actual wording, pace and screen time. Record omissions at the shot level. Keep the on-paper assessment separate from export checks and actual viewer feedback.
+
 1. Watch without sound once. Identify the object in the first three seconds, whose action changes the situation, and who pays the price. Does the reaction itself convey the ending? Remove any card explaining a joke the characters can perform. An intentional hold must have a story purpose.
 2. Use review PROJECT VERSION --at SECONDS to export frames two before through two after a contact. Check paw to prop, support foot to ground, line of sight, lip or beak movement, body markings, collision response and occlusion. Inspect separate takes across the cut. Repeated pictures, collapsed limbs, sliding feet and zoomed stills need new poses or a replacement take.
 3. Play the exported file normally with sound. Listen through every cut, last consonant, transient and fade. Inspect levels, muted gaps, duplicate sounds, clipping, score masking and drifting sync. Play through the last effect on both the voiced and wordless exports. Read quiet_end_seconds if present. Confirm a fade by ear before accepting it. Realign the event to the edited clip. When the host cannot play sound mark listening as unchecked and tell the user.

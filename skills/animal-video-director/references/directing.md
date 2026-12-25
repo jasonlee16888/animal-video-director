@@ -1,6 +1,6 @@
 # Story room · 用身体讲故事
 
-Give each actor a want, a personal gesture and a physical limit. Decide whose eyes see the reveal first. Put that object on screen before it moves. For a short film, use three escalating actions with a changed consequence each time. Give a held reaction a reason. Keep the opening, payoff and causal object in one sentence each.
+Give each actor a want, a personal gesture and a physical limit. Decide whose eyes see the reveal first. Put that object on screen before it moves. Choose the number and shape of beats from the input. Try three escalating actions when a short comedy benefits from repetition. For observation, historical adaptation or explanation use the evidence and point of view specified in [story development](story.md). Give a held reaction a reason. Keep the opening, payoff and causal object in one sentence each.
 
 ## Seven leads
 

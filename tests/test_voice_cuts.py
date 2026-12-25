@@ -38,8 +38,9 @@ def main():
     with TemporaryDirectory() as td:
         d = Path(td)
         items = call("styles")
-        assert {i["code"] for i in items} == {"A1","B2","B4","A2","A5","A6","B1"}
-        for code, mode in [("A2","inner"),("A5","dialogue"),("A6","wordless"),("B1","wordless")]:
+        assert {i["code"] for i in items} == {f"{letter}{n}" for letter in "AB" for n in range(1,7)}
+        for code, mode in [("A2","inner"),("A5","dialogue"),("A6","wordless"),("B1","wordless"),
+                           ("A3","dialogue"),("A4","inner"),("B3","inner"),("B5","wordless"),("B6","wordless")]:
             q = d/code
             call("new",q,"--style-pilot",code)
             assert call("plan",q)["seconds"] == 8

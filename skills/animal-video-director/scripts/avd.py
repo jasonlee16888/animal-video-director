@@ -16,6 +16,7 @@ import dailies
 import performance
 import looks
 import speech
+import story
 
 
 def parser():
@@ -26,12 +27,13 @@ def parser():
         q.add_argument("project",type=Path)
         return q
     subs.add_parser("doctor",help="check tools")
-    subs.add_parser("styles",help="list local films and four Flow pilots")
+    subs.add_parser("styles",help="list twelve styles and example aspect ratios")
     q=sub("new","initialize an episode from an idea, existing cast or storyboard")
     q.add_argument("--idea",default="")
+    q.add_argument("--story",action="store_true",help="author an input-led film with story review before shooting")
     starter=q.add_mutually_exclusive_group()
-    starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes"])
-    starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="8-second portrait board and reference frame")
+    starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes","holiday"])
+    starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="8-second sample board and reference frame")
     starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
     q.add_argument("--style",choices=STYLES)
     q.add_argument("--ratio",choices=FORMATS)
@@ -60,6 +62,7 @@ def parser():
     q.add_argument("file")
     q.add_argument("--job")
     q.add_argument("--replace",action="store_true")
+    story.add_commands(sub)
     flow.add_commands(sub)
     series.add_commands(sub)
     publicity.add_commands(sub)
@@ -117,14 +120,23 @@ def parser():
 def main():
     a=parser().parse_args()
     if a.cmd=="styles":
-        items = [{"code":key,"name":name,"type":"local film","seconds":seconds}
-                 for key,name,seconds in (("A1","电影三维",10),("B2","彩色手绘",20),("B4","像素剧场",20))]
-        items.extend(dict(code=k, name=v["name"], type="Flow pilot", title=v["title"], seconds=8,
-                          sample="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/"+k.lower()+".mp4",
-                          bundled="first frame + storyboard",
-                          planned_seconds=8, frame=str(ROOT/"examples"/"looks"/f"{k}.jpg"))
-                     for k,v in looks.LOOKS.items())
-        print(json.dumps(items,ensure_ascii=False,indent=2))
+        base = "https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@main/media/"
+        items = [dict(code=key, name=name, title=title, type="local film", seconds=seconds,
+                      ratio="16:9", sample=base+video)
+                 for key,name,title,seconds,video in (
+                     ("A1","电影三维","最佳观影位",10,"a1-voice-zh.mp4"),
+                     ("B2","彩色手绘","再存一颗",20,"b2-voice-zh.mp4"),
+                     ("B4","像素剧场","第一只刹车的企鹅",20,"b4-zh.mp4"))]
+        for k, v in looks.LOOKS.items():
+            entry = dict(code=k, name=v["name"], type="Flow pilot", title=v["title"],
+                         seconds=8, ratio=v["ratio"], sample=base+"looks/"+k.lower()+".mp4",
+                         bundled="first frame + storyboard", planned_seconds=8,
+                         frame=str(ROOT/"examples"/"looks"/f"{k}.jpg"))
+            if v.get("renderer"):
+                entry.update(type="local animation", renderer=str(ROOT/v["renderer"]),
+                             bundled="first frame + storyboard + silent renderer")
+            items.append(entry)
+        print(json.dumps(sorted(items,key=lambda item:item["code"]),ensure_ascii=False,indent=2))
         return
     if a.cmd=="doctor":
         print(json.dumps({name:shutil.which(name) for name in
@@ -149,6 +161,9 @@ def main():
         with lock(root):
             if a.cmd=="plan":
                 result=plan(root,f)
+            elif a.cmd=="story":
+                from project import validate
+                result=story.assess(root,f,validate(f),review=a.review,write=True)
             elif a.cmd=="cast-lock":
                 result=series.cast_lock(root,f,a)
             elif a.cmd=="dailies":
