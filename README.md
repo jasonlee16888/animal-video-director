@@ -19,13 +19,13 @@
 
 <table width="100%">
 <tr>
-<td width="33%" align="center"><b>A1　电影三维</b><br><br><a href="media/a1.mp4"><img src="media/a1.gif" width="100%" alt="露天影院里，白兔跳上木箱，挡住了银幕上的帆船"></a><br><b>最佳观影位</b><br><a href="media/a1.mp4">▶ 10 秒有声版</a></td>
-<td width="33%" align="center"><b>B2　彩色手绘</b><br><br><a href="media/b2.mp4"><img src="media/b2.gif" width="100%" alt="仓鼠把最后一颗橡果塞进嘴，脸颊向两边鼓起"></a><br><b>再存一颗</b><br><a href="media/b2.mp4">▶ 20 秒有声版</a></td>
-<td width="33%" align="center"><b>B4　像素剧场</b><br><br><a href="media/b4.mp4"><img src="media/b4.gif" width="100%" alt="极光下，戴黄帽的小企鹅从队尾滑上雪坡，越过整支队伍"></a><br><b>第一只刹车的企鹅</b><br><a href="media/b4.mp4">▶ 20 秒有声版</a></td>
+<td width="33%" align="center"><b>A1　电影三维</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4"><img src="media/a1.gif" width="100%" alt="露天影院里，白兔跳上木箱，挡住了银幕上的帆船"></a><br><b>最佳观影位</b><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4">▶ 10 秒有声版</a> · <a href="https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/a1.mp4">下载</a></td>
+<td width="33%" align="center"><b>B2　彩色手绘</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4"><img src="media/b2.gif" width="100%" alt="仓鼠把最后一颗橡果塞进嘴，脸颊向两边鼓起"></a><br><b>再存一颗</b><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4">▶ 20 秒有声版</a> · <a href="https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b2.mp4">下载</a></td>
+<td width="33%" align="center"><b>B4　像素剧场</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4"><img src="media/b4.gif" width="100%" alt="极光下，戴黄帽的小企鹅从队尾滑上雪坡，越过整支队伍"></a><br><b>第一只刹车的企鹅</b><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4">▶ 20 秒有声版</a> · <a href="https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b4.mp4">下载</a></td>
 </tr>
 </table>
 
-动图取自实际影片。点图打开带声音的 MP4。三部短片均为原创横屏动画，24 fps，无对白。网页播放版做了压缩，项目内附渲染源码与分轨音频。
+动图取自实际影片。点图通过 jsDelivr 播放有声版，或从 GitHub 下载 MP4。三部短片均为原创横屏动画，24 fps，无对白。网页播放版做了压缩，项目内附渲染源码与分轨音频。
 
 > 用动物拍一条关于内卷的短片，别提内卷两个字。
 

@@ -12,10 +12,10 @@ Choose a scene, look at the acting, then finish the film.
 
 | A1 · Cinematic 3D | B2 · Illustrated animation | B4 · Pixel theatre |
 |:---:|:---:|:---:|
-| [![A rabbit jumps onto a crate at a screening](../media/a1.gif)](../media/a1.mp4) | [![A hamster stuffs one more acorn into its cheeks](../media/b2.gif)](../media/b2.mp4) | [![A tiny penguin vaults over the queue](../media/b4.gif)](../media/b4.mp4) |
-| [The Best Seat · 10 s](../media/a1.mp4) | [One More Acorn · 20 s](../media/b2.mp4) | [The First Penguin to Brake · 20 s](../media/b4.mp4) |
+| [![A rabbit jumps onto a crate at a screening](../media/a1.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4) | [![A hamster stuffs one more acorn into its cheeks](../media/b2.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4) | [![A tiny penguin vaults over the queue](../media/b4.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4) |
+| [The Best Seat · 10 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4) | [One More Acorn · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4) | [The First Penguin to Brake · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4) |
 
-Each GIF comes from the film it links to. All three demos use original local animation, 24 fps, with separate audio tracks created with Sound. Open the MP4 files for audio.
+Each GIF comes from the film it links to. All three demos use original local animation, 24 fps, with separate audio tracks created with Sound. Click an image to watch with sound via jsDelivr, or [download the MP4 files directly from GitHub](../media/).
 
 ## Start with an idea
 
