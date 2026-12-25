@@ -1,0 +1,207 @@
+{
+  "title": "老板说只开五分钟",
+  "style": "A1",
+  "ratio": "9:16",
+  "fps": 24,
+  "cast": {
+    "R": "One golden hamster clerk, huge cream cheeks, green glasses, knitted mint cardigan and burgundy bow."
+  },
+  "world": "Sunset in a handmade miniature office. Warm light from the left. Natural fluid movement, detailed wool fuzz.",
+  "shots": [
+    {
+      "id": "S01",
+      "take": "C01",
+      "src": [
+        0,
+        4
+      ],
+      "before": "刚排好四颗瓜子",
+      "action": "平视中景。她把第五颗拨进队尾，会议机亮绿灯，旁边是凸起的红色挂断键。她看一眼电脑，再看瓜子",
+      "after": "竖起一只耳朵",
+      "check": "桌面五颗，红键在画面右侧，正对她的左颊。"
+    },
+    {
+      "id": "S02",
+      "take": "C01",
+      "src": [
+        4,
+        8
+      ],
+      "before": "五颗排成一排",
+      "action": "分针跳一格，她捏起第一颗塞进左颊，悄悄朝墙钟点一下爪尖",
+      "after": "桌上余四颗",
+      "check": "松爪才鼓腮，瓜子不重影。"
+    },
+    {
+      "id": "S03",
+      "take": "C02",
+      "src": [
+        0,
+        6
+      ],
+      "before": "左颊藏了一颗",
+      "action": "固定机位压缩时间，分针每跳一格，她就往左颊再藏一颗，眼镜被顶得微斜",
+      "after": "还剩最后一颗",
+      "check": "第 9、11、13 秒各少一颗，左颊依次变化，镜架保持圆形。"
+    },
+    {
+      "id": "S04",
+      "take": "C02",
+      "src": [
+        6,
+        8
+      ],
+      "before": "最后一颗还在桌上",
+      "action": "分针第五跳，瓜子入颊，她挺直背等散会",
+      "after": "左颊悬在红键上方",
+      "check": "桌面清空，红键未动，绿灯仍亮。"
+    },
+    {
+      "id": "S05",
+      "take": "C03",
+      "src": [
+        0,
+        4
+      ],
+      "before": "准备下班",
+      "action": "低机位近景。老板开口，她眼睛瞪圆，条件反射地点头，左颊压下挂断键",
+      "after": "通话灯灭了",
+      "check": "19.5 秒脸颊接触，再压键，再灭灯。两爪始终离开会议机。"
+    },
+    {
+      "id": "S06",
+      "take": "C03",
+      "src": [
+        4,
+        8
+      ],
+      "before": "整只鼠定住",
+      "action": "留一秒静场。她抬头，按键弹回，眼睛往左颊一瞟",
+      "after": "嘴角悄悄翘起来",
+      "check": "灯保持熄灭，瓜子留在左颊。尾帧笑容留半秒。"
+    }
+  ],
+  "takes": {
+    "C01": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "prompt": "Portrait, desk level. Mid shot. She lines up exactly five large striped sunflower seeds in a short row in front of her. A raised red hang-up key with a white handset symbol is visible on the conference speaker under her anatomical left cheek (screen right). The call lamp lights green. Her eyes flick from the open laptop to the five seeds. A clock minute hand ticks one division. She tucks just the nearest seed into her left cheek. Leave exactly four seeds visible. Hold. No chewing, no talking."
+    },
+    "C02": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "prompt": "Match the desk angle in compressed time, fixed camera. The red key stays screen right, lamp green. Four striped seeds remain. On successive clock jumps at local seconds 1, 3 and 5 she tucks one more seed at a time into the same left cheek, fingers releasing before the cheek swells. At second 7 tuck the last seed. The row is empty. Left cheek now hovers a whisker above the red key. No change to the skull, the green frames or the opposite cheek. She straightens, ready to leave."
+    },
+    "C03": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "prompt": "Low three-quarter close shot holding the whole left cheek and the red hang-up key on screen right. No seeds left on the desk. Green lamp stays on. Eyes widen at the laptop. She gives one automatic polite nod. At local second 3.5 her stuffed left cheek compresses on the key and pushes it down. Only then does the lamp go dark. Both paws remain in full view, clear of the speaker. Hold the pressure. Lift her head, let the key spring back, keep lamp dark. She glances at the cheek and silently smiles, holding the final half second."
+    }
+  },
+  "tracks": [],
+  "captions": [
+    {
+      "start": 0.75,
+      "end": 3,
+      "speaker": "BOSS",
+      "text": "就开五分钟。",
+      "direction": "普通话，电脑画外声，平常口吻，句末轻落，像随口保证。",
+      "accent": "五分钟",
+      "position": "top"
+    },
+    {
+      "start": 4.25,
+      "end": 6.5,
+      "speaker": "R",
+      "text": "一分钟，存一颗。",
+      "direction": "心里打小算盘，前后两半一样长。",
+      "accent": "一颗",
+      "position": "top"
+    },
+    {
+      "start": 8.5,
+      "end": 9.5,
+      "speaker": "R",
+      "text": "两颗。",
+      "direction": "轻轻咬住数字。",
+      "accent": "",
+      "position": "top",
+      "emphasis": "pop",
+      "scale": 1.0
+    },
+    {
+      "start": 10.5,
+      "end": 11.5,
+      "speaker": "R",
+      "text": "三颗。",
+      "direction": "稍快，气息连到下一次。",
+      "accent": "",
+      "position": "top",
+      "emphasis": "pop",
+      "scale": 1.06
+    },
+    {
+      "start": 12.5,
+      "end": 13.5,
+      "speaker": "R",
+      "text": "四颗。",
+      "direction": "音高往上走。",
+      "accent": "",
+      "position": "top",
+      "emphasis": "pop",
+      "scale": 1.13
+    },
+    {
+      "start": 14.5,
+      "end": 15.75,
+      "speaker": "R",
+      "text": "五颗，收工！",
+      "direction": "嘴闭着，心里已经在欢呼。",
+      "accent": "收工",
+      "position": "top",
+      "emphasis": "pop",
+      "scale": 1.2
+    },
+    {
+      "start": 16.25,
+      "end": 18.5,
+      "speaker": "BOSS",
+      "text": "人齐了，咱们开始吧。",
+      "direction": "电脑画外声，与开场一样自然。人齐了后稍停，开始两字轻读。",
+      "accent": "开始",
+      "position": "top"
+    },
+    {
+      "start": 21.25,
+      "end": 23.5,
+      "speaker": "R",
+      "text": "头一回，靠脸下班。",
+      "direction": "先愣半拍，靠脸两个字说轻些，尾音压住笑。",
+      "accent": "靠脸",
+      "position": "top",
+      "sync": {
+        "shot": "S06",
+        "offset": 0.25
+      }
+    }
+  ],
+  "brief": "打工仓鼠第二集。老板说会只开五分钟。仓鼠每分钟在左颊藏一颗瓜子，第五颗刚好让她点头时用脸挂断会议。",
+  "pilot": "C03",
+  "publicity": {
+    "title": "打工仓鼠第二集｜老板说只开五分钟",
+    "headline": "老板说\n只开五分钟",
+    "position": "top",
+    "until": 8,
+    "post": "老板说只开五分钟。她数了数桌上的瓜子，正好够。",
+    "tags": [
+      "打工仓鼠",
+      "打工日常"
+    ]
+  }
+}

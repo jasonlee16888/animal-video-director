@@ -1,5 +1,8 @@
 """Local side of a single-flight Flow shoot. The host controls the signed-in browser."""
 import re
+import series
+import dailies
+import performance
 from argparse import Namespace
 from pathlib import Path
 from project import (digest, dump, fingerprint, ident, job, load, local, need, now,
@@ -20,6 +23,9 @@ def add_commands(sub):
     p.add_argument("take")
     p.add_argument("decision", choices=("keep","adapt","revise"))
     p.add_argument("--at", type=float, required=True, help="observed contact or turn in source seconds")
+    p.add_argument("--beat", help="visible action key for authored dialogue alternatives")
+    p.add_argument("--event", action="append", default=[], metavar="NAME=SECONDS",
+                   help="additional named action in source time, repeat as needed")
     p.add_argument("--picture", type=Path, help="optional timing-matched picture composite for this take")
     p.add_argument("--note", required=True, help="visible result and planned edit")
 
@@ -33,6 +39,7 @@ def order(f):
 
 
 def package(root, f, key):
+    series.check(root,f)
     t = f["takes"][key]
     image = t.get("first_frame")
     spec = dict(take=key, prompt=" ".join(prompt(f,key).split()), seconds=t["seconds"],
@@ -45,11 +52,32 @@ def package(root, f, key):
     return spec
 
 
+def issue_step(root, f, ledger, key):
+    m = ledger["media"][key]
+    raw = dailies.check(root,f,ledger,key)
+    if "picture" in m:
+        check = dailies.check(root,f,ledger,key,picture=True)
+        if raw and raw["issues"] and not check:
+            return dict(action="inspect-picture",take=key,allow_click=False,
+                        note="Record dailies --picture --review for the repair")
+    else:
+        check = raw
+    if check:
+        left = performance.coverage(f,key,check)
+        if check["decision"]=="revise" or left:
+            return dict(action="revise",take=key,issues=left or check["issues"],allow_click=False,
+                        note="Resolve the visual review. Inspect again after a cut or a local repair.")
+        if check["decision"]=="adapt" and m.get("observed",{}).get("decision")!="adapt":
+            return dict(action="revise",take=key,allow_click=False,note="Record the adaptation with flow-watch")
+    return None
+
+
 def next_step(root, f, ledger, render=False):
     validate(f)
     info = status(f,ledger)
     if info["unresolved"]:
         return dict(action="recover", jobs=info["unresolved"], allow_click=False)
+    series.check(root,f)
     if f["mode"] == "plan":
         return dict(action="plan", allow_click=False)
     for k in order(f):
@@ -63,14 +91,35 @@ def next_step(root, f, ledger, render=False):
             return dict(action="prepare", spec=package(root,f,k), allow_click=False,
                         remaining=info["budget"]-info["occupied"])
         src = local(root,m["path"])
+        if "picture" in m:
+            pic = local(root,m["picture"]["path"])
+            if not pic.is_file() or digest(pic)!=m["picture"]["sha256"]:
+                return dict(action="inspect-change",take=k,kind="picture",allow_click=False)
         if (m["plan"] != fingerprint(f,k) or not src.is_file() or digest(src)!=m["sha256"]):
             return dict(action="inspect-change",take=k,allow_click=False)
         review = m.get("observed",{})
         if review.get("sha256")!=m["sha256"]:
-            return dict(action="watch", take=k, file=str(src), seconds=m["seconds"],
+            try:
+                scan = dailies.scan(root,f,ledger,k)
+            except (ValueError,OSError) as exc:
+                scan = {"warning":str(exc), "action":"Inspect the actual source manually and record visual evidence."}
+            return dict(action="watch", take=k, file=str(src), seconds=m["seconds"], dailies=scan,
                         checks=[s["check"] for s in f["shots"] if s["take"]==k],allow_click=False)
         if review["decision"]=="revise":
             return dict(action="revise",take=k,note=review["note"],allow_click=False)
+        try:
+            problem = issue_step(root,f,ledger,k)
+        except dailies.StaleReview as exc:
+            return dict(action="recheck",take=k,note=str(exc),allow_click=False)
+        if problem:
+            return problem
+    if not render and any("sync" in c for c in f["captions"]):
+        try:
+            _, updates = performance.matched(root,f,ledger)
+        except (KeyError,ValueError) as exc:
+            return dict(action="follow", note=str(exc), allow_click=False)
+        if updates:
+            return dict(action="follow",changes=updates,allow_click=False)
     last = ledger.get("flow_export")
     if last and not render:
         directory = local(root,"exports/"+ident(last["version"]))
@@ -146,7 +195,14 @@ def process(root, f, a):
                 shutil.copyfile(pic,dest)
             need(digest(dest)==sha, "picture copy changed")
             m["picture"] = dict(path=rel,sha256=sha)
-        m["observed"] = dict(decision=a.decision, at=a.at, note=a.note, sha256=m["sha256"], time=now())
+        observed = dict(decision=a.decision, at=a.at, note=a.note, sha256=m["sha256"], time=now())
+        if a.beat:
+            observed["beat"] = ident(a.beat)
+        if a.event:
+            observed["events"] = performance.events(a.event,m["seconds"])
+        if "observed" in m:
+            m.setdefault("observations",[]).append(m["observed"])
+        m["observed"] = observed
         dump(root/"ledger.json",ledger)
     return next_step(root,f,load(root/"ledger.json"))
 
@@ -169,6 +225,7 @@ def finish(root, f, a):
         start, end = [f["shots"].index(s) for s in (shots[0],shots[-1])]
         need(end-start+1==len(shots), "select a contiguous pilot in film.json or cut an explicit range")
     warnings = []
+    performance.check_sync(root,f,ledger)
     if not a.speech:
         plan(root,f)
     if any(getattr(a,k) is not None for k in ("native_db","voice","speech","score","foley","room")):
@@ -190,9 +247,15 @@ def finish(root, f, a):
                 need(bundle.testzip() is None,"failed to verify edit kit")
             archive.replace(target/archive.name)
             result["kit"] = str(target/archive.name)
-    files = [Path(result[k]) for k in ("path","captioned","srt","ass","kit") if k in result]
+    files = [Path(result[k]) for k in ("path","captioned","srt","ass","kit","notices") if k in result]
     ledger["flow_export"] = dict(version=a.version, media=sources(f,ledger),
                                  files={file.name:digest(file) for file in files})
     dump(root/"ledger.json",ledger)
+    if not preview and not a.no_publicity:
+        import publicity
+        try:
+            result["publicity"] = publicity.build(root,f,Namespace(version=a.version,edition="auto",font=a.font))
+        except (ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
+            result["publicity_warning"] = f"Master saved. Check publicity.json and run publicity separately. {exc}"
     result["review"] = "check picture and listen to the export before delivery"
     return result

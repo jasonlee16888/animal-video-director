@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess as sp
 import tempfile
+import series
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,27 +91,38 @@ def probe(path, kind):
 
 def init(root, a):
     need(not root.exists() or not any(root.iterdir()), "choose a new or empty project folder")
-    root.mkdir(exist_ok=True, parents=True)
-    for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
-        (root/folder).mkdir()
+    frames = []
     if a.template:
-        need(a.template in ("cinema","flow-test"),"unknown storyboard")
+        need(a.template in ("cinema","flow-test","overtime","five-minutes"),"unknown storyboard")
         sheet = load(ROOT / "references" / (a.template+".json"))
+        if a.ratio:
+            need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
         if a.template=="flow-test":
             name="flow-seat-first.jpg"
-            shutil.copyfile(ROOT/"examples"/"a1"/name,root/"assets"/name)
+            frames.append(name)
             sheet["takes"]["C01"]["first_frame"]="assets/"+name
         if a.template=="cinema":
             sheet["pilot"]="C02"
-        if a.ratio:
-            need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
+        if a.template in ("overtime","five-minutes"):
+            series.preset(root,sheet)
+        if a.template=="overtime":
+            frames = [Path(t["first_frame"]).name for t in sheet["takes"].values()]
     else:
-        sheet = dict(title=a.idea, style=a.style, ratio=a.ratio or "9:16", fps=24,
+        sheet = dict(title=a.idea, style="B2", ratio="9:16", fps=24,
                      cast={}, world="", shots=[], takes={}, tracks=[], captions=[])
         if a.cast_from:
-            prior = load(Path(a.cast_from)/"film.json")
-            sheet.update(cast=prior["cast"], world=prior["world"])
-    sheet.update(mode=a.mode, sound=a.sound, brief=a.idea or sheet["title"])
+            series.inherit(root, sheet, Path(a.cast_from).resolve())
+        elif getattr(a,"cast_preset",None):
+            series.preset(root,sheet)
+        sheet.update(style=a.style or sheet["style"],ratio=a.ratio or sheet["ratio"])
+    root.mkdir(exist_ok=True, parents=True)
+    for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
+        (root/folder).mkdir(exist_ok=True)
+    for name in frames:
+        shutil.copyfile(ROOT/"examples"/"a1"/name,root/"assets"/name)
+    if "publicity" in sheet:
+        dump(root/"publicity.json", sheet.pop("publicity"))
+    sheet.update(mode=a.mode, sound=a.sound, brief=a.idea or sheet.get("brief",sheet["title"]))
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
     write(root/"sources.md", "# Sources, permissions and adaptation boundaries\n")
@@ -119,6 +131,8 @@ def init(root, a):
 
 
 def validate(f):
+    from performance import check_inserts
+    import notices
     need(f["style"] in STYLES and f["mode"] in MODES, "invalid style or mode")
     need(f["ratio"] in FORMATS and f["fps"] in (24,25,30,48,50,60), "ratio/fps unsupported")
     need(f["sound"] in ("silent","mix"), "sound must be silent or mix")
@@ -144,11 +158,13 @@ def validate(f):
         need(frames >= 1, "empty shot "+i)
         need(all(s[x].strip() for x in ("before","action","after","check")), "missing beats "+i)
         need(s["before"] != s["after"], "show a change of state in "+i)
+        check_inserts(s,frames)
         if "punch" in s:
             z,x,y=map(number,s["punch"])
             need(1 <= z <= 2 and x <= 1 and y <= 1, "punch expects [zoom 1..2, left 0..1, top 0..1]")
         timeline.append(dict(s, start=total/f["fps"], end=(total+frames)/f["fps"],frames=frames))
         total += frames
+    notices.validate(f,total/f["fps"])
     for tr in f["tracks"]:
         need(tr["role"] in ("voice","foley","room","score"), "unknown audio role")
         need(-80 <= float(tr.get("db",0)) <= 12, "invalid gain")
@@ -157,6 +173,23 @@ def validate(f):
              at+tr["seconds"] <= total/f["fps"]+.001, "track outside film")
         number(tr.get("in",0))
     if f["captions"]:
+        for c in f["captions"]:
+            if "sync" in c:
+                sync = c["sync"]
+                need(isinstance(sync,dict) and sync.get("shot") in ids and
+                     set(sync) <= {"shot","event","offset"}, "sync needs an edited shot ID")
+                if "event" in sync:
+                    ident(sync["event"])
+                dt=sync.get("offset",0)
+                need(type(dt) in (int,float) and math.isfinite(dt), "invalid cue offset")
+            if "variants" in c:
+                need("sync" in c and isinstance(c["variants"],dict) and c["variants"],
+                     "variants require a sync shot and at least one choice")
+                for name, line in c["variants"].items():
+                    ident(name)
+                    need(isinstance(line,dict) and set(line)<={"text","accent","direction"}
+                         and line.get("text","").strip() and line.get("accent","") in line["text"],
+                         "use plain text, optional accent and direction")
         from captions import clean
         clean(f["captions"],total/f["fps"])
     return timeline
@@ -164,13 +197,14 @@ def validate(f):
 
 def prompt(f, key):
     t = f["takes"][key]
-    cast = "\n".join(actor+" / "+f["cast"][actor] for actor in t["cast"])
+    cast = series.lines(f,key)
     return (f'{key} · {f["style"]} · {f["ratio"]} · {t["seconds"]}s · 1 take\n'
             + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
             + "No text, no logos, no embedded sound. Maintain anatomy, prop ownership and light direction.\n")
 
 
 def plan(root, f):
+    series.check(root,f)
     tl = validate(f)
     for k in f["takes"]:
         write(root/"prompts"/(k+".txt"), prompt(f,k))
@@ -186,7 +220,7 @@ def plan(root, f):
     # Rebuilt from the current edit. Dry recordings stay separate from this draft.
     lines=[dict(file=f"{j:03}.wav", speaker=c.get("speaker","lead"),
                 start=c["start"],end=c["end"],text=c["text"],
-                direction=c.get("direction","")) for j,c in enumerate(f["captions"],1)]
+                direction=series.direction(f,c)) for j,c in enumerate(f["captions"],1)]
     dump(root/"voice-plan.json",lines)
     write(root/"board.md","\n".join(body))
     return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
@@ -237,6 +271,7 @@ def job(root, f, a):
             l["max_generations"]=a.max_generations
         l["budget"] = a.amount
     elif a.cmd == "hold":
+        series.check(root,f)
         validate(f)
         need(f["mode"] != "plan", "planning mode cannot generate")
         need(a.take in f["takes"] and ident(a.id) not in l["jobs"], "unknown take or duplicate job ID")

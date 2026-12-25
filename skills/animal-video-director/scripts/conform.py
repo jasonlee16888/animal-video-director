@@ -54,6 +54,8 @@ def conform(root, f, args):
     selected = {key for key,value in inputs.items() if value is not None}
     need(selected, "supply recordings or --native-db")
     ledger = load(root/"ledger.json")
+    from performance import check_sync
+    check_sync(root,f,ledger)
     total = timeline[-1]["end"]
     updated = deepcopy(f)
     tracks = [t for t in updated["tracks"] if t.get("avd_conform") not in selected]

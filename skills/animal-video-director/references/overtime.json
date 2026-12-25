@@ -1,0 +1,231 @@
+{
+  "title": "下班前一分钟，老板突然上线了",
+  "brief": "24 秒竖屏职场喜剧，仓鼠下班前被老板叫去跑数据。",
+  "style": "A1",
+  "ratio": "9:16",
+  "fps": 24,
+  "pilot": "C01",
+  "cast": {
+    "R": "One golden hamster clerk, huge cream cheeks, green glasses, knitted mint cardigan and burgundy bow."
+  },
+  "world": "Sunset in a handmade miniature office. Warm light from the left. Natural fluid movement, detailed wool fuzz.",
+  "takes": {
+    "C01": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "first_frame": "assets/hamster.jpg",
+      "prompt": "One continuous shot. She sighs with relief and smiles smugly while slowly lowering her laptop lid halfway. At 3.5 seconds a sudden alert startles her. She jolts upright, lifting the lid again. Her eyes widen behind her glasses. The seed slips from her paw. Slow camera push in on her stunned expression as she stares at her laptop. Silent acting."
+    },
+    "C02": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "prompt": "She immediately breaks into a frantic upright sprint inside the wheel, running faster and faster toward screen right, arms pumping, feet striking the tread in quick alternating steps. The orange rim spins rapidly with the tread under her feet, on a fixed stand. She stays low in the wheel. Her cheeks jiggle, glasses bounce. Start wide then dolly in fast to a dramatic low angle on her desperate sprint. End at peak speed. One continuous action shot.",
+      "first_frame": "assets/hamster-sprint.jpg"
+    },
+    "C03": {
+      "seconds": 8,
+      "cast": [
+        "R"
+      ],
+      "prompt": "In a continuous close-up she pants with her cheeks squashed on the desk for two seconds. At 2.5 seconds, startled by a new message, she suddenly lifts her head and looks at the laptop with wide eyes, then furrows her brow in fury and clenches her tiny fists. In the last 1.5 seconds abruptly switch to an absurdly polite toothy smile and a little nod at the laptop. Camera gently pulls back, keep her centered. Silent acting.",
+      "first_frame": "assets/hamster-fainted.jpg"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "take": "C01",
+      "src": [
+        0,
+        8
+      ],
+      "before": "窃喜",
+      "action": "即将合电脑，突然收到通知",
+      "after": "僵住",
+      "check": "手掌压住电脑盖，视线对准屏幕"
+    },
+    {
+      "id": "S02",
+      "take": "C02",
+      "src": [
+        0,
+        8
+      ],
+      "before": "站在跑轮里",
+      "action": "朝右冲刺，眼镜和脸颊随步伐颠动",
+      "after": "飞奔",
+      "check": "脚掌与轮面接触，跑轮旋转"
+    },
+    {
+      "id": "S03",
+      "take": "C03",
+      "src": [
+        0,
+        8
+      ],
+      "before": "趴在桌上喘气",
+      "action": "老板发来更正，攥拳又松开，突然露出门牙微笑",
+      "after": "礼貌回复",
+      "check": "握拳时看清前爪，笑前保留停顿，字幕不抢反转"
+    }
+  ],
+  "tracks": [],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 1.24,
+      "text": "五点五十九",
+      "accent": "五十九",
+      "speaker": "R"
+    },
+    {
+      "start": 1.34,
+      "end": 3.22,
+      "text": "今天终于能准点走了",
+      "accent": "准点",
+      "speaker": "R"
+    },
+    {
+      "start": 3.48,
+      "end": 4.31,
+      "text": "老板？",
+      "accent": "",
+      "speaker": "R",
+      "emphasis": "pop",
+      "sync": {
+        "shot": "S01",
+        "offset": 1.56
+      }
+    },
+    {
+      "start": 5.45,
+      "end": 6.98,
+      "text": "跑个数据？",
+      "accent": "跑",
+      "speaker": "R"
+    },
+    {
+      "start": 8.01,
+      "end": 10.4,
+      "text": "行，跑完就下班！",
+      "accent": "下班",
+      "speaker": "R"
+    },
+    {
+      "start": 12.12,
+      "end": 13.05,
+      "text": "九十八",
+      "accent": "",
+      "speaker": "R",
+      "emphasis": "pop"
+    },
+    {
+      "start": 13.39,
+      "end": 14.52,
+      "text": "九十九",
+      "accent": "",
+      "speaker": "R",
+      "emphasis": "pop",
+      "scale": 1.12
+    },
+    {
+      "start": 15.04,
+      "end": 15.92,
+      "text": "一百！",
+      "accent": "一百",
+      "speaker": "R",
+      "emphasis": "pop",
+      "scale": 1.26
+    },
+    {
+      "start": 16,
+      "end": 17.44,
+      "text": "终于跑完了",
+      "accent": "",
+      "speaker": "R"
+    },
+    {
+      "start": 17.92,
+      "end": 18.61,
+      "text": "啊？",
+      "accent": "",
+      "speaker": "R",
+      "emphasis": "pop",
+      "sync": {
+        "shot": "S03",
+        "offset": -0.08,
+        "event": "jolt"
+      }
+    },
+    {
+      "start": 19.53,
+      "end": 20.79,
+      "text": "我不干！",
+      "accent": "不干",
+      "speaker": "R",
+      "emphasis": "pop",
+      "scale": 1.2
+    },
+    {
+      "start": 22.55,
+      "end": 23.94,
+      "text": "好的，老板。",
+      "accent": "好的",
+      "speaker": "R",
+      "sync": {
+        "shot": "S03",
+        "offset": -0.1
+      },
+      "direction": "刚在心里吼完，立刻换气，轻声礼貌回应",
+      "variants": {
+        "nod": {
+          "text": "收到，老板。",
+          "accent": "收到",
+          "direction": "轻叹，声音压低"
+        },
+        "grin": {
+          "text": "好的，老板。",
+          "accent": "好的",
+          "direction": "听得出满脸堆笑"
+        }
+      }
+    }
+  ],
+  "notices": [
+    {
+      "start": 1.79,
+      "end": 3.93,
+      "sender": "老板",
+      "clock": "17:59"
+    },
+    {
+      "start": 4.27,
+      "end": 7.7,
+      "sender": "老板",
+      "clock": "17:59",
+      "text": "帮我跑一下这份数据"
+    },
+    {
+      "start": 17.27,
+      "end": 21.72,
+      "sender": "老板",
+      "clock": "18:00",
+      "text": "刚才文件发错了。",
+      "reply": "再跑一遍。",
+      "reply_at": 19.06
+    }
+  ],
+  "publicity": {
+    "headline": "下班前一分钟\n老板上线了",
+    "post": "17:59，电脑都合上一半了。\n老板发来一句“帮我跑一下这份数据”。\n在仓鼠公司，这个“跑”字得当真。",
+    "tags": [
+      "打工日常",
+      "仓鼠短剧"
+    ],
+    "until": 7.7
+  }
+}

@@ -4,13 +4,37 @@
 
 # Animal Video Director
 
-### Two rabbits buy tickets to the same film. Only one can see the screen.
+### One minute before clock-out, the boss asks a hamster to run the numbers.
 
 Give a coding agent an idea. Watch the hardest shot first, then finish the short with sound, story captions and a clean master.
 
 [Watch](#films)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
 </div>
+
+## Office Hamster · Episode 01
+
+<table><tr><td width="35%" align="center">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><img width="270" src="../media/hamster-preview.gif" alt="A hamster starts to close her laptop and then sprints on a wheel"></a>
+</td><td width="65%">
+
+**She took “run” literally.**
+
+[Play the complete 24-second short with sound](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4)
+
+Three eight-second Google Flow takes, 720 × 1280 at 24 fps. Mandarin inner voice, timed captions, office messages, foley and an original score. The original shoot cost 30 credits. Check the live quote for a new film.
+
+[Download MP4](../media/hamster-zh.mp4) · [Mandarin SRT](../media/hamster-zh.srt) · [Styled ASS](../media/hamster-zh.ass) · [Poster](../media/hamster-cover.jpg)
+
+</td></tr></table>
+
+~~~text
+Use $animal-video-director with the office hamster and the five-minutes board.
+The boss promises a five-minute meeting. She budgets five sunflower seeds.
+Plan the 24-second sequel with voice directions and cover copy. No generation yet.
+~~~
+
+Episode 02 is an [unfilmed storyboard](../skills/animal-video-director/references/five-minutes.json). Start a different story with [the same actor](../skills/animal-video-director/references/series.md). Inspect [contact frames and adjacent shots](../skills/animal-video-director/references/dailies.md), match [lines and inserts](../skills/animal-video-director/references/acting.md) to the observed actions and draft [a cover and post](../skills/animal-video-director/references/publicity.md). Software flags motion changes. A visual review is still necessary for identity and anatomy. Each episode starts with its own zero budget.
 
 ## The Best Seat · One take, a different ending
 
@@ -153,7 +177,7 @@ python3 "$AV/scripts/dub.py" media/a1.mp4 ../my-dub --voice ../speech.wav
 - **A first test.** Use the [8-second Flow guide and opening frame](Flow.md) for a single landscape shot. Check the quote before generating. This is independent of the 32-second portrait board.
 
 - **Local animation.** The three examples run offline without video credits. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
-- **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. The earlier eight-second sample used one real generation. The new workflow was checked against the live composer and original download, with submission tested offline. No second paid take was ordered.
+- **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. The earlier eight-second sample used one real generation. The office story used three additional eight-second clips. The updated edit workflow was checked with those existing clips offline.
 - **A series.** Carry the established cast and world into the next episode with `new --cast-from`. Retain the approved character art and rebuild poses for the new story.
 - **A publishing kit.** Request a spoiler-free [cover frame](../media/acorn-cover.jpg), two titles, a short post and a pinned comment. For the hamster, try “The exact amount of food I mean when I say we’re out of snacks.” Publication requires a separate instruction.
 

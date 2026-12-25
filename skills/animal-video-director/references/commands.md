@@ -11,7 +11,7 @@ python3 "$AV/scripts/avd.py" doctor
 python3 "$AV/scripts/avd.py" new "$P" --idea "A dog keeps returning an alarm clock" --style B2 --ratio 9:16 --mode preview --sound mix
 ~~~
 
-Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Copy relevant reference assets and verify that they still match. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. A1 and B2 also include Mandarin voice-over. Use --voice none to keep the other sounds alone. See [speech](voices.md) for alternate tracks. Choose --lang en or --lang none independently of --silent.
+Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path/to/prior-episode. Follow [series continuity](series.md) for locked appearance, verified references and voice directions. Use --cast-preset hamster to start fresh with the office hamster. Use --template overtime for the three original setups or --template five-minutes for the unfilmed sequel. Each plans 24 s at 9:16. Both start with zero budget. Select plan, preview or auto based on the user's actual instruction. For the prepared 32 s board, replace --idea and --style with --template cinema. To reproduce a finished example instead, run the following with an unused output folder. Choose A1, B2 or B4. Add --hd for a 1080p export, --silent to omit example audio or --twilight to change the B4 background. The examples need no network or video credits. Chinese story captions are on by default. A1 and B2 also include Mandarin voice-over. Use --voice none to keep the other sounds alone. See [speech](voices.md) for alternate tracks. Choose --lang en or --lang none independently of --silent.
 
 ~~~sh
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
@@ -77,3 +77,9 @@ python3 "$AV/scripts/avd.py" review "$P" v02 --captioned --at 0.8
 ~~~
 
 On a long project build and review smaller chapter masters, then assemble those in a separate parent project. Keep neutral audio stems and frame-accurate chapter handles. The final file may need lower compression than an early preview. B4 uses nearest-neighbour resizing. For its default 384×216 grid prefer --hd.
+
+## Production shortcuts
+
+- Inspect a real take with [dailies](dailies.md). Run [follow](acting.md) before new dialogue recordings. It uses event times, variants and trims on the current edit.
+- Add shot-local inserts to reframe a moving detail. Use portrait notices for text within the story, independent of dialogue. Both are described in [the edit guide](acting.md).
+- Prepare [publicity](publicity.md) before flow-finish for a complete film. Find the automatically selected cover, editable title layer and post drafts under publicity/VERSION/auto. Use --no-publicity to skip. Use the publicity command for a completed local master or a revised edition.

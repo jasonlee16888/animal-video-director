@@ -2,7 +2,7 @@
 
 ## Watch, decide, then record
 
-Open the actual downloaded video at normal speed with and without sound. Inspect frame sequences around contacts, occlusions and the last reaction. Use video understanding if available. Check the prop and performer identities against the preceding shot. Record what happens and when, including deviations. Never infer success from a duration or a thumbnail.
+Inspect [the scan](dailies.md), then use [action timing and moving inserts](acting.md). Open the actual downloaded video at normal speed with and without sound. Inspect frame sequences around contacts, occlusions and the last reaction. Use video understanding if available. Check the prop and performer identities against the preceding shot. Record what happens and when, including deviations. Never infer success from a duration or a thumbnail.
 
 - **keep** when the visible actions carry the intended meaning.
 - **adapt** when the character makes a useful unexpected move. Preserve the brief, the user's words if locked, factual claims and continuity. Revise the local shot boundaries, before/action/after/check notes and cues. Keep the already submitted take prompt intact. Optional shot field `"punch":[1.22,0.4,0.5]` crops moving footage at a cut. Zoom is 1–2, then horizontal and vertical offsets as fractions of spare room. Keep contact and ears in frame.
@@ -24,7 +24,7 @@ Leave air before the last line. Place the impact on foot contact, not the ear re
 
 ## Finish within the same production request
 
-Use the [voice](voices.md), [caption](captions.md) and [audio alignment](conform.md) directions. After locking action, edit film.json and run plan. Use the authorized character voices through the host speech tool. Listen to actual lines. Produce the requested separate effects, ambience and original score using Sound, or use supplied recordings. Never upload a private voice to Flow. Keep the character line brief and leave reaction time. Honor an explicit silent or text-free brief.
+Use the [voice](voices.md), [caption](captions.md) and [audio alignment](conform.md) directions. After locking action, edit film.json and run plan. For sync cues run follow and apply the verified result before recording. Prepare [the cover and copy](publicity.md) before flow-finish. Use the authorized character voices through the host speech tool. Listen to actual lines. Produce the requested separate effects, ambience and original score using Sound, or use supplied recordings. Never upload a private voice to Flow. Keep the character line brief and leave reaction time. Honor an explicit silent or text-free brief.
 
 ~~~sh
 avd flow-watch "$P" "$TAKE" adapt --at "$TURN_SECONDS" --note "$OBSERVATION"

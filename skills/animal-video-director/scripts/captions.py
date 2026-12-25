@@ -39,6 +39,8 @@ def clean(cues, duration):
         need(cue.get("position","bottom") in ("bottom","top"),"use top or bottom")
         need(cue.get("accent","") in text, "accent must be part of the caption")
         need(not re.search(r"[{}\\\r\x00]",text), "use plain text captions without ASS markup")
+        need(cue.get("emphasis","none") in ("none","pop","fade"),"unknown emphasis")
+        need(.8<=number(cue.get("scale",1))<=1.3, "caption scale must be 0.8..1.3")
         out.append(dict(cue,text=text))
         last = b
     need(out, "no captions in range")
@@ -83,7 +85,7 @@ def ass(cues,style,width,height,font=FONT):
         return "&H"+c[4:]+c[2:4]+c[:2]+"&"
     fg,accent,border,shadow = map(color,COLORS[style])
     portrait=height>width
-    z = round(width*.069 if portrait else height*.078)
+    z = round(width*.087 if portrait and style=="A1" else width*.069 if portrait else height*.078)
     margin = int(height*(.193 if portrait else .066))
     edge = round(z*(.07 if style=="B2" else .064),2)
     shade = round(z*(.055 if style=="B4" else .035),2)
@@ -107,7 +109,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # Keep long foreign-language lines inside a safe width. Require a rewrite if too dense.
         units=max(sum(1 if unicodedata.east_asian_width(ch) in "WF" else .57 for ch in ln)
                   for ln in t.splitlines())
-        size=min(z,int(width*(.92 if not portrait else .83)/max(.01,units*.78)))
+        fx=c.get("emphasis","none")
+        target=round(z*c.get("scale",1))
+        limit=int(width*(.92 if not portrait else .83)/max(.01,units*.78))
+        size=min(target,int(limit/1.09) if fx=="pop" else limit)
         need(size>=z*.70,"caption too long, split it or add a line break")
         loc=8 if c.get("position")=="top" else 2
         mark=c.get("accent")
@@ -115,6 +120,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             t=t.replace(mark,"{\\c"+accent+"}"+mark+"{\\c"+fg+"}",1)
         t=t.replace("\n",r"\N")
         tag="{\\an"+str(loc)+"\\fs"+str(size)+"}"
+        if c["end"]-c["start"] >= .24:
+            if fx=="pop":
+                tag=tag[:-1]+r"\fscx82\fscy82\t(0,82,\fscx109\fscy109)\t(82,164,\fscx100\fscy100)}"
+            elif fx=="fade":
+                tag=tag[:-1]+r"\fad(40,45)}"
         vm=int(height*(.108 if portrait else .06)) if loc==8 else margin
         head+=f'Dialogue: 0,{stamp(c["start"],100)},{stamp(c["end"],100)},Story,,0,0,{vm},,{tag}{t}\n'
     return head

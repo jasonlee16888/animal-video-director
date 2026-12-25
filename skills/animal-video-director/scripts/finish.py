@@ -3,6 +3,9 @@ from pathlib import Path
 import re
 import captions
 import dub
+import notices
+import performance
+import series
 import tempfile
 from project import (digest,dump,fingerprint,FORMATS,ident,load,local,need,now,number,
                      probe,run,validate,write)
@@ -48,6 +51,7 @@ def inspect(path, fps, frames, sound):
 
 
 def cut(root, f, a):
+    series.check(root,f)
     tl = validate(f)
     need(f["mode"]!="plan", "plan mode: set the authorized mode in film.json first")
     need(f["mode"]=="auto" or a.preview, "preview mode needs --preview FIRST:LAST")
@@ -58,6 +62,12 @@ def cut(root, f, a):
         tl=tl[names.index(pair[0]):names.index(pair[-1])+1]
         need(tl, "preview range reversed")
     l = load(root/"ledger.json")
+    if not a.preview:
+        performance.check_sync(root,f,l)
+        from flow import issue_step
+        for key in {s["take"] for s in tl}:
+            if key in l["media"]:
+                need(not issue_step(root,f,l,key), "unresolved visual review for "+key)
     if f["sound"]=="mix" and not a.mute:
         from conform import check_conform
         check_conform(root,f,validate(f),l)
@@ -95,11 +105,16 @@ def cut(root, f, a):
         if "punch" in s:
             z,x,y=s["punch"]
             crop=f"crop=trunc(iw/{z}/2)*2:trunc(ih/{z}/2)*2:(iw-ow)*{x}:(ih-oh)*{y},"
-        filters.append(f'[{i}:v:0]setpts=PTS-STARTPTS,trim=start={s["src"][0]},'
-                       f'setpts=PTS-STARTPTS,fps={fps},trim=end_frame={s["frames"]},'
-                       f'{crop}scale={w}:{h}:flags={method},setsar=1,format=yuv420p,setpts=N/({fps}*TB)[v{i}]')
+        base = (f'[{i}:v:0]setpts=PTS-STARTPTS,trim=start={s["src"][0]},'
+                f'setpts=PTS-STARTPTS,fps={fps},trim=end_frame={s["frames"]},')
+        if s.get("inserts"):
+            performance.insert_filters(filters,base,s,i,w,h,method,fps)
+        else:
+            filters.append(base+f'{crop}scale={w}:{h}:flags={method},setsar=1,format=yuv420p,setpts=N/({fps}*TB)[v{i}]')
         video.append(f"[v{i}]")
-    filters.append("".join(video)+f"concat=n={len(tl)}:v=1:a=0,settb=1/{fps},setpts=N[outv]")
+    layer = notices.ass(f,start,end)
+    overlay = ",ass=notices.ass" if layer else ""
+    filters.append("".join(video)+f"concat=n={len(tl)}:v=1:a=0,settb=1/{fps},setpts=N{overlay}[outv]")
     sound = f["sound"]=="mix" and not a.mute
     tracks=[]
     voices=[]
@@ -138,7 +153,9 @@ def cut(root, f, a):
     with tempfile.TemporaryDirectory(dir=outdir.parent) as work:
         d=Path(work)
         mp4=d/("preview.mp4" if a.preview else "clean.mp4")
-        run(cmd+settings+[mp4])
+        if layer:
+            write(d/"notices.ass",layer)
+        run(cmd+settings+[mp4],cwd=d)
         report=inspect(mp4,fps,frames,sound)
         report.update(source_checks=checks,voice_tracks=len(voices),ducking=bool(voices and tracks),generated=now(),kind="preview" if a.preview else "master",
                       muted_for_review=bool(a.mute),range=[start,end])
@@ -167,6 +184,8 @@ def cut(root, f, a):
         # Publish only after every file has decoded. Never replace a prior export.
         d.rename(outdir)
     result=dict(path=str(outdir/mp4.name),frames=frames,seconds=duration,warnings=report["warnings"])
+    if layer:
+        result["notices"]=str(outdir/"notices.ass")
     if caps:
         result.update(srt=str(outdir/"captions.srt"),ass=str(outdir/"captions.ass"))
     if "captioned" in report:

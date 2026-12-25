@@ -4,13 +4,67 @@
 
 # Animal Video Director · 动物视频导演
 
-### 灰兔等了一整场电影，只想看最后那几秒。
+### 17:59，电脑合上一半，老板发来一句“帮我跑一下数据”。
 
-**你给一句话，AI 助手负责选角、编剧、试拍、剪辑、角色配音、音效和字幕。**
+**给 AI 一句话，拍一集有剧情、有配音、有字幕的动物短剧。下一集，还能找回这只仓鼠。**
 
-[看 Flow 实拍](#flow)　·　[三种画风](#films)　·　[快速上手](#start)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
+[看 24 秒成片](#overtime)　·　[拍下一集](#sequel)　·　[快速安装](#start)　·　[三种画风](#films)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[封面和文案](#kit)　·　[常见问题](#faq)
 
 </div>
+
+<a id="overtime"></a>
+
+<table width="100%">
+<tr>
+<td width="37%" align="center">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><img src="media/hamster-preview.gif" alt="绿框眼镜仓鼠准备合上电脑，老板突然上线，下一秒它在跑轮上狂奔" width="288"></a>
+<br><b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4">▶ 开声音看完 24 秒</a></b>
+</td>
+<td width="63%">
+
+**打工仓鼠　·　第 01 集**
+
+### 下班前一分钟，老板突然上线了
+
+它看了看电脑，又看了看旁边的跑轮。
+
+在仓鼠公司，“跑数据”是个体力活。
+
+[**▶ 播放完整有声片**](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4)　·　[下载 MP4](media/hamster-zh.mp4)
+
+**9:16 竖屏　·　720 × 1280　·　24 fps**
+
+Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息、跑轮声和字幕都在剪辑时加入。原片当次合计实扣 30 点，新片开拍前会重新查价。
+
+[拍摄拆解](docs/Office.md)　·　[封面](media/hamster-cover.jpg)　·　[中文 SRT](media/hamster-zh.srt)　·　[动态 ASS](media/hamster-zh.ass)
+
+</td>
+</tr>
+</table>
+
+<a id="sequel"></a>
+
+### 让它再上一天班
+
+装好后把这段发给助手，先看第二集分镜。
+
+~~~text
+用 $animal-video-director 里戴绿框眼镜的打工仓鼠，
+拍第二集《老板说只开五分钟》。用 five-minutes 分镜。
+竖屏 24 秒，沿用上一集的造型和说话方式。
+先给我看分镜、台词和封面文案，暂时不生成视频。
+~~~
+
+**第二集已写好分镜，尚未拍摄。** 老板说只开五分钟，它在桌上排好五颗瓜子，每过一分钟就往左腮里塞一颗。
+
+| 想做的事 | 可以直接这样说 |
+|---|---|
+| 换个故事，沿用演员 | 保留仓鼠的绿眼镜、针织衫和红领结，给它拍一集《调休》。 |
+| 检查动作 | 看一下跑轮起步时脚踩在哪，和前一镜对一下眼镜、毛色。有穿帮先用原片处理。 |
+| 让台词跟表情走 | 等它笑出来再说“好的，老板”。保留前面的停顿，别提前出字幕。 |
+| 做发布素材 | 只从老板发来第一条消息时选封面，给我一长一短两版文案，不代发。 |
+
+[角色参考图](skills/animal-video-director/examples/a1/hamster.jpg)　·　[第一集分镜](skills/animal-video-director/references/overtime.json)　·　[第二集分镜](skills/animal-video-director/references/five-minutes.json)　·　[怎样给自己的动物建档](skills/animal-video-director/references/series.md)
 
 <a id="flow"></a>
 
@@ -75,7 +129,7 @@
 
 </div>
 
-三部片都取自实际渲染，横屏、24 fps。**灰兔和仓鼠配了普通话内心独白。企鹅保留了原声、配乐和中文字幕，暂无人声。**网页播放使用 jsDelivr 的压缩版，打不开时可以从下方直接下载。
+表中三部本地动画均为横屏、24 fps。**灰兔和仓鼠配了普通话内心独白。企鹅保留了原声、配乐和中文字幕，暂无人声。**网页播放使用 jsDelivr 的压缩版，打不开时可以从下方直接下载。
 
 ## 一句话，能拍成什么样
 
@@ -251,7 +305,7 @@
 | 猴子 | 两只手来回换，眼睛盯着别人那份 | 为分得绝对公平，最后只剩两张香蕉皮 | 选角构想 |
 | 柴犬 | 叼住后歪一下头，迟迟不肯松口 | 主人搬家扔掉旧拖鞋，它又叼回空房间 | 选角构想 |
 
-**要做连续剧**，把上一集工程交给助手。毛色、身高、惯用动作和围巾保留，道具归属按上一集结尾接上。新物种需要另画动作或建模。[查看角色档案的写法](skills/animal-video-director/references/directing.md)
+**要做连续剧**，可以直接使用打工仓鼠预设，也可以把上一集工程交给助手。毛色、身高、惯用动作和围巾保留，道具归属按上一集结尾接上。新物种需要另画动作或建模。[查看角色档案的写法](skills/animal-video-director/references/directing.md)
 
 <details>
 <summary><b>没有剧本，也可以从文章、照片或一句吐槽开始</b></summary>
@@ -359,6 +413,7 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
+| 下班前一分钟，老板突然上线了 · 24 秒 | [▶ 普通话竖屏](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4) | [MP4](media/hamster-zh.mp4) | [中文 SRT](media/hamster-zh.srt) · [样式 ASS](media/hamster-zh.ass) |
 | 最佳观影位 · Flow 彩蛋版 · 8 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) | [MP4](media/flow-seat-zh.mp4) | [中文 SRT](media/flow-seat-zh.srt) · [样式 ASS](media/flow-seat-zh.ass) |
 | 最佳观影位 · 10 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) |
 | 再存一颗 · 20 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) |
@@ -395,6 +450,8 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 <a id="kit"></a>
 
 ## 拍完之后，怎么发
+
+[打工仓鼠的封面](media/hamster-cover.jpg)来自第 6.625 秒。老板的要求刚发来，它眼睛瞪圆了，跑轮还没出现。先选好不剧透的时间范围，程序再按亮度、清晰度和对比度挑帧，助手复核表情、标题和遮挡。完整 Flow 成片默认附封面和长短文案草稿。[制作与修改](skills/animal-video-director/references/publicity.md)
 
 用《再存一颗》举个例子。封面停在它心满意足抱住橡果的那一帧。门有多窄、屋里有多少库存，都留给正片。
 
@@ -500,19 +557,19 @@ node tests/flow_browser.js
 
 **怎么避免看起来像会动的 PPT？**
 
-把镜头固定，再关掉声音和字幕。观察爪子能否抓住东西、脚下有没有滑、道具落地时角色有没有反应。如果关掉推拉镜头后，只剩下一张表情不变的脸，就退回去重做动作。仓鼠这条可以直接看门框与脸颊接触的那几帧。
+把镜头固定，再关掉声音和字幕。观察爪子能否抓住东西、脚下有没有滑、道具落地时角色有没有反应。如果关掉推拉镜头后，只剩下一张表情不变的脸，就退回去重做动作。《再存一颗》可以直接看门框与脸颊接触的那几帧。打工仓鼠可以看[起跑时怎样保住动作](docs/Office.md#repair)。
 
 **能发竖屏吗？**
 
-新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。三条公开样片都是 16:9，竖屏需要另排镜位。
+新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。[打工仓鼠第一集](#overtime)用的就是 9:16。下面的三部本地动画示例采用 16:9。
 
 **需要 Google AI Pro、API Key 或独立显卡吗？**
 
-复现三部样片无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。Flow 路线需要已登录的浏览器。助手只在本次授权的条数和点数范围内点生成。登录失效时先恢复登录，下载失败时先找原任务。
+复现三部本地动画样片无需登录、密钥或独立显卡。A1 用 CPU 计算，耗时取决于分辨率和设备，可先按 [A1 说明](skills/animal-video-director/examples/a1) 只渲染跳箱片段。Flow 路线需要已登录的浏览器。助手只在本次授权的条数和点数范围内点生成。登录失效时先恢复登录，下载失败时先找原任务。
 
 **声音从哪里来？能加旁白吗？**
 
-灰兔、仓鼠的普通话台词，以及三部片的拟音、环境声或配乐都由 Sound 生成并分轨混音。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
+灰兔、仓鼠的普通话台词，以及三部本地动画的拟音、环境声或配乐都由 Sound 生成并分轨混音。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
 
 **怎么只改结尾，其他地方别动？**
 

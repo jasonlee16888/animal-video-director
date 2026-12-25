@@ -10,6 +10,10 @@ from pathlib import Path
 from project import (ROOT,STYLES,FORMATS,MODES,init,load,lock,plan,job,need,run)
 from finish import cut,review
 import flow
+import series
+import publicity
+import dailies
+import performance
 
 
 def parser():
@@ -22,12 +26,14 @@ def parser():
     subs.add_parser("doctor",help="check tools")
     q=sub("new","initialize an episode, optionally from a series or the cinema plan")
     q.add_argument("--idea",default="")
-    q.add_argument("--template",choices=["cinema","flow-test"])
-    q.add_argument("--style",choices=STYLES,default="B2")
+    starter=q.add_mutually_exclusive_group()
+    starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes"])
+    starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
+    q.add_argument("--style",choices=STYLES)
     q.add_argument("--ratio",choices=FORMATS)
     q.add_argument("--mode",choices=MODES,default="plan")
     q.add_argument("--sound",choices=("silent","mix"),default="mix")
-    q.add_argument("--cast-from",metavar="PROJECT")
+    starter.add_argument("--cast-from",metavar="PROJECT")
     sub("plan","validate film.json, write prompts, board and edit list")
     sub("status","show media gaps, uncertain jobs and credit exposure")
     q=sub("budget","record an already approved credit cap")
@@ -49,6 +55,10 @@ def parser():
     q.add_argument("--job")
     q.add_argument("--replace",action="store_true")
     flow.add_commands(sub)
+    series.add_commands(sub)
+    publicity.add_commands(sub)
+    dailies.add_commands(sub)
+    performance.add_commands(sub)
     def recordings(q):
         dialogue=q.add_mutually_exclusive_group()
         dialogue.add_argument("--speech",type=Path,metavar="DIR")
@@ -61,6 +71,7 @@ def parser():
     q=sub("flow-finish","align audio, render watched footage, check both cuts and package the edit")
     q.add_argument("version")
     recordings(q)
+    q.add_argument("--no-publicity",action="store_true",help="skip cover and post drafts")
     q.add_argument("--wordless",action="store_true",help="allow mix with no voice")
     captions=q.add_mutually_exclusive_group()
     captions.add_argument("--captioned",action="store_true",help="require burned captions")
@@ -100,6 +111,8 @@ def main():
         filters=run(["ffmpeg","-hide_banner","-filters"]).stdout
         print("ASS burn-in:", " ass " in filters)
         print("Speech ducking:", " sidechaincompress " in filters)
+        print("Motion checks:", all(" "+x+" " in filters for x in ("scdet","freezedetect","metadata","tile")))
+        print("Poster scoring:", " signalstats " in filters)
         if shutil.which("fc-match"):
             print("Caption font:",run(["fc-match","Noto Sans CJK SC"]).stdout.strip())
         return
@@ -107,13 +120,20 @@ def main():
     need(root!=ROOT and ROOT not in root.parents,"write episode files outside the installed skill")
     if a.cmd=="new":
         need(a.idea.strip() or a.template,"supply --idea or --template cinema")
-        need(not (a.template and a.cast_from),"select only one starter")
         result=init(root,a)
     else:
         f=load(root/"film.json")
         with lock(root):
             if a.cmd=="plan":
                 result=plan(root,f)
+            elif a.cmd=="cast-lock":
+                result=series.cast_lock(root,f,a)
+            elif a.cmd=="dailies":
+                result=dailies.process(root,f,a)
+            elif a.cmd=="follow":
+                result=performance.follow(root,f,a)
+            elif a.cmd=="publicity":
+                result=publicity.build(root,f,a)
             elif a.cmd=="flow-finish":
                 result=flow.finish(root,f,a)
             elif a.cmd=="flow" or a.cmd.startswith("flow-"):

@@ -1,5 +1,7 @@
 # 从一张首帧到 8 秒动物喜剧
 
+想看多镜头竖屏制作，先看[打工仓鼠的 24 秒成片与续集](Office.md)。这里用横屏兔子示范单镜试拍。
+
 [回到首页](../README.md#flow) · [播放中文成片](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) · [下载 MP4](../media/flow-seat-zh.mp4) · [中文 SRT](../media/flow-seat-zh.srt) · [样式 ASS](../media/flow-seat-zh.ass)
 
 | 开拍前 | 拍完后 |
