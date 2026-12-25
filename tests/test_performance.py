@@ -80,7 +80,8 @@ def test():
         call("flow-finish","early",fail="dialogue no longer matches")
         call("follow","--apply")
         assert call("follow")["changes"]==[]
-        assert load(p/"voice-plan.json")[0]["text"]=="收到，老板。"
+        assert load(film)["captions"][0]["text"]=="收到，老板。"
+        assert load(p/"voice-plan.json")==[] and load(p/"sound-plan.json")["mode"]=="silent"
         assert load(next((p/"archive").glob("before-follow-*")))==f
         res=call("flow-finish","episode","--captioned")
         assert res["frames"]==48 and res["seconds"]==2 and res["publicity"]["at"]<1.4

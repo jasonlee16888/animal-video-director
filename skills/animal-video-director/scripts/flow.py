@@ -212,6 +212,7 @@ def finish(root, f, a):
     from finish import cut
     from conform import conform
     from project import plan
+    import speech
     import tempfile
     from zipfile import ZipFile, ZIP_DEFLATED
     ledger = load(root/"ledger.json")
@@ -226,20 +227,33 @@ def finish(root, f, a):
         need(end-start+1==len(shots), "select a contiguous pilot in film.json or cut an explicit range")
     warnings = []
     performance.check_sync(root,f,ledger)
+    if a.wordless or speech.wants_beds(f):
+        need(not (a.speech or a.voice), "cannot combine voice recordings with a wordless mix")
+        need(not a.compare, "comparison needs a voiced cut")
+    need(not a.compare or f["sound"]=="mix", "comparison needs a sound mix")
+    if a.compare:
+        need(a.voice or a.speech or any(t["role"]=="voice" for t in f["tracks"]),
+             "comparison needs a voice track")
     if not a.speech:
         plan(root,f)
     if any(getattr(a,k) is not None for k in ("native_db","voice","speech","score","foley","room")):
         warnings = conform(root,f,a)["warnings"]
         f = load(root/"film.json")
-    options = Namespace(version=a.version, preview=(shots[0]["id"]+":"+shots[-1]["id"]) if preview else None,
-        hd=a.hd, mute=False, require_voice=(f["sound"]=="mix" and not a.wordless),
+    mode = speech.treatment(f)[0]
+    if a.wordless and mode != "silent":
+        mode = "wordless"
+    options = Namespace(version=a.version, wordless=a.wordless, compare=a.compare, preview=(shots[0]["id"]+":"+shots[-1]["id"]) if preview else None,
+        hd=a.hd, mute=False, require_voice=mode not in ("silent","wordless"),
         burn=False if a.sidecars else (True if a.captioned else None), cover=a.cover, font=a.font)
     result = cut(root,f,options)
+    result["speech_mode"] = mode
     result["audio_warnings"] = warnings
     if "captioned" in result:
         with tempfile.TemporaryDirectory(dir=target) as td:
             archive = Path(td)/"edit-kit.zip"
             with ZipFile(archive,"x",compression=ZIP_DEFLATED) as bundle:
+                if "wordless" in result:
+                    bundle.write(result["wordless"], "wordless.mp4")
                 for key in ("path","srt","ass"):
                     file = Path(result[key])
                     bundle.write(file,"clean"+file.suffix)
@@ -247,7 +261,7 @@ def finish(root, f, a):
                 need(bundle.testzip() is None,"failed to verify edit kit")
             archive.replace(target/archive.name)
             result["kit"] = str(target/archive.name)
-    files = [Path(result[k]) for k in ("path","captioned","srt","ass","kit","notices") if k in result]
+    files = [Path(result[k]) for k in ("path","captioned","srt","ass","kit","notices","wordless") if k in result]
     ledger["flow_export"] = dict(version=a.version, media=sources(f,ledger),
                                  files={file.name:digest(file) for file in files})
     dump(root/"ledger.json",ledger)

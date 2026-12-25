@@ -7,11 +7,15 @@ import tempfile
 import unicodedata
 from pathlib import Path
 sys.dont_write_bytecode = True
-from project import ROOT, STYLES, load, need, number, probe, run, write
+from project import ROOT, LOCAL_STYLES, STYLES, load, need, number, probe, run, write
 
 # Light, emphasis, edge, shadow. The two layout planes keep a prop or a landing clear.
 COLORS = {
     "A1": ("FFFBF2", "FFD17F", "17162A", "101329"),
+    "A2": ("FFF8F1", "FFA5B8", "172533", "0D1924"),
+    "B1": ("FFF8E4", "FFCC82", "4A293A", "291D32"),
+    "A5": ("FFF8E9", "FFD574", "36201C", "251413"),
+    "A6": ("F0F9FF", "92EEFF", "112943", "071729"),
     "B2": ("FFF6E1", "FFCF70", "4B231E", "401D1C"),
     "B4": ("FFFFFF", "66FDE8", "12143D", "12143D"),
 }
@@ -70,6 +74,7 @@ def read_srt(path):
 
 
 def example(style, lang="zh"):
+    need(style in LOCAL_STYLES, "no demo timeline for this style, use project captions")
     data=load(ROOT/"examples"/style.lower()/"captions.json")
     out=[]
     for row in data:
@@ -169,6 +174,7 @@ def main():
         data=load(a.json)
         cues=data["captions"] if isinstance(data,dict) else data
     else:
+        need(a.style in LOCAL_STYLES, "use --srt or --json for this style")
         _,dur=probe(a.source,"video")
         need(abs(dur-(10 if a.style=="A1" else 20))<.05,"duration inconsistent with example")
         cues=example(a.style,a.example)

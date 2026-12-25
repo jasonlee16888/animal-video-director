@@ -6,6 +6,7 @@ import dub
 import notices
 import performance
 import series
+import speech
 import tempfile
 from project import (digest,dump,fingerprint,FORMATS,ident,load,local,need,now,number,
                      probe,run,validate,write)
@@ -31,12 +32,16 @@ def inspect(path, fps, frames, sound):
     if sound:
         audio,dur = probe(path,"audio")
         need(abs(dur-d)<.12,"audio duration drift")
-        cmd += ["-af","volumedetect"]
+        cmd += ["-af","silencedetect=noise=-75dB:d=0.30,volumedetect"]
         properties.update(seconds=dur,codec=audio["codec_name"])
     log = run(cmd+["-f","null","-"]).stderr
     for line in log.splitlines():
         if "black_start:" in line or "freeze_start:" in line or "freeze_duration:" in line:
             flags.append(line.split("] ")[-1])
+        tail = re.search(r"silence_end: ([0-9.]+) .*silence_duration: ([0-9.]+)",line)
+        if tail and abs(float(tail[1])-d)<.05:
+            properties["quiet_end_seconds"]=float(tail[2])
+            flags.append("quiet ending ("+tail[2]+"s). Listen for a lost effect or deliberate pause.")
         m = re.search(r"(max|mean)_volume: ([-.0-9]+) dB",line)
         if m:
             properties[m[1]+"_dbfs"]=float(m[2])
@@ -68,9 +73,10 @@ def cut(root, f, a):
         for key in {s["take"] for s in tl}:
             if key in l["media"]:
                 need(not issue_step(root,f,l,key), "unresolved visual review for "+key)
+    exclude_voice = getattr(a,"wordless",False) or speech.wants_beds(f)
     if f["sound"]=="mix" and not a.mute:
         from conform import check_conform
-        check_conform(root,f,validate(f),l)
+        check_conform(root,f,validate(f),l,skip_voice=exclude_voice)
     fps = f["fps"]
     w,h=FORMATS[f["ratio"]]
     if a.hd:
@@ -118,10 +124,13 @@ def cut(root, f, a):
     sound = f["sound"]=="mix" and not a.mute
     tracks=[]
     voices=[]
-    must_speak=getattr(a,"require_voice",False)
+    compare = getattr(a,"compare",False)
+    must_speak=getattr(a,"require_voice",False) or compare
+    need(not (exclude_voice and must_speak), "wordless conflicts with required voice or comparison")
     need(sound or not must_speak,"voice needs a non-muted mix")
     if sound:
-        for j,(tr,y,z,skip) in enumerate(segment(f["tracks"],start,end,"at")):
+        active = [t for t in f["tracks"] if not (exclude_voice and t["role"]=="voice")]
+        for j,(tr,y,z,skip) in enumerate(segment(active,start,end,"at")):
             p=local(root,tr["file"])
             _,length=probe(p,"audio")
             offset=tr.get("in",0)+skip
@@ -140,6 +149,14 @@ def cut(root, f, a):
                 need(peak and float(peak[1])>-65,"silent or near-silent voice track")
         need(voices or not must_speak,"no voice track scheduled in this interval")
         need(voices or tracks, "mix requested without tracks in range. Supply tracks or explicitly request a silent review.")
+        if compare:
+            need(tracks, "comparison needs room, effects or score in this interval")
+            # Split the aligned beds before ducking. The two cuts share every picture packet.
+            bed = dub.bus(filters,tracks,"aligned",duration)
+            filters.append(bed+"asplit=2[withspeech][plain]")
+            filters.append("[plain]alimiter=limit=0.86:level=false:latency=true,"
+                           f"apad,atrim=duration={duration:.8f}[alternate]")
+            tracks=["[withspeech]"]
         dub.mix(filters,voices,tracks,duration)
     cmd=["ffmpeg","-y","-loglevel","error","-xerror","-filter_complex_threads","2",*sources,
          "-filter_complex",";".join(filters),"-map","[outv]"]
@@ -155,10 +172,21 @@ def cut(root, f, a):
         mp4=d/("preview.mp4" if a.preview else "clean.mp4")
         if layer:
             write(d/"notices.ass",layer)
-        run(cmd+settings+[mp4],cwd=d)
+        extra = ["-map","[alternate]","-c:a","aac","-b:a","192k","-map_metadata","-1",d/"bed.m4a"] if compare else []
+        run(cmd+settings+[mp4]+extra,cwd=d)
         report=inspect(mp4,fps,frames,sound)
         report.update(source_checks=checks,voice_tracks=len(voices),ducking=bool(voices and tracks),generated=now(),kind="preview" if a.preview else "master",
                       muted_for_review=bool(a.mute),range=[start,end])
+        report["speech_mode"] = ("silent" if not sound else "wordless" if not voices
+                                 else speech.treatment(f)[0])
+        if compare:
+            alternate=d/"wordless.mp4"
+            run(["ffmpeg","-v","error","-xerror","-n","-i",mp4,"-i",d/"bed.m4a",
+                 "-map","0:v:0","-map","1:a:0","-c","copy","-movflags","+faststart",
+                 "-map_metadata","-1",alternate])
+            (d/"bed.m4a").unlink()
+            report["wordless"]=inspect(alternate,fps,frames,True)
+            report["wordless"].update(voice_tracks=0,ducking=False,speech_mode="wordless")
         caps=[dict(cap,start=y,end=z) for cap,y,z,_ in segment(f["captions"],start,end,"start")
               if round(y*100)<round(z*100)]
         if caps and a.burn is not False:
@@ -188,6 +216,8 @@ def cut(root, f, a):
         result["notices"]=str(outdir/"notices.ass")
     if caps:
         result.update(srt=str(outdir/"captions.srt"),ass=str(outdir/"captions.ass"))
+    if compare:
+        result.update(wordless=str(outdir/"wordless.mp4"), wordless_warnings=report["wordless"]["warnings"])
     if "captioned" in report:
         result.update(captioned=str(outdir/"captioned.mp4"),
                       caption_warnings=report["captioned"]["warnings"])
@@ -197,7 +227,9 @@ def cut(root, f, a):
 def review(root,a):
     d=local(root,"exports/"+ident(a.version))
     data=load(d/"review.json")
-    r=data["captioned"] if a.captioned else data
+    name = "captioned" if a.captioned else "wordless" if a.wordless else None
+    need(not name or name in data, "this version has no "+str(name)+" alternate")
+    r=data[name] if name else data
     src=local(d,r["file"])
     need(digest(src)==r["sha256"], "export changed, review its new version")
     if a.at is not None:

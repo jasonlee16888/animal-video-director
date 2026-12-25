@@ -14,6 +14,8 @@ import series
 import publicity
 import dailies
 import performance
+import looks
+import speech
 
 
 def parser():
@@ -24,15 +26,19 @@ def parser():
         q.add_argument("project",type=Path)
         return q
     subs.add_parser("doctor",help="check tools")
-    q=sub("new","initialize an episode, optionally from a series or the cinema plan")
+    subs.add_parser("styles",help="list local films and four Flow pilots")
+    q=sub("new","initialize an episode from an idea, existing cast or storyboard")
     q.add_argument("--idea",default="")
     starter=q.add_mutually_exclusive_group()
     starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes"])
+    starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="8-second portrait board and reference frame")
     starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
     q.add_argument("--style",choices=STYLES)
     q.add_argument("--ratio",choices=FORMATS)
     q.add_argument("--mode",choices=MODES,default="plan")
     q.add_argument("--sound",choices=("silent","mix"),default="mix")
+    q.add_argument("--speech-mode", choices=speech.MODES, help="override automatic voice direction")
+    q.add_argument("--story-beat", choices=tuple(speech.BEATS), help="what the sound contributes to the scene")
     starter.add_argument("--cast-from",metavar="PROJECT")
     sub("plan","validate film.json, write prompts, board and edit list")
     sub("status","show media gaps, uncertain jobs and credit exposure")
@@ -72,7 +78,9 @@ def parser():
     q.add_argument("version")
     recordings(q)
     q.add_argument("--no-publicity",action="store_true",help="skip cover and post drafts")
-    q.add_argument("--wordless",action="store_true",help="allow mix with no voice")
+    vocal = q.add_mutually_exclusive_group()
+    vocal.add_argument("--wordless",action="store_true",help="omit all separate voice tracks in this mix")
+    vocal.add_argument("--compare",action="store_true",help="also export the same clean picture with beds alone")
     captions=q.add_mutually_exclusive_group()
     captions.add_argument("--captioned",action="store_true",help="require burned captions")
     captions.add_argument("--sidecars",action="store_true",help="no burn-in")
@@ -85,6 +93,9 @@ def parser():
     q.add_argument("--hd",action="store_true",help="1920x1080 or 1080x1920 instead of 720p")
     q.add_argument("--mute",action="store_true",help="explicitly request a silent review")
     q.add_argument("--require-voice",action="store_true",help="fail if no audible voice track is scheduled")
+    variants=q.add_mutually_exclusive_group()
+    variants.add_argument("--wordless",action="store_true",help="skip voice tracks and retain the background")
+    variants.add_argument("--compare",action="store_true",help="also export wordless.mp4 on the same picture")
     burn=q.add_mutually_exclusive_group()
     burn.add_argument("--burn",action="store_true",help="require subtitles in the selected range")
     burn.add_argument("--no-burn",dest="burn",action="store_false",help="write sidecars only")
@@ -97,12 +108,24 @@ def parser():
     q.add_argument("--field",choices=("picture","listening","audience"))
     q.add_argument("--verdict",choices=("pass","revise"))
     q.add_argument("--note")
-    q.add_argument("--captioned",action="store_true")
+    target=q.add_mutually_exclusive_group()
+    target.add_argument("--captioned",action="store_true")
+    target.add_argument("--wordless",action="store_true",help="inspect the alternate mix")
     return p
 
 
 def main():
     a=parser().parse_args()
+    if a.cmd=="styles":
+        items = [{"code":key,"name":name,"type":"local film","seconds":seconds}
+                 for key,name,seconds in (("A1","电影三维",10),("B2","彩色手绘",20),("B4","像素剧场",20))]
+        items.extend(dict(code=k, name=v["name"], type="Flow pilot", title=v["title"], seconds=8,
+                          sample="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/"+k.lower()+".mp4",
+                          bundled="first frame + storyboard",
+                          planned_seconds=8, frame=str(ROOT/"examples"/"looks"/f"{k}.jpg"))
+                     for k,v in looks.LOOKS.items())
+        print(json.dumps(items,ensure_ascii=False,indent=2))
+        return
     if a.cmd=="doctor":
         print(json.dumps({name:shutil.which(name) for name in
                           ["ffmpeg","ffprobe","g++","pkg-config","fc-match"]},indent=2))
@@ -119,7 +142,7 @@ def main():
     root=a.project.resolve()
     need(root!=ROOT and ROOT not in root.parents,"write episode files outside the installed skill")
     if a.cmd=="new":
-        need(a.idea.strip() or a.template,"supply --idea or --template cinema")
+        need(a.idea.strip() or a.template or a.style_pilot,"supply --idea, --template or --style-pilot")
         result=init(root,a)
     else:
         f=load(root/"film.json")

@@ -8,7 +8,7 @@
 
 Give a coding agent an idea. Watch the hardest shot first, then finish the short with sound, story captions and a clean master.
 
-[Watch](#films)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
+[Seven styles](#portraits)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
 </div>
 
@@ -35,6 +35,49 @@ Plan the 24-second sequel with voice directions and cover copy. No generation ye
 ~~~
 
 Episode 02 is an [unfilmed storyboard](../skills/animal-video-director/references/five-minutes.json). Start a different story with [the same actor](../skills/animal-video-director/references/series.md). Inspect [contact frames and adjacent shots](../skills/animal-video-director/references/dailies.md), match [lines and inserts](../skills/animal-video-director/references/acting.md) to the observed actions and draft [a cover and post](../skills/animal-video-director/references/publicity.md). Software flags motion changes. A visual review is still necessary for identity and anatomy. Each episode starts with its own zero budget.
+
+<a id="portraits"></a>
+
+## Four portrait films, eight seconds each
+
+Click a loop for the full cut with sound. Each started from one original image and one Flow take. The raccoon needs an excuse. The mouse needs to be heard over a swirl of coffee. The last two rely on gestures and sound.
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top">
+<b>A2 · Wildlife comedy</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4"><img src="../media/looks/a2.gif" width="100%" alt="A raccoon caught carrying a pink doughnut"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4">▶ Caught in the Act</a></b><br>
+<sub>Mandarin inner voice</sub><br><a href="../media/looks/a2.mp4">MP4</a> · <a href="../media/looks/a2.srt">SRT</a> · <a href="../media/looks/a2.ass">ASS</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>A5 · Tabletop macro</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4"><img src="../media/looks/a5.gif" width="100%" alt="A mouse on a teaspoon pulls a lifebuoy"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4">▶ Sugar Cube Rescue</a></b><br>
+<sub>Mandarin call</sub><br><a href="../media/looks/a5.mp4">MP4</a> · <a href="../media/looks/a5.srt">SRT</a> · <a href="../media/looks/a5.ass">ASS</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>B1 · Painted animation</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4"><img src="../media/looks/b1.gif" width="100%" alt="A kitten reaches for a red umbrella"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4">▶ Room for Two</a></b><br>
+<sub>Rain and a train</sub><br><a href="../media/looks/b1.mp4">MP4</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>A6 · Epic fantasy</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4"><img src="../media/looks/a6.gif" width="100%" alt="A fox on a cliff meets a city-sized whale"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4">▶ The Last Sky Whale</a></b><br>
+<sub>Score and water</sub><br><a href="../media/looks/a6.mp4">MP4</a>
+</td>
+</tr>
+</table>
+
+[First frames and production notes in Chinese](Portraits.md) · [Three local animation styles](#films) · [Sound direction](../skills/animal-video-director/references/voices.md)
+
+~~~text
+Use $animal-video-director to plan an eight-second portrait short in A2.
+An otter tells itself business has been terrible. All three clams are under its paws.
+Let the shells click before we hear the excuse. Start with the board only.
+~~~
 
 ## The Best Seat · One take, a different ending
 
@@ -128,7 +171,7 @@ Keep the second camera locked and label the sequence as a simplified demonstrati
 
 ## Who is talking?
 
-The Mandarin recordings are internal monologues, with no lip sync. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
+The rabbit and hamster have Mandarin inner voices. The mouse calls to a sugar cube. The fox and the kitten need no lines. When separate stems are available, ask for a comparison cut on the same picture. Use --compare with cut or flow-finish. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
 
 | Film | English | Chinese | Source and timing |
 |---|---|---|---|

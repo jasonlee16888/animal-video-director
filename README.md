@@ -6,9 +6,9 @@
 
 ### 17:59，电脑合上一半，老板发来一句“帮我跑一下数据”。
 
-**给 AI 一句话，拍一集有剧情、有配音、有字幕的动物短剧。下一集，还能找回这只仓鼠。**
+**给 AI 一个生活里的小尴尬，拍成一集动物短剧。选画风、拍分镜、配音和加字幕，下一集还能找回同一只仓鼠。**
 
-[看 24 秒成片](#overtime)　·　[拍下一集](#sequel)　·　[快速安装](#start)　·　[三种画风](#films)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[封面和文案](#kit)　·　[常见问题](#faq)
+[看 24 秒成片](#overtime)　·　[拍下一集](#sequel)　·　[快速安装](#start)　·　[七种画风](#films)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[封面和文案](#kit)　·　[常见问题](#faq)
 
 </div>
 
@@ -41,6 +41,52 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 </td>
 </tr>
 </table>
+
+<a id="films"></a>
+
+## 七种画风，先挑一只想追下去的主角
+
+**点动图，开声音看完整的 8 秒。** 这四条竖屏短片各用一个 Google Flow 镜头，剪辑时按角色实际做出的动作决定要不要说话。
+
+<table width="100%">
+<tr>
+<td width="25%" align="center" valign="top">
+<b>A2 · 超写实动物电影</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4"><img src="media/looks/a2.gif" width="100%" alt="浣熊叼着粉色甜甜圈，被手电照了个正着"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a2.mp4">▶ 抓个正着</a></b><br>
+一口没吃，能退吗<br><sub>普通话心声</sub><br><a href="media/looks/a2.mp4">MP4</a> · <a href="media/looks/a2.srt">SRT</a> · <a href="media/looks/a2.ass">ASS</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>A5 · 微缩世界摄影</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4"><img src="media/looks/a5.gif" width="100%" alt="小鼠蹲在茶匙上，用救生圈捞咖啡里的方糖"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a5.mp4">▶ 方糖救援队</a></b><br>
+救援队只有一把茶匙<br><sub>普通话喊话</sub><br><a href="media/looks/a5.mp4">MP4</a> · <a href="media/looks/a5.srt">SRT</a> · <a href="media/looks/a5.ass">ASS</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>B1 · 日系治愈动画</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4"><img src="media/looks/b1.gif" width="100%" alt="夕阳下，灰猫伸爪去接柴犬的红伞"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/b1.mp4">▶ 伞往这边偏</a></b><br>
+它把伞让给了小猫<br><sub>雨声与电车</sub><br><a href="media/looks/b1.mp4">MP4</a>
+</td>
+<td width="25%" align="center" valign="top">
+<b>A6 · 史诗奇幻电影</b><br><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4"><img src="media/looks/a6.gif" width="100%" alt="悬崖边的小狐狸仰头，鲸鳍从云海里升起"></a><br>
+<b><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@9827052c3794d7783233b354471ded71e68335f3/media/looks/a6.mp4">▶ 最后一班云鲸</a></b><br>
+末班车从云里游来<br><sub>配乐与水声</sub><br><a href="media/looks/a6.mp4">MP4</a>
+</td>
+</tr>
+</table>
+
+浣熊嘴里还叼着甜甜圈，先听它怎么给自己找借口。再看最后一条，狐狸伸出爪子后，试着听听蓝光亮起来的那一刻。
+
+[四张首帧和拍摄拆解](docs/Portraits.md)　·　[另外三种画风，电影三维、彩色手绘、像素剧场](#local-films)　·　[安装](#start)
+
+~~~text
+用 $animal-video-director 拍超写实动物喜剧《今天没开张》。
+海獭守着空空的摊位叹气，爪子底下却露出了三枚贝壳。
+等贝壳碰出声音，再让它在心里说一句。别让它张嘴。
+先看 8 秒竖屏分镜、台词和声音安排，暂不生成视频。
+~~~
 
 <a id="sequel"></a>
 
@@ -113,7 +159,9 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 
 [查看完整流程和实测范围](docs/Flow.md)　·　[查看浏览器操作代码](skills/animal-video-director/scripts/flow_browser.js)　·　[断点恢复](skills/animal-video-director/references/flow.md)
 
-<a id="films"></a>
+<a id="local-films"></a>
+
+### 三部可以在本地重做的动画
 
 <table width="100%">
 <tr>
@@ -182,7 +230,7 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 
 <a id="styles"></a>
 
-## 三间放映厅
+## 三部本地动画，逐镜拆开看
 
 | 想让观众注意什么 | 先试这一种 | 适合拍什么 |
 |---|---|---|
@@ -340,6 +388,12 @@ Google Flow 生成三个 8 秒镜头。普通话内心独白、老板的消息�
 
 ## 给动物配音，先听它什么时候改口
 
+**同样是 8 秒，浣熊需要一句谎话，狐狸只需要一次击掌。**
+
+《抓个正着》里，“那个……”和“我来退货的”是一口气说完的。字幕分两次出现，声音不用拆成两次录。《最后一班云鲸》拿掉了结尾的独白，留给水滴、风声和光圈。[听四条短片](#films)
+
+导演会先看动作，再选心声、对白、旁白或无对白。指定台词会保留。想听两版，可以直接说“保持同一段画面，再给我一版去掉人声的”。有独立分轨时，两版共用同一段画面，省去重拍。
+
 **[听仓鼠反悔](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4)　·　[听灰兔吐槽](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4)　·　[对比没有人声的版本](#downloads)**
 
 仓鼠说“算了，不要了”，留一秒给橡果在地上滚。等它又盯住那颗橡果，再小声补一句“可它还挺大一颗的”。这句得听起来像是说给自己听的。
@@ -403,13 +457,15 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 ~~~
 
 - **有对白或旁白**，按最终录音核对原话、断句和时间。人物心声与听写稿分开处理。
-- **没有对白**，默认由助手替一个角色写短句。中文需求交中文字幕，也可以点名英文或要求全程无字。
+- **没有对白**，动作讲得清就把画面留给角色。也可以只加心声字幕，或单独标注重要的声音。
 - **字挡动作**，整句换位置。兔子用暖金强调词，仓鼠用米白字配棕色描边，企鹅用冰蓝强调词。跳跃和落地各有自己的留白。
 - **想自己剪**，SRT 保留文本和时间，ASS 还保留字色与位置。用无字原片换字幕，免得叠出两层字。
 
 <a id="downloads"></a>
 
 ### 片库与可编辑字幕
+
+[四部竖屏短片及两组中文字幕](#films)　·　[首帧与分镜命令](docs/Portraits.md)
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
@@ -440,7 +496,7 @@ python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
 |---|---|---|
 | 适合 | 动作时机、物体接触、像素队列、固定角色续集 | 复杂镜头、自然材质、风格探索 |
 | 实际做法 | 由助手编排动作，运行三维、绘图或像素程序，再剪辑 | 助手操作 Flow 网页，核价、逐条生成、下载原片，审片后再续拍 |
-| 费用和账号 | 仓库内三条样片能离线复现，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
+| 费用和账号 | 三部本地动画能离线复现，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
 | 仓库提供 | 三部可播放样片、原始动画程序、分轨声音、双语字幕 | [32 秒竖屏分镜](skills/animal-video-director/references/cinema.json)、[模型拍摄和断点恢复](skills/animal-video-director/references/flow.md) |
 
 **[从首帧到 8 秒彩蛋版](docs/Flow.md)**。可以先看样片，再拿自己的故事试拍。选只看试拍时，导演只做最难的一个镜头。选自动成片时，导演会在授权范围内继续制作。
@@ -538,10 +594,11 @@ python3 tests/dubbing.py
 python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
 python3 tests/flow.py
 python3 tests/test_conform.py
+python3 tests/test_voice_cuts.py
 node tests/flow_browser.js
 ~~~
 
-第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。后三条分别检查生成任务的恢复、对白与原声对齐、网页操作的防重复提交逻辑。最后一条用 Node.js 和模拟页面，不访问账号。技术检查不能判断观众有没有笑，最终要看完整成片。
+第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。接下来检查生成任务恢复、对白与原声对齐、四个试拍模板、两版画面一致性和片尾声音。最后一条用 Node.js 和模拟页面，不访问账号。技术检查不能判断观众有没有笑，最终要看完整成片。
 
 [导演指令](skills/animal-video-director/SKILL.md) · [画风手册](skills/animal-video-director/references/styles.md) · [工程命令](skills/animal-video-director/references/commands.md) · [字幕制作](skills/animal-video-director/references/captions.md) · [成片复查](skills/animal-video-director/references/review.md)
 
@@ -561,7 +618,7 @@ node tests/flow_browser.js
 
 **能发竖屏吗？**
 
-新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。[打工仓鼠第一集](#overtime)用的就是 9:16。下面的三部本地动画示例采用 16:9。
+新项目可以指定 9:16。横版的企鹅需要重新排队，让领队和队尾都进画面。兔子要把银幕、耳朵和后排视线排成前后层次。[打工仓鼠第一集](#overtime)用的就是 9:16。[四部新试拍](#films)也是竖屏，三部本地动画采用 16:9。
 
 **需要 Google AI Pro、API Key 或独立显卡吗？**
 

@@ -10,10 +10,12 @@ import shutil
 import subprocess as sp
 import tempfile
 import series
+import looks
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
-STYLES = ("A1", "B2", "B4")
+LOCAL_STYLES = ("A1", "B2", "B4")
+STYLES = LOCAL_STYLES + tuple(looks.LOOKS)
 FORMATS = {"16:9": (1280, 720), "9:16": (720, 1280)}
 MODES = ("plan", "preview", "auto")
 
@@ -92,7 +94,14 @@ def probe(path, kind):
 def init(root, a):
     need(not root.exists() or not any(root.iterdir()), "choose a new or empty project folder")
     frames = []
-    if a.template:
+    pilot = getattr(a, "style_pilot", None)
+    if pilot:
+        need(not a.style or a.style == pilot, "style conflicts with the selected pilot")
+        need(not a.ratio or a.ratio == "9:16", "portrait pilot expects 9:16")
+        need(not a.idea.strip(), "use --style with --idea for a custom story, or --style-pilot alone")
+        sheet = looks.board(pilot)
+        frames.append(f"{pilot}.jpg")
+    elif a.template:
         need(a.template in ("cinema","flow-test","overtime","five-minutes"),"unknown storyboard")
         sheet = load(ROOT / "references" / (a.template+".json"))
         if a.ratio:
@@ -118,20 +127,30 @@ def init(root, a):
     root.mkdir(exist_ok=True, parents=True)
     for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
         (root/folder).mkdir(exist_ok=True)
+    frame_dir = ROOT / "examples" / ("looks" if pilot else "a1")
     for name in frames:
-        shutil.copyfile(ROOT/"examples"/"a1"/name,root/"assets"/name)
+        shutil.copyfile(frame_dir / name,root/"assets"/name)
     if "publicity" in sheet:
         dump(root/"publicity.json", sheet.pop("publicity"))
     sheet.update(mode=a.mode, sound=a.sound, brief=a.idea or sheet.get("brief",sheet["title"]))
+    if getattr(a,"story_beat",None):
+        sheet["story_beat"] = a.story_beat
+    if getattr(a,"speech_mode",None):
+        sheet["speech"] = a.speech_mode
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
-    write(root/"sources.md", "# Sources, permissions and adaptation boundaries\n")
+    sources = "# Sources, permissions and adaptation boundaries\n"
+    if pilot:
+        sources += f"\nassets/{pilot}.jpg · original AI-generated portrait study for {sheet['title']}. Still image only.\n"
+    write(root/"sources.md", sources)
     write(root/"cast"/"episode.md", "# Scene, prop state, character knowledge and last pose\n")
     return {"created":str(root), "style":sheet["style"], "mode":a.mode}
 
 
 def validate(f):
     from performance import check_inserts
+    from speech import treatment
+    treatment(f)
     import notices
     need(f["style"] in STYLES and f["mode"] in MODES, "invalid style or mode")
     need(f["ratio"] in FORMATS and f["fps"] in (24,25,30,48,50,60), "ratio/fps unsupported")
@@ -198,8 +217,10 @@ def validate(f):
 def prompt(f, key):
     t = f["takes"][key]
     cast = series.lines(f,key)
+    art = looks.LOOKS.get(f["style"])
+    direction = art["look"] + "\n" if art else ""
     return (f'{key} · {f["style"]} · {f["ratio"]} · {t["seconds"]}s · 1 take\n'
-            + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
+            + direction + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
             + "No text, no logos, no embedded sound. Maintain anatomy, prop ownership and light direction.\n")
 
 
@@ -213,15 +234,19 @@ def plan(root, f):
     for s in tl:
         body.extend([f'## {s["id"]}   {s["start"]:.2f}–{s["end"]:.2f} s   /   {s["take"]}',"",
                      s["before"]+" → "+s["action"]+" → "+s["after"],"",s["check"],""])
+    if f.get("sound_note") and f["sound"] == "mix":
+        body.extend(["## Sound direction", "", f["sound_note"], ""])
     if f["captions"]:
         body.extend(["## Subtitle cues",""])
         for c in f["captions"]:
             body.append(f'{c["start"]:.2f}–{c["end"]:.2f} s · {c.get("position","bottom")} · {c["text"]}\n')
     # Rebuilt from the current edit. Dry recordings stay separate from this draft.
-    lines=[dict(file=f"{j:03}.wav", speaker=c.get("speaker","lead"),
-                start=c["start"],end=c["end"],text=c["text"],
-                direction=series.direction(f,c)) for j,c in enumerate(f["captions"],1)]
+    import speech
+    lines, sound = speech.plan(f,tl)
     dump(root/"voice-plan.json",lines)
+    dump(root/"sound-plan.json",sound)
+    body.extend(["## 配音安排 · "+sound["mode"], "", sound["reason"], sound["direction"], ""])
+    body.extend("- "+note for note in sound["checks"])
     write(root/"board.md","\n".join(body))
     return {"shots":len(tl),"seconds":tl[-1]["end"],"takes":len(f["takes"]),
             "requested_source_seconds":sum(t["seconds"] for t in f["takes"].values())}

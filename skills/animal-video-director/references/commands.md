@@ -17,6 +17,18 @@ Invoke new once in a fresh location. For a sequel add --cast-from /absolute/path
 python3 "$AV/scripts/demo.py" B4 /absolute/new/example --hd
 ~~~
 
+## Four portrait studies
+
+`styles` lists the films and the studies separately by type. Use one starter per empty project. For the exact example choose A2, B1, A5 or A6 with --style-pilot. The default mode only plans. Each study copies a local first frame, assembles one eight-second take and drafts the sound direction. The installed package contains no pilot sound or videos. The sample links point to the four completed shorts. A new shoot makes a fresh performance. When the user orders a test shoot use --mode preview in the new project and follow the usual [Flow workflow](flow.md) within the approved limits.
+
+~~~sh
+python3 "$AV/scripts/avd.py" styles
+python3 "$AV/scripts/avd.py" new "$P" --style-pilot A6
+python3 "$AV/scripts/avd.py" plan "$P"
+~~~
+
+For new characters, use --style with --idea instead. This carries over only the visual treatment. Fill in the custom story, design a new reference frame and set takes.C01.first_frame to its project-relative path. The look is prepended to each model prompt automatically. Read [the corresponding study](styles.md) for contact checks and audio. Do not use a sample's cast or location unless requested. A wide composition needs its own frame.
+
 ## Direct a new episode
 
 Edit the newly created film.json yourself. The initialized record is deliberately blank for a fresh brief. The agent authors the episode. Do not ask the user to supply JSON. See cinema.json for the complete five-take case. This minimal self-contained silent shot shows the input contract.
@@ -43,7 +55,7 @@ Edit the newly created film.json yourself. The initialized record is deliberatel
 ~~~
 
 - Use relative local paths inside P. Keep IDs alphanumeric with optional underscores or hyphens. Intervals are seconds, start inclusive, end exclusive. Prefer exact frame multiples. Output times are derived from shot order. Never edit edit.json as the source of truth.
-- Run plan to write board.md, edit.json, voice-plan.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.
+- Run plan to write board.md, edit.json, sound-plan.json, voice-plan.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.
 - Use status after any interruption. Recheck flagged sources and regenerate only if needed. To import a replacement, add --replace. The previous file stays in takes. If a prompt has changed, review any existing take for relevance before re-ingesting it. Never count previously rejected footage as paid again.
 
 ~~~sh
@@ -56,7 +68,7 @@ python3 "$AV/scripts/avd.py" review "$P" proof01 --at 1.5
 
 ## Compose audio and finish
 
-For a spoken mix, use --require-voice during cut. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is discarded by default. Use [conform](conform.md) to align approved recordings and optionally enable the reviewed native track. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
+Choose the [speech approach](voices.md) before recording. For a spoken mix, use --require-voice during cut. Add --compare for a matching speech-free alternate, or use --wordless alone to omit separate human voices. To import existing lines or a finished voice stem, see [Voice direction](voices.md). For a mix, put files in audio/ and change sound to mix. Source-video sound is discarded by default. Use [conform](conform.md) to align approved recordings and optionally enable the reviewed native track. Extract any authorized production audio explicitly and schedule it. Each track object uses file, role (voice, room, foley, score), at (film seconds), seconds (trimmed length), optional in (source seconds), and db (gain in dB, default 0). For example, a contact at source 3.0 s in an interval starting at 1.0 s that begins at film 6.0 s lands at film 8.0 s.
 
 ~~~json
 {"role":"foley","file":"audio/contact.wav","at":8,"in":0.1,"seconds":0.42,"db":-3}
@@ -68,7 +80,7 @@ Use non-overlapping captions like the following. Each export clips and remaps ca
 {"start":0.35,"end":1.6,"text":"谁又把闹钟捡回来了"}
 ~~~
 
-After approval set mode to auto in film.json. Use a new version name for every export. Use --burn to require captions, --no-burn for external caption files only, or an empty captions array for a text-free job. Use --mute for an explicitly silent review. Every export includes a cover, contact sheet, timeline, film snapshot and review report. The master is clean.mp4 and a review range uses preview.mp4. With cues the default also yields captioned.mp4, captions.srt and captions.ass.
+After approval set mode to auto in film.json. Use a new version name for every export. Use --burn to require captions, --no-burn for external caption files only, or an empty captions array for a text-free job. Use --mute for an explicitly silent review. Review the alternate with review PROJECT VERSION --wordless. Every export includes a cover, contact sheet, timeline, film snapshot and review report. The master is clean.mp4 and a review range uses preview.mp4. With cues the default also yields captioned.mp4, captions.srt and captions.ass.
 
 ~~~sh
 python3 "$AV/scripts/avd.py" cut "$P" v01 --cover 1.25 --hd

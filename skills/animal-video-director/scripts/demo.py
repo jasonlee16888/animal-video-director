@@ -5,13 +5,14 @@ sys.dont_write_bytecode=True
 import argparse, shutil
 from pathlib import Path
 from types import SimpleNamespace as NS
-from project import ROOT, STYLES, dump, init, job, load, need, plan, run
+from project import ROOT, LOCAL_STYLES, dump, init, job, load, need, plan, run
 from finish import cut
 import captions
 import dub
 
 
 def example(style):
+    need(style in LOCAL_STYLES, "choose a local film with demo.py or use avd.py new --style-pilot")
     if style=="A1":
         return ("最佳观影位",10,7.04,"露天影院的蓝调暮色，暖黄灯串，木箱和帆船。",
                 {"R1":"橙围巾白兔，长耳朵","R2":"黄围巾灰兔，紧张时左右探头","F":"绿马甲赤狐小贩"},
@@ -57,6 +58,7 @@ def demo(a):
     init(dest,NS(template=None,idea=title,style=a.style,ratio="16:9",mode="auto",
                  sound="silent" if a.silent else "mix",cast_from=None))
     film=load(dest/"film.json")
+    film["speech"] = "inner" if requested=="zh" else "wordless"
     film.update(world=world,cast=cast,takes={"M01":dict(seconds=seconds,cast=list(cast),
                 prompt="。".join(b[2] for b in beats))})
     times=[round(b[0]*24)/24 for b in beats]+[seconds]
@@ -102,7 +104,7 @@ def demo(a):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("style",choices=STYLES)
+    p.add_argument("style",choices=LOCAL_STYLES)
     p.add_argument("project",type=Path)
     p.add_argument("--source",type=Path,help="same timed example, already rendered without sound")
     p.add_argument("--lang",choices=("zh","en","none"),default="zh",help="story caption language")

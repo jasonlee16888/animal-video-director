@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import shutil
 import tempfile
+import speech
 
 from project import digest, dump, fingerprint, load, local, need, plan, probe, validate
 
@@ -17,9 +18,10 @@ def native_tracks(timeline, ledger, gain):
                "at": shot["start"], "seconds": shot["end"]-shot["start"], "db": gain}
 
 
-def check_conform(root, f, timeline, ledger):
+def check_conform(root, f, timeline, ledger, skip_voice=False):
     """Check the full edit, including when only a range will be rendered."""
-    managed = [t for t in f["tracks"] if t.get("avd_conform")]
+    skip_voice = skip_voice or speech.wants_beds(f)
+    managed = [t for t in f["tracks"] if t.get("avd_conform") and not (skip_voice and t["role"]=="voice")]
     if not managed:
         return
     native = [t for t in managed if t["avd_conform"] == "native"]
@@ -28,12 +30,13 @@ def check_conform(root, f, timeline, ledger):
              "native audio is stale after a recut or take change, rerun conform --native-db")
     spoken = [t for t in managed if t.get("cue") is not None]
     if spoken:
-        need(len(spoken) == len(f["captions"]), "dialogue changed, rerun conform --speech")
-        for t, cue in zip(spoken, f["captions"]):
+        cues = speech.spoken(f)
+        need(len(spoken) == len(cues), "dialogue changed, rerun conform --speech")
+        for t, cue in zip(spoken, cues):
             need(t["cue"] == [cue.get("speaker", "lead"), cue["text"]]
                  and t["at"] == cue["start"] and abs(t["at"]+t["seconds"]-cue["end"]) < .001,
                  "cue changed, check recordings and rerun conform --speech")
-    voices = sorted((t for t in f["tracks"] if t["role"] == "voice"), key=lambda t:t["at"])
+    voices = sorted((t for t in f["tracks"] if not skip_voice and t["role"] == "voice"), key=lambda t:t["at"])
     for prev, curr in zip(voices, voices[1:]):
         if prev.get("avd_conform") or curr.get("avd_conform"):
             need(prev["at"]+prev["seconds"] <= curr["at"]+.000001,
@@ -49,6 +52,9 @@ def conform(root, f, args):
     timeline = validate(f)
     need(f["sound"] == "mix", "silent project, do not schedule audio")
     need(not (args.speech and args.voice), "choose numbered speech or one aligned voice stem")
+    if args.speech or args.voice:
+        need(not speech.wants_beds(f),
+             "wordless project, change speech direction before adding a voice")
     inputs = {"voice": args.speech or args.voice, "room": args.room,
               "foley": args.foley, "score": args.score, "native": args.native_db}
     selected = {key for key,value in inputs.items() if value is not None}
@@ -88,7 +94,7 @@ def conform(root, f, args):
         tracks.append(track)
 
     if args.speech:
-        cues = updated["captions"]
+        cues = speech.spoken(updated)
         need(cues, "numbered speech needs caption cues")
         lines = load(local(root, "voice-plan.json"))
         need(len(lines) == len(cues), "stale voice plan, rerun plan and check line order")
@@ -97,7 +103,8 @@ def conform(root, f, args):
             need(line["file"] == name and line["speaker"] == cue.get("speaker","lead")
                  and line["text"] == cue["text"] and line["start"] == cue["start"],
                  "stale voice plan, rerun plan and verify "+name)
-            limit = cues[i+1]["start"] if i+1 < len(cues) else total
+            # A visual-only subtitle can still bound the preceding cue.
+            limit = next((c["start"] for c in updated["captions"] if c["start"]>cue["start"]),total)
             recording(local(Path(args.speech).resolve(), name), "voice", at=cue["start"],
                       cue=cue, limit=limit)
     elif args.voice:

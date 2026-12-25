@@ -15,7 +15,8 @@ DEMOS={"A1":10, "B2":20}
 def bus(filters, labels, name, seconds):
     joined="".join(labels)
     op=f"amix=inputs={len(labels)}:normalize=0:duration=longest," if len(labels)>1 else ""
-    filters.append(f"{joined}{op}apad,atrim=duration={seconds:.8f}[{name}]")
+    trim = "" if seconds is None else f",atrim=duration={seconds:.8f}"
+    filters.append(f"{joined}{op}apad{trim}[{name}]")
     return f"[{name}]"
 
 
@@ -23,8 +24,10 @@ def mix(filters, voices, beds, seconds):
     # Keep the full voice. Duck only the bed, with a slow enough recovery for syllable gaps.
     need(voices or beds, "no audio to mix")
     if voices and beds:
-        voice=bus(filters,voices,"speech",seconds)
-        bed=bus(filters,beds,"bed",seconds)
+        # An EOF on either sidechain input can discard queued frames on the
+        # other branch. Keep both padded. Bound the sum before the limiter.
+        voice=bus(filters,voices,"speech",None)
+        bed=bus(filters,beds,"bed",None)
         filters.append(voice+"asplit=2[narr][control]")
         filters.append(bed+"[control]sidechaincompress=threshold=0.055:ratio=3:attack=12:"
                        "release=290:link=average:detection=rms[under]")

@@ -4,7 +4,7 @@
 
 For a spoken film, transcribe what the audience actually hears in the final cut. Match speaker changes, sentence breaks and pauses. Check names and numbers against the source. Mark inaudible words for review. Never label an invented line as a transcription. Ask for accessible audio or a transcript when necessary. No speech recognition engine is bundled.
 
-For a wordless animal story, pick a single point of view, give it a belief that the picture will test, then let it react. Write a short internal monologue. The shareable cut defaults to the brief's language. An explicit request for a text-free film takes priority. If the user wants accessibility captions, separately annotate meaningful non-speech sounds on the actual audio timeline. Keep this track distinct from invented thoughts.
+For a wordless story leave self-explanatory gestures free of text. If story captions are requested, choose one point of view, write a short thought, and mark it with spoken=false. The shareable cut defaults to the brief's language. An explicit request for a text-free film takes priority. If the user wants accessibility captions, separately annotate meaningful non-speech sounds on the actual audio timeline. Keep this track distinct from invented thoughts.
 
 | Example | Beat | Line | Timing choice |
 |---|---|---|---|
