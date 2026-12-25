@@ -1,44 +1,133 @@
 <div align="center">
 
-[简体中文](../README.md) · [English](English.md)
+[简体中文](../README.md)　·　**English**
 
 # Animal Video Director
 
-**Give your idea a cast of animals.**
+### Two rabbits buy tickets to the same film. Only one can see the screen.
 
-Choose a scene, look at the acting, then finish the film.
+Give a coding agent an idea. Watch the hardest shot first, then finish the short with sound, story captions and a clean master.
+
+[Watch](#films)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
 </div>
 
+<a id="films"></a>
+
 | A1 · Cinematic 3D | B2 · Illustrated animation | B4 · Pixel theatre |
 |:---:|:---:|:---:|
-| [![A rabbit jumps onto a crate at a screening](../media/a1.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4) | [![A hamster stuffs one more acorn into its cheeks](../media/b2.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4) | [![A tiny penguin vaults over the queue](../media/b4.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4) |
-| [The Best Seat · 10 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/a1.mp4) | [One More Acorn · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b2.mp4) | [The First Penguin to Brake · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@b30332528b10f21764bdf989d7be3435c4a58b4a/media/b4.mp4) |
+| [![A rabbit jumps onto a crate at a screening](../media/a1.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [![A hamster stuffs one more acorn into its cheeks](../media/b2.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [![A tiny penguin vaults over the queue](../media/b4.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) |
+| [The Best Seat · 10 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [One More Acorn · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [The First Penguin to Brake · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) |
+| [English SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) |
 
-Each GIF comes from the film it links to. All three demos use original local animation, 24 fps, with separate audio tracks created with Sound. Click an image to watch with sound via jsDelivr, or [download the MP4 files directly from GitHub](../media/).
+Click a GIF to watch a full, dialogue-free film with sound via jsDelivr. [Download the MP4s](../media/) for offline playback. Each film has an original animation program, separate audio stems and editable Chinese and English captions. All three are landscape at 24 fps.
 
-## Start with an idea
+## Why a rabbit?
 
-Install the entire [animal-video-director](../skills/animal-video-director) folder in a compatible agent's skills directory, or ask your agent to install it from this repository. A file workspace and command execution are needed to render.
+The fox needs a customer. The rabbit wants to see a boat. Put a crate under the rabbit in front and let its ears do the selling.
 
-> Use $animal-video-director to make a silent comedy about a hamster that cannot get through its own door. Draw the acting in B2. Let me see the first collision before making the rest.
+| Establish the sail | Jump | Block the view | Watch the reaction |
+|:---:|:---:|:---:|:---:|
+| ![Boat](../media/seat-peek.jpg) | ![Jump](../media/seat-jump.jpg) | ![Ears](../media/seat-ears.jpg) | ![Tilt](../media/seat-lean.jpg) |
 
-For a new episode the agent writes the story, creates the shot plan and adapts the original action and artwork. The demo command reproduces the bundled films. The command line handles media, trims, review frames, captions, audio placement, credit records and versioned exports. It does not authenticate with a video provider.
+When casting a new story, take away the animal's most distinctive feature. If the scene stops working, you probably have the right animal. A hamster can hoard until its cheeks get stuck. A penguin can turn a traffic jam into a belly slide.
+
+<a id="start"></a>
+
+## Start a story
+
+Ask an assistant with Agent Skills, file access and command execution to install the [complete skill directory](../skills/animal-video-director).
+
+~~~text
+Install skills/animal-video-director from https://github.com/jasonlee16888/animal-video-director.
+Check dependencies and show me One More Acorn with English captions.
+~~~
+
+For a new story, specify whether to stop at the board, shoot a test or finish the whole film. The agent writes the episode and creates its actions. The demo command rebuilds the supplied films.
+
+### A1 · Stage a sight line
+
+[![The rabbit can only see ears](../media/a1-zh.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4)
+
+The front rabbit lands before the ears spring upright. The rear rabbit tries both sides, then the fox slides a crate into view. Inspect the contact frames or render just the jump with the [3D example](../skills/animal-video-director/examples/a1).
+
+~~~text
+Use $animal-video-director to give the same grey rabbit a front-row ticket.
+It sits so close that the only thing it can see is the board under the screen.
+The fox rolls in a reclining chair. Show me the neck stretch and ear collision first.
+~~~
+
+### B2 · Let the paws contradict the words
+
+[![A hamster wonders if the door has shrunk](../media/b2-zh.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4)
+
+The line says “Fine. I’ll leave it.” The eyes track the acorn all the way down. Watch how the [illustrated example](../skills/animal-video-director/examples/b2) separates the paw, the shell and the face.
+
+~~~text
+Use $animal-video-director to make a 20-second illustrated comedy with the teal scarf hamster.
+It tries to split a cake equally. After every cut it nibbles the larger piece to make it fair.
+Keep the camera overhead. The doorbell rings just as the two crumbs match.
+Give me three English thoughts and leave the ending quiet.
+~~~
+
+### B4 · Make the reaction travel backwards
+
+[![A snowflake lands on the leader’s beak](../media/b4-zh.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4)
+
+The penguins run to the right and the braking wave travels to the left. Follow the yellow hat when the two meet. The [pixel example](../skills/animal-video-director/examples/b4) lets you change the queue length, palette and scenery seed.
+
+~~~text
+Use $animal-video-director to animate a circular ice track in B4. One penguin slows down
+to dodge a snowflake. Show the jam travelling backwards. Repeat with larger gaps.
+Keep the second camera locked and label the sequence as a simplified demonstration.
+~~~
+
+<a id="words"></a>
+
+## Who is talking?
+
+These films have no spoken dialogue. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
+
+| Film | English | Chinese | Source and timing |
+|---|---|---|---|
+| The Best Seat | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/en.srt) | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/zh.srt) | [4 cues](../skills/animal-video-director/examples/a1/captions.json) |
+| One More Acorn | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/en.srt) | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/zh.srt) | [7 cues](../skills/animal-video-director/examples/b2/captions.json) |
+| The First Penguin to Brake | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/en.srt) | [SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/zh.srt) | [6 cues](../skills/animal-video-director/examples/b4/captions.json) |
+
+<a id="render"></a>
 
 ## Render locally
 
-Use Python 3.9+, FFmpeg with libx264 and AAC, and ffprobe. For A1 add a C++17 compiler. B2 needs Bash, C++17 and Cairo. B4 needs NumPy and Pillow 9.1+. Linux and WSL are convenient targets. Pick a fresh output directory for each run.
+Use Python 3.9+, FFmpeg with libx264, AAC and libass, ffprobe and a suitable font. The default is Noto Sans CJK SC. Use a fresh destination for every run. Linux and WSL are convenient targets.
 
 ~~~bash
 git clone --depth 1 https://github.com/jasonlee16888/animal-video-director.git
 cd animal-video-director
 AV="$PWD/skills/animal-video-director"
 python3 "$AV/scripts/avd.py" doctor
-python3 "$AV/scripts/demo.py" B4 ../penguins --hd
+# Fastest way to see English lettering on the existing film
+python3 "$AV/scripts/captions.py" media/b2.mp4 ../acorn-en --style B2 --example en
 ~~~
 
-Open `../penguins/exports/v01/clean.mp4`. Choose A1 or B2 with a different output folder to try another film. [Project commands](../skills/animal-video-director/references/commands.md) cover authoring new projects, previews and final assembly.
+Open `../acorn-en/captioned.mp4`. For your own captions use `--srt path/to/your.srt` in place of `--example en`. Re-caption the clean master. The tool copies the first audio stream and outputs plain SRT, styled ASS and an MP4 with burned lettering.
 
-The 32-second portrait [cinema board](../skills/animal-video-director/references/cinema.json) is a separate model-ready plan. A1's 10-second landscape film was rendered locally. Live Google Flow submission has not been tested for this release. The [production guide](../skills/animal-video-director/references/flow.md) covers approved tool use and manual import.
+| Rebuild from source | Additional dependencies | Command |
+|---|---|---|
+| A1 | C++17 compiler | `python3 "$AV/scripts/demo.py" A1 ../cinema --lang en` |
+| B2 | Bash, C++17, Cairo | `python3 "$AV/scripts/demo.py" B2 ../acorn --lang en` |
+| B4 | NumPy, Pillow 9.1+ | `python3 "$AV/scripts/demo.py" B4 ../penguins --hd --lang en` |
 
-Thanks to [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) for inspiring the dual production routes, the preview checkpoint and the gallery layout.
+The demo files are `exports/v01/captioned.mp4` and `exports/v01/clean.mp4`. The default demo language is Chinese. Use `--lang none` to omit lettering, `--silent` to omit sound, or `--twilight` to change the B4 sky. Run `python3 tests/workflow.py` from the repository root for integration checks.
+
+<a id="notes"></a>
+
+## Production notes
+
+- **Local animation.** The three examples run offline without video credits. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
+- **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. Live Google Flow submission has not been tested here. The CLI tracks approved costs and imports files without signing in or ordering generations.
+- **A series.** Carry the established cast and world into the next episode with `new --cast-from`. Retain the approved character art and rebuild poses for the new story.
+- **A publishing kit.** Request a spoiler-free [cover frame](../media/acorn-cover.jpg), two titles, a short post and a pinned comment. For the hamster, try “The exact amount of food I mean when I say we’re out of snacks.” Publication requires a separate instruction.
+
+[Cast and story](../skills/animal-video-director/references/directing.md) · [Editing](../skills/animal-video-director/references/commands.md) · [Captions](../skills/animal-video-director/references/captions.md) · [Model handoff](../skills/animal-video-director/references/flow.md) · [Review](../skills/animal-video-director/references/review.md) · [Pitch a story](https://github.com/jasonlee16888/animal-video-director/issues/new)
+
+Thanks to [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) for inspiring the two production routes, preview checkpoint and screening gallery.
