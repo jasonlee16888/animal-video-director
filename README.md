@@ -6,9 +6,9 @@
 
 ### 用动物拍一条关于内卷的短片。全片别提“内卷”。
 
-灰兔买了张电影票。十秒内，它又为同一场电影付了一次钱。
+灰兔买了张电影票。不到十秒，它又为同一场电影掏了一次钱。
 
-**给 AI 助手一句话，选角、编剧、试拍、剪辑、配音效、上字幕，交一条能直接看的短片。**
+**你给一句话，AI 助手负责选角、编剧、试拍、剪辑、音效和字幕。**
 
 [看三部短片](#films)　·　[快速上手](#start)　·　[挑画风](#styles)　·　[选演员](#cast)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
 
@@ -99,7 +99,7 @@
 
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4"><img src="media/a1-zh.gif" width="600" alt="白兔挡在银幕前，灰兔心想，我花钱来看耳朵的？"></a>
 
-**[▶ 播放中文字幕版 · 10 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/zh.srt)　·　[渲染和镜位](skills/animal-video-director/examples/a1)**
+**[▶ 播放中文字幕版 · 10 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt)　·　[渲染和镜位](skills/animal-video-director/examples/a1)**
 
 </div>
 
@@ -131,7 +131,7 @@
 
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4"><img src="media/b2-zh.gif" width="600" alt="仓鼠鼓着腮帮卡在自家门外，怀疑门变窄了"></a>
 
-**[▶ 播放中文字幕版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/zh.srt)　·　[原画和动作](skills/animal-video-director/examples/b2)**
+**[▶ 播放中文字幕版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt)　·　[原画和动作](skills/animal-video-director/examples/b2)**
 
 </div>
 
@@ -166,7 +166,7 @@
 
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4"><img src="media/b4-zh.gif" width="600" alt="雪花落上企鹅领队的喙，队尾小企鹅在心里喊，队长，忍住啊"></a>
 
-**[▶ 播放中文字幕版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/zh.srt)　·　[队列和运动](skills/animal-video-director/examples/b4)**
+**[▶ 播放中文字幕版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/zh.srt)　·　[队列和运动](skills/animal-video-director/examples/b4)**
 
 </div>
 
@@ -201,7 +201,7 @@
 | 灰兔、白兔 | 耳朵比脸更早暴露心事 | 面试时说自己不紧张，耳朵已经把桌上的纸扇飞了 | A1 已出镜 |
 | 赤狐 | 尾巴先把东西藏住，脸还在笑 | 卖雨伞的狐狸踩到自己藏在身后的水管 | A1 已出镜 |
 | 仓鼠 | 嘴上客气，腮帮子慢慢变大 | 去朋友家只吃了“一点点”，离开时过不了旋转门 | B2 已出镜 |
-| 企鹅 | 跟着前一只停，肚皮还在滑 | 队首系鞋带，队尾已经滑进领奖台 | B4 已出镜 |
+| 企鹅 | 跟着前一只停，肚皮还在滑 | 队首停下挠痒，队尾已经滑上领奖台 | B4 已出镜 |
 | 水豚 | 身体不动，岸边的景色一直在变 | 大家沿河拼命跑，泡着澡的那只先到终点 | 选角构想 |
 | 猴子 | 两只手来回换，眼睛盯着别人那份 | 为分得绝对公平，最后只剩两张香蕉皮 | 选角构想 |
 | 柴犬 | 叼住后歪一下头，迟迟不肯松口 | 主人搬家扔掉旧拖鞋，它又叼回空房间 | 选角构想 |
@@ -283,11 +283,11 @@
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
-| 最佳观影位 · 10 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/a1/en.srt) |
-| 再存一颗 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b2/en.srt) |
-| 第一只刹车的企鹅 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b4-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/media/b4.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/raw/refs/heads/main/skills/animal-video-director/examples/b4/en.srt) |
+| 最佳观影位 · 10 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) |
+| 再存一颗 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) |
+| 第一只刹车的企鹅 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/en.srt) |
 
-英文字幕与中文使用同一条时间线，可配无字视频播放。需要带样式的英文成片，可在复现命令后加 `--lang en`。[调整字幕和时间轴](skills/animal-video-director/references/captions.md)
+点文件链接后，按右上角的 **Download raw file** 下载。字幕可以先读再改。英文字幕与中文使用同一条时间线，可配无字视频播放。需要带样式的英文成片，可在复现命令后加 `--lang en`。[调整字幕和时间轴](skills/animal-video-director/references/captions.md)
 
 <a id="production"></a>
 
