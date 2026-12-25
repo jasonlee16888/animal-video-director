@@ -130,9 +130,9 @@
 <sub>救生圈还没到，方糖快化了。</sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4"><img src="media/duet/dragon.jpg" alt="小白龙一个喷嚏，在城上空炸开金色花朵" width="100%"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><img src="media/duet/dragon.jpg" alt="小白龙抬头看金色烟花在夜空散开" width="100%"></a><br>
 <b>A6 · 史诗奇幻电影</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4">▶ 一不小心放了场烟花</a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4">▶ 一不小心放了场烟花</a><br>
 <sub>小白龙打了个喷嚏，整座城都醒了。</sub>
 </td>
 </tr>
@@ -202,17 +202,17 @@
 
 [看两镜分镜](skills/animal-video-director/references/otter.json) · [听有声版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4) · [改台词时间](media/duet/otter.srt)
 
-### [▶ 一不小心放了场烟花 · 16 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4)
+### [▶ 一不小心放了场烟花 · 16 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
 
-> 小白龙在屋顶打了个喷嚏。金色的火星飞进夜空，开成一朵朵牡丹。
+> 小白龙在屋顶打了个喷嚏。一颗火星蹿出去，砰的一声，照亮了半边天。
 
-[![小白龙打喷嚏，金色牡丹绽开，城里升起红色烟花](media/duet/dragon-scenes.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4)
+[![小白龙打喷嚏，金色火星在夜空散开，城里升起红色烟花](media/duet/dragon-scenes.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
 
-等金色的火星落完，镜头留在屋顶。小白龙刚低下头，城里升起三道亮光。
+金色的火星慢慢落下去。小白龙刚一低头，城里就升起了三道亮光。
 
-这次，烟花从下往上飞。小白龙吸了口气，小声说 **“快看，他们在回应我呢！”**
+小白龙吸了口气，小声说 **“快看，他们在回应我呢！”**
 
-[看两镜分镜](skills/animal-video-director/references/dragon.json) · [听有声版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4) · [改台词时间](media/duet/dragon.srt)
+[看两镜分镜](skills/animal-video-director/references/dragon.json) · [听有声版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4) · [改台词时间](media/duet/dragon.srt)
 
 <details>
 <summary>看第一镜怎么接到第二镜</summary>
@@ -220,6 +220,8 @@
 | 海獭快潜下去了 | 小白龙在等火星落完 |
 |:---:|:---:|
 | ![海獭的衔接帧](skills/animal-video-director/examples/looks/A2-next.jpg) | ![小白龙的衔接帧](skills/animal-video-director/examples/looks/A6-next.jpg) |
+
+小白龙这条用了两个 8 秒的 Flow 镜头。第一镜的金色烟花在后期重新制作，第二镜保留了原来的红金色烟花。分镜里附了修改后的提示词，未用它重拍。
 
 这两张来自第二镜开头。拍摄时先从第一镜结尾附近选帧，保留水线、屋脊和主角的位置。换了故事，衔接帧也跟着换。
 

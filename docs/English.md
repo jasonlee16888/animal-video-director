@@ -53,10 +53,10 @@ Click a cover to play. The aspect ratio below each title is the film’s actual 
 <sub>Flow · 9:16 · 8s · <a href="../media/looks/a5.mp4">MP4</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4"><img src="../media/duet/dragon.jpg" alt="Fireworks by Accident" width="100%"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><img src="../media/duet/dragon.jpg" alt="Fireworks by Accident" width="100%"></a><br>
 <b>A6 · Epic fantasy</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/dragon.mp4">▶ Fireworks by Accident</a><br>
-<sub>Flow · 16:9 · 16s · <a href="../media/duet/dragon.mp4">MP4</a></sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4">▶ Fireworks by Accident</a><br>
+<sub>Flow + VFX · 16:9 · 16s · <a href="../media/duet/dragon.mp4">MP4</a></sub>
 </td>
 </tr>
 <tr>

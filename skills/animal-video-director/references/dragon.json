@@ -11,14 +11,14 @@
       ],
       "seconds": 8,
       "first_frame": "assets/A6.jpg",
-      "prompt": "The little dragon squeezes its eyes shut and its chest swells as it inhales. At 1.6s one sudden explosive SNEEZE jerks its head forward, whiskers whipping. A single bright GOLDEN SPARK shoots straight from its nostrils streaking up to the right into the night sky. Camera swoops backward and right following the spark, keeping the dragon at left. At 3s the spark BURSTS INTO A GIGANTIC SPHERICAL GOLDEN FIREWORK, then a cascade of huge golden peony fireworks blooms across the sky over the city and lights up the clouds and dragon. Dragon opens eyes wide, watches the falling sparks. Keep paws on roof. No speech."
+      "prompt": "Keep the little dragon on the left with its paws planted on the roof. It shuts its eyes and draws a deep breath. At 1.6s it sneezes, whiskers whipping forward. ONE golden spark shoots from the edge of its mouth diagonally up and right, clearly visible against the dark sky. Track that same spark until it flashes ONCE at 3.5s high above the rooftops. A brief warm glint catches the dragon's mane and eyes. Hundreds of tiny incandescent points split outward from the flash, leaving thin, broken gold trails with dark sky visible between them. The sparks slow, arc downward under gravity and fade at different times. The dragon looks up at the last falling embers. The city stays quiet with steady window lights. Nothing launches from below during this shot. No speech."
     },
     "C02": {
       "cast": [
         "D"
       ],
       "seconds": 8,
-      "prompt": "The last embers fade into a dark sky. The white dragon lowers its head, gazing down to the silent city. At 2s, three clearly visible streaks of light LAUNCH FROM DISTANT ROOFTOPS FAR BELOW, heading UP into the sky, leaving trails rising from the city rather than the dragon. A wave of spectacular red and gold fireworks answers, one after another, across the entire skyline. Smooth crane out, dragon watching in left foreground, fireworks reflected in its eyes and mane. End wide on the city alive with lights. No talking.",
+      "prompt": "The last golden embers drift out. The white dragon lowers its head to watch the quiet city. At 2s, three rockets rise from separate rooftops far below, leaving thin trails upward. The dragon stays still, mouth closed. Red and gold fireworks answer across the skyline. Each flash scatters fine points of light that separate, fall and fade. Reflections flicker in the dragon's eyes and mane. Crane back smoothly to a wide view with the dragon in the left foreground. No speech.",
       "first_frame": "assets/A6-next.jpg"
     }
   },
@@ -31,9 +31,9 @@
         8
       ],
       "before": "屋脊上小白龙仰着头，眼睛紧闭，一口气越吸越长。",
-      "action": "它猛地打了个喷嚏，鼻尖窜出一道金色火星，直飞向夜空。",
-      "after": "小白龙抬头，金色的花朵化成一场流星雨。",
-      "check": "画面看得清主角动作和同框的直接结果，毛发、前爪、身体与环境始终衔接。"
+      "action": "小白龙打了个喷嚏，一道金色火星从嘴边朝右上方飞去，约 3.5 秒在高空闪爆一次。",
+      "after": "小白龙抬头看着细碎的金色光点散开，慢慢下坠、熄灭，城里还很安静。",
+      "check": "跟着同一颗火星从嘴边看到空中。只闪爆一次，光点之间能看见夜空，轨迹逐渐变慢、下弯。检查有无实心物体悬空、龙须断裂或城里提前点火。"
     },
     {
       "id": "S02",
@@ -42,10 +42,10 @@
         0,
         8
       ],
-      "before": "小白龙抬头，金色的花朵化成一场流星雨。",
+      "before": "小白龙抬头看着细碎的金色光点散开，慢慢下坠、熄灭，城里还很安静。",
       "action": "小白龙看着最后的火星熄灭，低头朝城里张望。",
-      "after": "城里一座接一座屋顶往上升起火线，满天烟花照亮小白龙的脸。",
-      "check": "看得清动作起点、方向和结束状态。"
+      "after": "三道亮光从远处的屋顶升起，红金色烟花照亮了小白龙的脸。",
+      "check": "先看到小白龙低头等待，再看到三道光从下方升起。确认亮光起于城中，龙嘴没有再次喷火，台词接在烟花出现之后。"
     }
   ],
   "captions": [

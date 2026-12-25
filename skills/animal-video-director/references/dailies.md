@@ -14,6 +14,12 @@ Watch the video through at normal speed. Read each sheet left to right, then dow
 - **continuity** puts the previous available take above the current one. Each row spans the source. Compare the actual cut edges at the chosen edit points too. Use `--against C01` to compare a different shot. If a previous take has a registered replacement, the comparison uses it.
 - **alerts** mark near-still spans of at least 0.55 s and candidate jumps with an FFmpeg scene-change score of at least 8. A held reaction or intentional cut can trigger an alert. Small local defects can be invisible to these filters. Always inspect the actual pixels. No alert confers a pass.
 
+## Check what actually appeared
+
+Watch once without sound or captions. Trace the subject and any effect from its source to the result. Compare what you can see with the intended action. Look for a literal reading of a metaphor or a technical term that changes the animal, prop or effect. For example, airborne sparks should separate into points of light, slow down and fade. A cluster of solid objects hanging in the air or a launch from the wrong source changes the story.
+
+Step through both edges of each defect with `--at`. Record the affected source interval under `issues` with the visible evidence and the planned fix. Use `style` for a wrong material or shape and `motion` for an early launch or impossible trajectory. Exclude the faulty frames from covers, gallery stills and previews. When using a repaired shot, verify the exact frame in the finished cut before selecting it.
+
 ## Record a visual judgment
 
 Copy the returned `template` file outside the scan folder before filling it in. Keep its take, hash, picture flag and default comparison unchanged. Use a fresh default scan for the official record after an alternate comparison. Write separate observations for all five fields. Name visible evidence and mark genuine limitations. Choose **keep** only when there are no unresolved issues, **adapt** for footage usable through editing, **revise** when a fault blocks the edit. Give each defect an inclusive start and exclusive end in source seconds. For example, merge these fields into the existing template for the running hamster only when observed.

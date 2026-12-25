@@ -120,7 +120,7 @@ LOOKS = {
     },
     "A6": {
         "ratio": "16:9", "name": "史诗奇幻电影", "title": "一不小心放了场烟花",
-        "look": "Mythic cinematic naturalism. Compose tiny close silhouettes against a monumental living landscape. Use layered atmospheric perspective, low sun and a single coherent wind. Large masses ease in slowly, small details react quickly. Keep the decisive contact legible. No montage or speed ramps.",
+        "look": "Mythic cinematic naturalism. Compose tiny close silhouettes against a monumental living landscape. Use layered atmospheric perspective, lighting that matches the scene and time of day, and a single coherent wind. Large masses ease in slowly, small details react quickly. Keep the decisive contact legible. No montage or speed ramps.",
         "short": "dragon"
     }
 }

@@ -44,7 +44,7 @@ For a new A5 film choose a familiar item as the scale reference and make one mat
 
 ### A6 · 史诗奇幻电影
 
-[一不小心放了场烟花](../examples/looks/A6.jpg) starts with a sneeze on the roof. Golden flowers burst and fade. Start the [reply](../examples/looks/A6-next.jpg) on falling sparks. Rockets from the city must rise from below. Hold the last line until the answer is visible. [Board](dragon.json).
+[一不小心放了场烟花](../examples/looks/A6.jpg) starts with a sneeze on the roof. Follow one spark from the dragon's mouth to a single gold flash. Check for fine, separate light trails that slow, fall and fade. Keep the city quiet until the [reply](../examples/looks/A6-next.jpg). Only then do three rockets rise from the rooftops. Hold the last line until the answer is visible. The first shot's fireworks in the published film were rebuilt in post-production. The [revised board](dragon.json) describes the intended motion. No new take was generated from the updated prompt.
 
 For a new A6 film stage one small, readable choice inside an immense landscape. Anchor scale with two landmarks, distant haze and a near silhouette. One wind drives fur, cloth and mist with different inertia. The largest body moves the least. Avoid spectacle that hides the moment of choice. Try a mountain ibex tapping a single hoof to wake a glacier-sized sleeping bird.
 
