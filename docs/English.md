@@ -18,9 +18,9 @@ Give a coding agent an idea. Watch the hardest shot first, then finish the short
 |:---:|:---:|:---:|
 | [![A rabbit jumps onto a crate at a screening](../media/a1.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [![A hamster stuffs one more acorn into its cheeks](../media/b2.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [![A tiny penguin vaults over the queue](../media/b4.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) |
 | [The Best Seat · 10 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [One More Acorn · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [The First Penguin to Brake · 20 s](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) |
-| [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) |
+| [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) · [Mandarin VO](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) · [Mandarin VO](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4) | [English SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/en.srt) · [Chinese cut](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) |
 
-Click a GIF to watch a full, dialogue-free film with sound via jsDelivr. To save a subtitle, open its link and choose **Download raw file**. [Download the MP4s](../media/) for offline playback. Each film has an original animation program, separate audio stems and editable Chinese and English captions. All three are landscape at 24 fps.
+Click a GIF to watch the speech-free version with sound via jsDelivr. The rabbit and hamster also have Mandarin voice-over cuts above. The penguin has music, effects and captions only. To save a subtitle, open its link and choose **Download raw file**. [Download the MP4s](../media/) for offline playback. Each film has an original animation program, separate audio stems and editable Chinese and English captions. All three are landscape at 24 fps.
 
 ## Why a rabbit?
 
@@ -86,7 +86,7 @@ Keep the second camera locked and label the sequence as a simplified demonstrati
 
 ## Who is talking?
 
-These films have no spoken dialogue. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
+The Mandarin recordings are internal monologues, with no lip sync. Captions follow a character's private thoughts, so the picture gets to prove them wrong. For a film with narration or dialogue, match the actual recording. The CLI takes timed text and does not transcribe speech.
 
 | Film | English | Chinese | Source and timing |
 |---|---|---|---|
@@ -117,11 +117,22 @@ Open `../acorn-en/captioned.mp4`. For your own captions use `--srt path/to/your.
 | B2 | Bash, C++17, Cairo | `python3 "$AV/scripts/demo.py" B2 ../acorn --lang en` |
 | B4 | NumPy, Pillow 9.1+ | `python3 "$AV/scripts/demo.py" B4 ../penguins --hd --lang en` |
 
-The demo files are `exports/v01/captioned.mp4` and `exports/v01/clean.mp4`. The default demo language is Chinese. Use `--lang none` to omit lettering, `--silent` to omit sound, or `--twilight` to change the B4 sky. Run `python3 tests/workflow.py` from the repository root for integration checks.
+The demo files are `exports/v01/captioned.mp4` and `exports/v01/clean.mp4`. With default settings A1 and B2 also mix the Mandarin performance automatically. Choose `--voice none` to keep the original effects and score without speech or `--voice zh --lang en` to hear Mandarin with English captions. The default subtitle language is Chinese. Use `--voice zh --lang none` for a caption-free Mandarin A1/B2 cut, `--silent` to omit sound, or `--twilight` to change the B4 sky. Run `python3 tests/workflow.py` from the repository root for integration checks.
 
 <a id="notes"></a>
 
+## Recorded dialogue
+
+Rebuild the Mandarin cut from the clean audio bed, or mix your own prepared recording. The offline command copies the H.264 picture, ducks the original track and writes `dubbed.mp4`. Supply recorded lines and an SRT to derive new caption endpoints from line lengths. See [Voice direction](../skills/animal-video-director/references/voices.md) for the details. No private voice profiles ship here.
+
+~~~bash
+python3 "$AV/scripts/dub.py" media/b2-zh.mp4 ../hamster-dub --example B2
+python3 "$AV/scripts/dub.py" media/a1.mp4 ../my-dub --voice ../speech.wav
+~~~
+
 ## Production notes
+
+- **A first test.** Use the [8-second Flow guide and opening frame](Flow.md) for a single landscape shot. Check the quote before generating. This is independent of the 32-second portrait board.
 
 - **Local animation.** The three examples run offline without video credits. New episodes require fresh staging, drawing or modelling. Design a new composition for portrait shots.
 - **Model footage.** The [32-second portrait board](../skills/animal-video-director/references/cinema.json) has five source takes, ten edited shots and separate subtitle timings. It is a production plan. The 10-second landscape film was rendered locally. Live Google Flow submission has not been tested here. The CLI tracks approved costs and imports files without signing in or ordering generations.

@@ -8,9 +8,9 @@
 
 灰兔买了张电影票。不到十秒，它又为同一场电影掏了一次钱。
 
-**你给一句话，AI 助手负责选角、编剧、试拍、剪辑、音效和字幕。**
+**你给一句话，AI 助手负责选角、编剧、试拍、剪辑、角色配音、音效和字幕。**
 
-[看三部短片](#films)　·　[快速上手](#start)　·　[挑画风](#styles)　·　[选演员](#cast)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
+[看三部短片](#films)　·　[快速上手](#start)　·　[挑画风](#styles)　·　[选演员](#cast)　·　[配音](#voice)　·　[字幕](#captions)　·　[发布包](#kit)　·　[常见问题](#faq)
 
 </div>
 
@@ -18,19 +18,19 @@
 
 <table width="100%">
 <tr>
-<td width="33%" align="center"><b>A1　电影三维</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4"><img src="media/a1.gif" width="100%" alt="白兔跳上木箱，挡住灰兔眼前的帆船"></a><br><b>最佳观影位</b><br>前排一站，后排掏钱<br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4">▶ 中文字幕 · 10 秒</a><br><a href="#a1">看镜头拆解</a></td>
-<td width="33%" align="center"><b>B2　彩色手绘</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4"><img src="media/b2.gif" width="100%" alt="仓鼠再塞一颗橡果，两边脸颊跟着鼓起"></a><br><b>再存一颗</b><br>它说家里快没吃的了<br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4">▶ 中文字幕 · 20 秒</a><br><a href="#b2">看表情怎么演</a></td>
+<td width="33%" align="center"><b>A1　电影三维</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4"><img src="media/a1.gif" width="100%" alt="白兔跳上木箱，挡住灰兔眼前的帆船"></a><br><b>最佳观影位</b><br>前排一站，后排掏钱<br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4">▶ 中文配音 · 10 秒</a><br><a href="#a1">看镜头拆解</a></td>
+<td width="33%" align="center"><b>B2　彩色手绘</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4"><img src="media/b2.gif" width="100%" alt="仓鼠再塞一颗橡果，两边脸颊跟着鼓起"></a><br><b>再存一颗</b><br>它说家里快没吃的了<br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4">▶ 中文配音 · 20 秒</a><br><a href="#b2">看表情怎么演</a></td>
 <td width="33%" align="center"><b>B4　像素剧场</b><br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4"><img src="media/b4.gif" width="100%" alt="极光下，黄帽小企鹅飞越整队同伴"></a><br><b>第一只刹车的企鹅</b><br>队尾那只还没学刹车<br><br><a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4">▶ 中文字幕 · 20 秒</a><br><a href="#b4">看群戏怎么拍</a></td>
 </tr>
 </table>
 
 <div align="center">
 
-**点动图看完整有声片**　·　[下载视频和中英字幕](#downloads)　·　[查看制作源码](skills/animal-video-director/examples)
+**点动图看完整有声片**　·　[用 Google Flow 试拍 8 秒](docs/Flow.md)　·　[下载视频和中英字幕](#downloads)　·　[查看制作源码](skills/animal-video-director/examples)
 
 </div>
 
-三部片都取自实际渲染，横屏、24 fps。声音里有脚步、撞门和落雪，字幕里是角色没说出口的话。网页播放使用 jsDelivr 的压缩版，打不开时可以从下方直接下载。
+三部片都取自实际渲染，横屏、24 fps。**灰兔和仓鼠配了普通话内心独白。企鹅保留了原声、配乐和中文字幕，暂无人声。**网页播放使用 jsDelivr 的压缩版，打不开时可以从下方直接下载。
 
 ## 一句话，能拍成什么样
 
@@ -58,7 +58,7 @@
 ~~~text
 请从 https://github.com/jasonlee16888/animal-video-director
 安装其中的 skills/animal-video-director，检查依赖。
-先让我看《再存一颗》的中文字幕版，再告诉我这台机器适合拍哪种画风。
+先让我看《再存一颗》的中文配音版，再告诉我这台机器适合拍哪种画风。
 ~~~
 
 手动安装可将 [整个技能目录](skills/animal-video-director) 放进客户端的 skills 目录。保留 scripts、examples 和 references。只想跑片可直接跳到[本地复现](#render)。
@@ -75,7 +75,7 @@
 
 ~~~text
 保留刚才那 6 秒。全片 20 秒，最后让灯灭第三次，这次滚回来一整筐球。
-加上球滚动和床垫下陷的声音，配狗狗的中文内心戏，别提前说有多少球。
+加上球滚动和床垫下陷的声音，给狗狗配中文内心独白和同步字幕，别提前说有多少球。
 交付字幕版、无字版、SRT、封面和一段适合发小红书的文案。
 ~~~
 
@@ -97,9 +97,9 @@
 
 <div align="center">
 
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4"><img src="media/a1-zh.gif" width="600" alt="白兔挡在银幕前，灰兔心想，我花钱来看耳朵的？"></a>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4"><img src="media/a1-zh.gif" width="600" alt="白兔挡在银幕前，灰兔心想，我花钱来看耳朵的？"></a>
 
-**[▶ 播放中文字幕版 · 10 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt)　·　[渲染和镜位](skills/animal-video-director/examples/a1)**
+**[▶ 中文配音版 · 10 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4)　·　[仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4)　·　[无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt)　·　[渲染和镜位](skills/animal-video-director/examples/a1)**
 
 </div>
 
@@ -129,9 +129,9 @@
 
 <div align="center">
 
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4"><img src="media/b2-zh.gif" width="600" alt="仓鼠鼓着腮帮卡在自家门外，怀疑门变窄了"></a>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4"><img src="media/b2-zh.gif" width="600" alt="仓鼠鼓着腮帮卡在自家门外，怀疑门变窄了"></a>
 
-**[▶ 播放中文字幕版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4)　·　[看无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt)　·　[原画和动作](skills/animal-video-director/examples/b2)**
+**[▶ 中文配音版 · 20 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4)　·　[仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4)　·　[无字版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4)　·　[中文 SRT](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt)　·　[原画和动作](skills/animal-video-director/examples/b2)**
 
 </div>
 
@@ -237,6 +237,37 @@
 
 </details>
 
+<a id="voice"></a>
+
+## 给动物配音，先听它什么时候改口
+
+**[听仓鼠反悔](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4)　·　[听灰兔吐槽](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4)　·　[对比没有人声的版本](#downloads)**
+
+仓鼠说“算了，不要了”，留一秒给橡果在地上滚。等它又盯住那颗橡果，再小声补一句“可它还挺大一颗的”。这句得听起来像是说给自己听的。
+
+| 想拍的片子 | 配音方式 | 画面怎么配合 |
+|---|---|---|
+| 萌宠短剧 | 主角的内心独白 | 表情和动作先交代处境，心声可以跟动作唱反调 |
+| 寓言、科普 | 一位旁白串起前因后果 | 先核对录音，把停顿留给关键变化 |
+| 多角色对话 | 每个角色分开录音 | 逐句核对轮次，需要开口说话时另做口型 |
+| 无对白喜剧 | 只保留拟音、环境或配乐 | 文字可以另开或关掉，静音是另一个选项 |
+
+~~~text
+用 $animal-video-director 给这段视频配普通话。
+只听见仓鼠心里在嘀咕。第一句理直气壮，反悔那句小声一点。结尾等画面拉开再说。
+保留撞门和橡果弹落的声音。按实际录音调整字幕，另留一份无人声版。
+~~~
+
+**已经有成片或自己的配音？** 可以直接混音，画面无需重渲。下面的命令从仓库根目录运行。第一条把仓鼠的台词放回原片，第二条换成你自己录好的干声。人声出现时，原音轨会自动降低，停顿时恢复。
+
+~~~bash
+AV="$PWD/skills/animal-video-director"
+python3 "$AV/scripts/dub.py" media/b2-zh.mp4 ../hamster-dub --example B2
+python3 "$AV/scripts/dub.py" media/b2.mp4 ../my-version --voice ../my-voice.wav
+~~~
+
+输出文件是新目录里的 `dubbed.mp4`。两条示例人声是已完成的台词录音。新台词由助手使用可用且已授权的语音服务制作，或导入自己的录音。仓库不包含私人音色、账号或密钥。[逐句导入、字幕对齐和混音说明](skills/animal-video-director/references/voices.md)
+
 <a id="captions"></a>
 
 ## 动物不说话，字幕写什么
@@ -283,8 +314,8 @@
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
-| 最佳观影位 · 10 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) |
-| 再存一颗 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) |
+| 最佳观影位 · 10 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/a1-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/a1.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/a1.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/a1/en.srt) |
+| 再存一颗 · 20 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3d5ff4a459d4bc28a1b5fbe1e4cece53b881a98f/media/b2-voice-zh.mp4) · [仅字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4) | [配音](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-voice-zh.mp4) · [字幕](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b2.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b2/en.srt) |
 | 第一只刹车的企鹅 · 20 秒 | [▶ 中文字幕](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4-zh.mp4) · [无字](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b4.mp4) | [有字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4-zh.mp4) · [无字](https://github.com/jasonlee16888/animal-video-director/blob/main/media/b4.mp4) | [中文](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/zh.srt) · [English](https://github.com/jasonlee16888/animal-video-director/blob/main/skills/animal-video-director/examples/b4/en.srt) |
 
 点文件链接后，按右上角的 **Download raw file** 下载。字幕可以先读再改。英文字幕与中文使用同一条时间线，可配无字视频播放。需要带样式的英文成片，可在复现命令后加 `--lang en`。[调整字幕和时间轴](skills/animal-video-director/references/captions.md)
@@ -310,6 +341,8 @@
 | 实际做法 | 由助手编排动作，运行三维、绘图或像素程序，再剪辑 | 拆成独立镜头，先试一条，确认后继续生成并导入 |
 | 费用和账号 | 仓库内三条样片能离线复现，不消耗视频模型额度 | 取决于可用服务和实际报价，需有账号权限与预算授权 |
 | 仓库提供 | 三部可播放样片、原始动画程序、分轨声音、双语字幕 | [32 秒竖屏分镜](skills/animal-video-director/references/cinema.json)、[模型拍摄和断点恢复](skills/animal-video-director/references/flow.md) |
+
+**[拿这张高清首帧去 Google Flow 试拍 8 秒](docs/Flow.md)**。用首帧生视频测试同一个动作，只生成一次，检查落地、耳朵回弹和遮挡。页面有可复制的提示词和导入方式。
 
 **同一故事可以换拍法。** 首页的《最佳观影位》是 10 秒本地三维片。另一个 32 秒竖屏版本写了 5 段素材、10 个剪辑镜头和单独的字幕时间表。它多拍了一排兔子接连买箱子的过程，最后狐狸还推出了加高款。这个版本目前是分镜方案，尚未通过 Google Flow 实拍。
 
@@ -358,7 +391,7 @@ python3 "$AV/scripts/avd.py" doctor
 | B2 仓鼠 | Bash、C++17、Cairo | `python3 "$AV/scripts/demo.py" B2 ../acorn` |
 | B4 企鹅 | NumPy、Pillow 9.1+ | `python3 "$AV/scripts/demo.py" B4 ../penguins --hd` |
 
-先打开输出目录里的 **`exports/v01/captioned.mp4`**。同目录有无字版 `clean.mp4`、`captions.srt`、`captions.ass`、封面、抽帧图、剪辑表和检查报告。加 `--lang none` 关闭字幕，`--silent` 关闭声音，两项可以独立使用。B4 还可以加 `--twilight` 换成晚霞。
+先打开输出目录里的 **`exports/v01/captioned.mp4`**。同目录有无字版 `clean.mp4`、`captions.srt`、`captions.ass`、封面、抽帧图、剪辑表和检查报告。A1 和 B2 默认配普通话。加 `--voice none` 保留拟音和环境，`--voice zh --lang none` 只听配音不看字幕，`--voice zh --lang en` 选普通话配英文字幕。B4 目前只有拟音、配乐和字幕。加 `--silent` 可关掉所有声音。B4 还可以加 `--twilight` 换成晚霞。
 
 <details>
 <summary><b>只改字幕，用仓库里的无字片直接试</b></summary>
@@ -398,10 +431,11 @@ python3 "$AV/scripts/avd.py" status ../cinema-plan
 
 ~~~bash
 python3 tests/workflow.py
+python3 tests/dubbing.py
 python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
 ~~~
 
-第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条带上真实音效测试混音。技术检查不能判断观众有没有笑，最终要看完整成片。
+第一条检查分镜、额度记录、任务中断、素材校验、预览裁切、六份字幕时间轴、SRT 导入、默认烧入、独立字幕与逐帧检查。第二条测试在原画面上配音和防止覆盖旧片。第三条带上真实音效测试混音。技术检查不能判断观众有没有笑，最终要看完整成片。
 
 [导演指令](skills/animal-video-director/SKILL.md) · [画风手册](skills/animal-video-director/references/styles.md) · [工程命令](skills/animal-video-director/references/commands.md) · [字幕制作](skills/animal-video-director/references/captions.md) · [成片复查](skills/animal-video-director/references/review.md)
 
@@ -429,7 +463,7 @@ python3 tests/workflow.py "$AV/examples/a1/foley.m4a"
 
 **声音从哪里来？能加旁白吗？**
 
-示例配有为各自镜头制作的 Sound 拟音、环境声或配乐。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
+灰兔、仓鼠的普通话台词，以及三部片的拟音、环境声或配乐都由 Sound 生成并分轨混音。新片可以指定旁白、角色对白或只保留环境声。新声音取决于可用的音频工具或你提供的素材。已有录音要先核对内容和时长，再定字幕。
 
 **怎么只改结尾，其他地方别动？**
 
