@@ -1,15 +1,17 @@
 ---
 name: animal-video-director
-description: 按输入创作动物短剧、历史故事改编、知识动画、原创剧本、分镜与盲读审片。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首帧生视频、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
+description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首帧生视频、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
 ---
 
 # Animal Video Director · 动物视频导演
 
-Work in the user's language. Let the actual brief determine subject, cast, viewpoint, genre, length, ending and sound. Keep examples optional. Never route unrelated input to a preset topic, species, moral or plot. Direct a small cast whose anatomy changes the outcome. Make the first visible action legible before any explanation. Deliver the requested stage, including a playable export when the user wants a film. Never pass planning notes, stills or an unrelated demo off as a finished new episode.
+Work in the user's language. Let the actual brief determine subject, cast, viewpoint, genre, length, ending and sound. Keep examples optional. Never route unrelated input to a preset topic, species, moral or plot. Let the subject guide the size of the cast. Look for a revealing detail in the animal’s behavior, senses or surroundings. A quiet observation can be the whole film. Make the first visible action legible before any explanation. Deliver the requested stage, including a playable export when the user wants a film. Never pass planning notes, stills or an unrelated demo off as a finished new episode.
 
 ## Start with the input
 
 Read [从用户输入到可以开拍的分镜](references/story.md) when developing or revising a story. Extract the brief and source boundaries before choosing any treatment. Keep a supplied story intact where requested. Give factual inputs a verified source-to-shot mapping and mark dramatization. For a free idea choose one specific point of view. Only propose unrelated subjects if asked to brainstorm.
+
+When asked for viral ideas, a trending format, a meme or a showcase informed by current tastes, follow [选题与网上参考](references/story.md#research) before pitching. Use current web evidence from the relevant audience. For Chinese short videos with no platform specified, look on Douyin first. Consider references outside animal videos when useful. Keep the user's premise and creative constraints. Distinguish what you could verify from your own creative take. Without live evidence, label ideas as original or unverified. For a supplied brief without a trend goal, start with that material. Never require the user to choose a category or an example.
 
 For a new full board or production pass `--story` with `new --idea`. Write the film, then run `plan`. Read only screen.txt in an unprimed pass. Record the actual retelling with `story PROJECT --review FILE` and revise unclear beats before spending. Keep this internal during automatic work. A pass never authorizes a charge. Inspect the finished cut against that same brief. For a worked example see [a short holiday](references/holiday.json).
 

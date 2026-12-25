@@ -2,9 +2,11 @@
 
 # 动物视频导演 · Animal Video Director
 
-**给一句话，让动物来演。** 从第一张分镜到最后一句对白，拍成带配音和字幕的短片。
+**给一句话，让动物来演。** 写剧本、排分镜，拍成带配音和字幕的短片。
 
-[安装试拍](#start)　·　[12 种画风](#films)　·　[两条 16 秒短片](#twoshots)　·　[配音与字幕](#casting)　·　[下载样片](docs/Downloads.md)　·　[English](docs/English.md)
+拍下自家宠物的小习惯，让动物重演熟悉的故事和网络热梗，或从头创造一个世界。
+
+[安装试拍](#start)　·　[找选题](#ideas)　·　[12 种画风](#films)　·　[16 秒短片](#twoshots)　·　[配音与字幕](#casting)　·　[下载样片](docs/Downloads.md)　·　[English](docs/English.md)
 
 </div>
 
@@ -12,30 +14,47 @@
 
 <table width="100%">
 <tr>
-<td width="33%" align="center">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><img src="media/hamster-preview.gif" width="238" alt="戴绿框眼镜的仓鼠正准备合上电脑，老板发来消息，下一秒它在跑轮里狂奔"></a>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><img src="media/looks/b1.gif" alt="小灰猫伸出爪子，柴犬把红伞偏向它" width="206"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><b>▶ 伞往这边偏</b></a><br>
+<sub>8 秒 · 雨越下越大。小猫往前挪了一步，柴犬的耳朵淋湿了。</sub>
 </td>
-<td width="67%" valign="middle">
-
-**打工仓鼠 · 第 1 集**
-
-**《下班前一分钟，老板突然上线了》**
-
-17:59，电脑都合上一半了。
-
-老板发来一句“帮我跑一下这份数据”。
-
-仓鼠看了看电脑，又看了看旁边的跑轮。
-
-**[▶ 播放完整短片 · 24 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4)**
-
-这集用 Google Flow 拍了三个 8 秒镜头。仓鼠的内心独白、消息弹窗、跑轮声和中文字幕在剪辑时加上。
-
-[看三个镜头怎么拍](docs/Office.md)　·　[下载 MP4](media/hamster-zh.mp4)　·　[拍下一集](#sequel)
-
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><img src="media/hamster-preview.gif" alt="刚要下班的仓鼠盯着老板的消息，跳上跑轮" width="206"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><b>▶ 下班前一分钟，老板突然上线了</b></a><br>
+<sub>24 秒 · 17:59，老板让仓鼠“跑一下这份数据”。它看了一眼桌边的跑轮。</sub>
+</td>
+<td width="33%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><img src="media/looks/a5.gif" alt="背着绳索的小鼠站在汤匙上，用救生圈打捞方糖" width="206"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><b>▶ 方糖救援队</b></a><br>
+<sub>8 秒 · 一块方糖掉进了咖啡。小鼠扔出救生圈，方糖却越变越小。</sub>
 </td>
 </tr>
 </table>
+
+[打工仓鼠的三个镜头](docs/Office.md)　·　[下载第一集](media/hamster-zh.mp4)　·　[接着拍第二集](#sequel)　·　[猫、狗和小鼠的拍摄笔记](docs/Portraits.md)
+
+<a id="ideas"></a>
+
+## 我家猫很爱我，前提是我睡着了
+
+> 白天我凑过去亲它，它两只爪子抵住我的下巴。早上翻了翻床头监控，才发现它趁我睡着，捧着我的脸蹭了半天。
+>
+> 我刚睁眼，它就顺势洗起了脸。别配旁白，先给我看分镜。
+
+[看这段怎么拍](docs/Guide.md#pet)　·　[让自家宠物当主角](docs/Guide.md#photo)
+
+同一只猫也能演《空城计》。城门大开，敌将在城下拉开一罐鱼。屋脊后面，齐刷刷竖起一排猫耳朵。[看这段怎么改编](docs/Guide.md#remix)
+
+**还没想好拍什么，先去抖音找灵感**
+
+~~~text
+用 $animal-video-director 看看这几周抖音上哪些猫咪视频值得借鉴。
+挑两条给我看原帖。大家在评论里聊什么？换成我家那只嘴硬又黏人的猫，
+你会怎么拍开头？先给我最想拍的一条，暂不生成视频。
+~~~
+
+[看抖音实例和原创分镜](docs/Guide.md#trends)　·　[从一篇文章、一段史料或一句吐槽开始](docs/Guide.md#sources)　·　[给同一句话换个演员](docs/Guide.md#cast)
 
 <a id="start"></a>
 

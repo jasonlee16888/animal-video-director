@@ -6,7 +6,7 @@
 
 ### Give an animal a role in your story.
 
-Start with an idea, script, historical source or picture. Pick the framing independently of the style. Keep source facts and invented actions separate. Check a cold reading before shooting, then finish the cut with sound and timed captions.
+Start with your pet’s oddest habit, a familiar tale, a moment in history or an idea of your own. The director develops the scene, checks whether the story makes sense and cuts the film with sound and timed captions.
 
 [Twelve styles](#portraits)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
@@ -183,6 +183,18 @@ Check dependencies and show me One More Acorn with English captions.
 ~~~
 
 For a new story, specify whether to stop at the board, shoot a test or finish the whole film. The agent writes the episode and creates its actions. The demo command rebuilds the supplied films.
+
+### Take a cue from your audience
+
+My cat keeps me at arm’s length all day. At night, the bedside camera catches her holding my face in those same paws. The moment I open one eye, she starts washing her face.
+
+~~~text
+Look at recent cat videos on Douyin. Link the original posts, note their dates and tell me
+what people picked up on in the comments. Use one idea to stage my cat's reaction when
+I catch her. Keep it wordless. Stop at the storyboard.
+~~~
+
+With web access, the assistant checks current examples on the requested platform. It separates what the creator showed, what viewers said and what it would shoot for you. Offline, it can develop your own material. [See the Chinese storyboard and the posts that inspired it](Guide.md#trends).
 
 ### A1 · Stage a sight line
 
