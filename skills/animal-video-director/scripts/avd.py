@@ -15,6 +15,7 @@ import publicity
 import dailies
 import performance
 import looks
+import realism
 import speech
 import story
 
@@ -66,6 +67,7 @@ def parser():
     flow.add_commands(sub)
     series.add_commands(sub)
     publicity.add_commands(sub)
+    realism.add_commands(sub)
     dailies.add_commands(sub)
     performance.add_commands(sub)
     def recordings(q):
@@ -171,6 +173,8 @@ def main():
                 result=story.assess(root,f,validate(f),review=a.review,write=True)
             elif a.cmd=="cast-lock":
                 result=series.cast_lock(root,f,a)
+            elif a.cmd=="frame-check":
+                result=realism.frame(root,f,a.take,a)
             elif a.cmd=="dailies":
                 result=dailies.process(root,f,a)
             elif a.cmd=="follow":

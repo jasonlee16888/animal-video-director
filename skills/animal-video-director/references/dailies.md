@@ -22,7 +22,7 @@ Step through both edges of each defect with `--at`. Record the affected source i
 
 ## Record a visual judgment
 
-Copy the returned `template` file outside the scan folder before filling it in. Keep its take, hash, picture flag and default comparison unchanged. Use a fresh default scan for the official record after an alternate comparison. Write separate observations for all five fields. Name visible evidence and mark genuine limitations. Choose **keep** only when there are no unresolved issues, **adapt** for footage usable through editing, **revise** when a fault blocks the edit. Give each defect an inclusive start and exclusive end in source seconds. For example, merge these fields into the existing template for the running hamster only when observed.
+Copy the returned `template` file outside the scan folder before filling it in. Keep its take, hash, picture flag and default comparison unchanged. Use a fresh default scan for the official record after an alternate comparison. Write separate observations for every field in the template. New [A2 takes](realism.md) add light, camera, response and inertia to anatomy, contact, motion, cast and style. Compare the intended shot in scan.json with visible results. Describe the actual subject in a cutaway and specify what is off screen. Name visible evidence and mark genuine limitations. Choose **keep** only when there are no unresolved issues, **adapt** for footage usable through editing, **revise** when a fault blocks the edit. Give each defect an inclusive start and exclusive end in source seconds. For example, merge these fields into the existing template for the running hamster only when observed.
 
 ~~~json
 {
@@ -42,4 +42,4 @@ Copy the returned `template` file outside the scan folder before filling it in. 
 avd dailies "$P" C02 --review "$P/notes-C02.json"
 ~~~
 
-Issue kinds match the five notes keys. Rescan if the take or preceding comparison changes. Continue the [performance edit](performance.md) and record the actual turn in `flow-watch`. For a registered replacement run `avd dailies "$P" C02 --picture --at 1.73` and inspect both ends of the repair. Record a separate `--picture --review FILE` if needed. Review the assembled film in motion, with sound, before delivery. Never send the local scan folder as public material.
+Issue kinds match the keys of notes in this template. Rescan if the take or preceding comparison changes. Continue the [performance edit](performance.md) and record the actual turn in `flow-watch`. For a registered replacement run `avd dailies "$P" C02 --picture --at 1.73` and inspect both ends of the repair. Record a separate `--picture --review FILE` if needed. Review the assembled film in motion, with sound, before delivery. Never send the local scan folder as public material.

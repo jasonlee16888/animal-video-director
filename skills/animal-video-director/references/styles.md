@@ -28,7 +28,7 @@ A2 and A6 open 16-second shorts. A5 and B1 open 8-second studies. Use styles for
 
 [别拍了](../examples/looks/A2.jpg) starts with an otter asking for one photo. A burst of shutter clicks makes it cover its face with kelp. The [second take](../examples/looks/A2-next.jpg) starts at the waterline. Wait for eye contact before the next click. [Board](otter.json).
 
-For a new A2 film, spend the first second on something a real animal could do. Shoot at eye height with a practical light source, retain individual wet guard hairs, and hold enough depth to see paw pressure and the incriminating object together. Check real-time playback for a human smile, sliding toes, or light that moves independently of the subject. Try a river otter hiding a fish behind a transparent rock pool wall.
+For new A2 work, follow [实拍感控制](realism.md). Seek an ordinary animal action even in fantasy. Choose a viewpoint that reveals support, changing light and the environment reacting. Match the first frame to the start of this beat. Keep underwater shots, quiet observation and fast action distinct.
 
 ### B1 · 日系治愈动画
 

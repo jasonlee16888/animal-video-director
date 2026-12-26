@@ -1,6 +1,6 @@
 {
   "title": "别拍了",
-  "world": "Real wildlife film. Sea level, amber sunset on a teal bay. One continuous shot.",
+  "world": "Open bay at dusk. Muted water reflections under low side light. One continuous shot.",
   "cast": {
     "O": "One floating adult sea otter with pale cheeks holding a single large slippery blade of olive kelp on its tummy."
   },
@@ -11,7 +11,15 @@
       ],
       "seconds": 8,
       "first_frame": "assets/A2.jpg",
-      "prompt": "The camera drifts closer over the rippling water. At first the floating otter stares straight at the lens and blinks. By 2s it grips the top edge of its kelp tightly with BOTH front paws. At 3-5s in a single decisive upward tug it PULLS THE BIG GREEN SHEET FROM ITS BELLY UP AND OVER ITS OWN NOSE AND EYES, exactly like hiding its whole face under a blanket. The same wet kelp visibly slides across the fur, droplets falling off it. Hold the covered face as it floats away gently. Stay above water, keep paws and face in view throughout. No speaking or humans."
+      "prompt": "The camera drifts closer over the rippling water. At first the floating otter stares straight at the lens and blinks. By 2s it grips the top edge of its kelp tightly with BOTH front paws. At 3-5s in a single decisive upward tug it PULLS THE BIG GREEN SHEET FROM ITS BELLY UP AND OVER ITS OWN NOSE AND EYES, exactly like hiding its whole face under a blanket. The same wet kelp visibly slides across the fur, droplets falling off it. Hold the covered face as it floats away gently. Stay above water. Keep both paws in frame and allow the kelp to hide the face. No speaking or humans.",
+      "realism": {
+        "opening": "An otter floats on its back with a single blade of kelp still on its belly.",
+        "animal": "Track the damp cheek patches and natural paw grip.",
+        "light": "Let wet guard hairs catch light only on the side facing the low sun.",
+        "camera": "The lens drifts closer with the swell. Keep both paws in view.",
+        "response": "Kelp drags a film of water up the chest, then drips.",
+        "inertia": "The head bobs back as the paws tug. The loose kelp edge follows a beat later."
+      }
     },
     "C02": {
       "cast": [
@@ -19,7 +27,15 @@
       ],
       "seconds": 8,
       "prompt": "Continuous water-level wildlife shot. From this exact starting position, the SAME sea otter slowly pops its wet head up OUT of the water to peek, first the eyes then nose. The loose kelp stays down at the waterline. At 3s it stares squarely into the camera for TWO full seconds, blinking with dripping whiskers. At 6s it suddenly ducks straight back UNDER WATER disappearing completely, leaving only a little splash and spreading rings for one second. Hold camera on ripples. One real animal. No speech.",
-      "first_frame": "assets/A2-next.jpg"
+      "first_frame": "assets/A2-next.jpg",
+      "realism": {
+        "opening": "Only the wet crown and ears break the surface. The kelp edge floats in front of the face.",
+        "animal": "Keep the same wet cheeks and whiskers. The eyes emerge just before the nose.",
+        "light": "Retain the low side light and dim underwater coat.",
+        "camera": "Float at the same height and stay on the water when the otter dives.",
+        "response": "The nose breaks the surface, then leaves rings on the dive.",
+        "inertia": "The head sinks ahead of the wave. Ripples widen and fade."
+      }
     }
   },
   "shots": [

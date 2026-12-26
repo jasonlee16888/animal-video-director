@@ -1,5 +1,6 @@
 """Find useful frames for visual inspection and bind the resulting notes to the footage."""
 import tempfile
+import realism
 import re
 from pathlib import Path
 
@@ -105,28 +106,32 @@ def _context(root, f, ledger, key, picture, against):
     return identity, m, prior, d
 
 
-def _validate(data, identity, duration):
+def _fields(f):
+    return FIELDS + realism.EXTRA if realism.active(f) else FIELDS
+
+
+def _validate(data, identity, duration, fields=FIELDS):
     need(isinstance(data, dict) and type(data.get("picture")) is bool and
          all(k in data and data[k] == v for k, v in identity.items()),
          "stale review, recheck the footage and comparison take")
     decision = data["decision"]
     need(decision in ("keep", "adapt", "revise"), "choose keep, adapt or revise")
     notes = data["notes"]
-    need(isinstance(notes, dict) and all(isinstance(notes.get(k), str) and notes[k].strip() for k in FIELDS),
-         "record visual evidence for anatomy, contact, motion, cast and style")
+    need(isinstance(notes, dict) and all(isinstance(notes.get(k), str) and notes[k].strip() for k in fields),
+         "record visual evidence for " + ", ".join(fields))
     issues = data["issues"]
     need(isinstance(issues, list), "issues must be a list")
     need((decision != "revise" or issues) and (decision != "keep" or not issues),
          "use adapt or revise with issue ranges, keep only with no issues")
     clean = []
     for issue in issues:
-        need(issue["kind"] in FIELDS and isinstance(issue["note"], str) and issue["note"].strip(),
+        need(issue["kind"] in fields and isinstance(issue["note"], str) and issue["note"].strip(),
              "supply an issue kind and observation")
         need(isinstance(issue["src"], list), "issue src must contain source seconds")
         start, end = map(number, issue["src"])
         need(start < end <= duration, "issue outside source range")
         clean.append(dict(kind=issue["kind"], src=[start, end], note=issue["note"]))
-    return dict(identity, decision=decision, notes={k: notes[k] for k in FIELDS}, issues=clean)
+    return dict(identity, decision=decision, notes={k: notes[k] for k in fields}, issues=clean)
 
 
 def check(root, f, ledger, k, picture=False):
@@ -141,7 +146,7 @@ def check(root, f, ledger, k, picture=False):
     evidence = load(path)
     if identity["against"] != evidence.get("against"):
         raise StaleReview("previous take changed, rescan "+k+(" --picture" if picture else ""))
-    return _validate(evidence, identity, ledger["media"][k]["seconds"])
+    return _validate(evidence, identity, ledger["media"][k]["seconds"], _fields(f))
 
 
 def scan(root, f, ledger, k, at=None, picture=False, against=None):
@@ -173,13 +178,15 @@ def scan(root, f, ledger, k, at=None, picture=False, against=None):
             _tile([(previous, top), (path, bottom)], tmp/"continuity.jpg", 4, 260)
             names["continuity"] = "continuity.jpg"
             result["continuity_times"] = [[pts[j] for j in top], [times[j] for j in bottom]]
-        template = dict(identity, decision="", notes={k: "" for k in FIELDS}, issues=[])
+        template = dict(identity, decision="", notes={k: "" for k in _fields(f)}, issues=[])
         dump(tmp/"template.json", template)
         names["template"] = "template.json"
         for key, name in names.items():
             (tmp/name).replace(d/name)
             result[key] = str(d/name)
     result["action"] = "inspect motion, character and contact in the video before recording a verdict"
+    if realism.active(f):
+        result["intent"] = realism.directions(f, k)
     dump(d/"scan.json", result)
     return result
 
@@ -193,7 +200,7 @@ def process(root, f, a):
     _asset(root, media)
     if prior:
         _asset(root, prior)
-    data = _validate(load(a.review), identity, ledger["media"][a.take]["seconds"])
+    data = _validate(load(a.review), identity, ledger["media"][a.take]["seconds"], _fields(f))
     data["time"] = now()
     dump(d/"review.json", data)
     return data

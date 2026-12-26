@@ -83,7 +83,7 @@ LOOKS = {
     },
     "A2": {
         "ratio": "16:9", "name": "超写实动物电影", "title": "别拍了",
-        "look": "Live-action wildlife cinematography at animal eye level. Natural anatomy, fine guard hairs and real contact shadows. Use practical light and restrained lens travel. Keep the eyes and the causal prop readable. Comedy through hesitation, never a human grin.",
+        "look": "Observed live action from a physical camera position. Let the action determine the framing. Natural materials and unforced color.",
         "short": "otter"
     },
     "B1": {

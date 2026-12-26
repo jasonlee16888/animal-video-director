@@ -11,6 +11,7 @@ import subprocess as sp
 import tempfile
 import series
 import looks
+import realism
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,6 +147,8 @@ def init(root, a):
     if getattr(a,"story",False) and "story" not in sheet:
         import story
         sheet["story"]=story.scaffold()
+    if sheet["style"] == "A2":
+        sheet["realism"] = 1
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
     sources = "# Sources, permissions and adaptation boundaries\n"
@@ -175,6 +178,8 @@ def validate(f):
         need(info.strip(), "empty cast entry")
     for key, take in f["takes"].items():
         ident(key)
+        if realism.active(f):
+            realism.options(f, key)
         need(number(take["seconds"]) > 0 and take["prompt"].strip(), f"missing action for {key}")
         need(take["cast"] and all(i in f["cast"] for i in take["cast"]), f"unknown cast in {key}")
     timeline = []
@@ -233,6 +238,10 @@ def prompt(f, key):
     cast = series.lines(f,key)
     art = looks.LOOKS.get(f["style"])
     direction = art["look"] + "\n" if art else ""
+    if realism.active(f):
+        direction += "\n".join(realism.directions(f, key).values()) + "\n"
+    elif f["style"] == "A2":
+        direction = realism.LEGACY + "\n"
     return (f'{key} · {f["style"]} · {f["ratio"]} · {t["seconds"]}s · 1 take\n'
             + direction + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
             + "No text, no logos, no embedded sound. Maintain anatomy, prop ownership and light direction.\n")
@@ -248,6 +257,8 @@ def plan(root, f):
     for s in tl:
         body.extend([f'## {s["id"]}   {s["start"]:.2f}–{s["end"]:.2f} s   /   {s["take"]}',"",
                      s["before"]+" → "+s["action"]+" → "+s["after"],"",s["check"],""])
+    if realism.active(f):
+        body.extend(realism.board(f))
     if f.get("sound_note") and f["sound"] == "mix":
         body.extend(["## Sound direction", "", f["sound_note"], ""])
     if f["captions"]:
@@ -333,6 +344,7 @@ def job(root, f, a):
              "generation limit reached")
         need(number(a.credits,"quote")+info["occupied"] <= l["budget"], "over budget")
         need(a.take not in l["media"] or a.retake, "already imported, use --retake for an intentional retry")
+        realism.frame(root, f, a.take)
         l["jobs"][a.id] = dict(state="held",time=now(),take=a.take,credits=a.credits,
                              model=a.model,plan=fingerprint(f,a.take),history=[])
     elif a.cmd == "job":

@@ -1,6 +1,7 @@
 """Local side of a single-flight Flow shoot. The host controls the signed-in browser."""
 import re
 import series
+import realism
 import dailies
 import performance
 from argparse import Namespace
@@ -55,9 +56,12 @@ def package(root, f, key):
 def issue_step(root, f, ledger, key):
     m = ledger["media"][key]
     raw = dailies.check(root,f,ledger,key)
+    if realism.active(f) and not raw:
+        return dict(action="recheck", take=key, allow_click=False,
+                    note="Record A2 observations with dailies --review before continuing.")
     if "picture" in m:
         check = dailies.check(root,f,ledger,key,picture=True)
-        if raw and raw["issues"] and not check:
+        if not check and (realism.active(f) or (raw and raw["issues"])):
             return dict(action="inspect-picture",take=key,allow_click=False,
                         note="Record dailies --picture --review for the repair")
     else:
@@ -92,8 +96,13 @@ def next_step(root, f, ledger, render=False):
             issue = story.check(root,f)
             if issue:
                 return issue
-            return dict(action="prepare", spec=package(root,f,k), allow_click=False,
-                        remaining=info["budget"]-info["occupied"])
+            ready = dict(action="prepare", spec=package(root,f,k), allow_click=False,
+                         remaining=info["budget"]-info["occupied"])
+            if realism.active(f) and ready["spec"]["first"]:
+                stage, _ = realism.options(f, k)
+                ready["frame_check"] = dict(state=realism.STATES[stage][0],
+                                             command=f"frame-check PROJECT {k}")
+            return ready
         src = local(root,m["path"])
         if "picture" in m:
             pic = local(root,m["picture"]["path"])

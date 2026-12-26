@@ -199,6 +199,8 @@
 
 这 12 条里，方糖救援和雨中撑伞是竖屏，封面另做了横版构图。你可以给任意画风指定横屏或竖屏。
 
+**A2 实拍感**　猫从沙发上跳下来，后腿蹬开时坐垫回弹，前爪落地后肩膀还要往下沉一下。[看看每个镜头怎么拍、怎么检查](skills/animal-video-director/references/realism.md)
+
 [下载视频和字幕](docs/Downloads.md)　·　[横屏拍摄笔记](docs/Widescreen.md)　·　[竖屏拍摄笔记](docs/Portraits.md)
 
 <a id="behind"></a>
