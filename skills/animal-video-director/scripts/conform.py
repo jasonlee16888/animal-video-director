@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import speech
+import effects
 
 from project import digest, dump, fingerprint, load, local, need, plan, probe, validate
 
@@ -64,6 +65,7 @@ def check_conform(root, f, timeline, ledger, skip_voice=False):
     managed = [t for t in f["tracks"] if t.get("avd_conform") and not (skip_voice and t["role"]=="voice")]
     if not managed:
         return
+    effects.check(root, f, timeline, ledger, managed)
     native = [t for t in managed if t["avd_conform"] == "native"]
     if native:
         need(native == list(native_tracks(timeline, ledger, native[0]["db"])),
@@ -98,7 +100,7 @@ def conform(root, f, args):
         need(not speech.wants_beds(f),
              "wordless project, change speech direction before adding a voice")
     inputs = {"voice": args.speech or args.voice or voice_map, "room": args.room,
-              "foley": args.foley, "score": args.score, "native": args.native_db}
+              "foley": args.foley, "effects": getattr(args,"effects",None), "score": args.score, "native": args.native_db}
     selected = {key for key,value in inputs.items() if value is not None}
     need(selected, "supply recordings or --native-db")
     ledger = load(root/"ledger.json")
@@ -112,7 +114,7 @@ def conform(root, f, args):
     warnings = []
     copies = {}
 
-    def recording(path, role, db=0, at=0, cue=None, limit=None):
+    def recording(path, role, db=0, at=0, cue=None, limit=None, effect=None):
         src = Path(path).resolve()
         ext = src.suffix.lower()
         need(ext in (".wav", ".m4a", ".aac", ".mp3", ".flac", ".ogg", ".opus", ".aif", ".aiff"),
@@ -124,6 +126,9 @@ def conform(root, f, args):
             cue["end"] = min(limit, at+duration)
         elif role == "voice":
             need(abs(duration-total) <= .050001, "supply one aligned voice stem covering the film")
+        elif effect is not None:
+            if at+duration > total+.001:
+                warnings.append("effect tail trimmed at film end: "+effect["event"])
         elif duration < total-.05:
             warnings.append(f"{role} ends at {duration:.3f}s, no looping applied")
         sha = digest(src)
@@ -133,8 +138,13 @@ def conform(root, f, args):
                      seconds=min(duration,total-at), db=db)
         if cue is not None:
             track["cue"] = cue_identity(updated, cue)
+        if effect is not None:
+            track.update(avd_conform="effects", effect=effect)
         tracks.append(track)
 
+    if inputs["effects"]:
+        for path, gain, effect in effects.mapped(root, f, timeline, ledger, inputs["effects"]):
+            recording(path,"foley",db=gain,at=effect["at"],effect=effect)
     if args.speech or voice_map:
         cues = speech.spoken(updated)
         need(cues, "numbered speech or voice map needs caption cues")
@@ -179,5 +189,8 @@ def conform(root, f, args):
     check_conform(root, updated, timeline, ledger)
     plan(root, updated)
     dump(root/"film.json", updated)
-    return dict(seconds=total, scheduled=len(tracks)-preserved, preserved=preserved,
+    result = dict(seconds=total, scheduled=len(tracks)-preserved, preserved=preserved,
                 updated=sorted(selected), warnings=warnings, listening="unchecked")
+    if inputs["effects"]:
+        result["effects"] = [t["effect"] for t in tracks if t.get("avd_conform") == "effects"]
+    return result

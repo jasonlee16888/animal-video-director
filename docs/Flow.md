@@ -4,6 +4,8 @@
 
 [回到首页](../README.md#flow) · [播放中文成片](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) · [下载 MP4](../media/flow-seat-zh.mp4) · [中文 SRT](../media/flow-seat-zh.srt) · [样式 ASS](../media/flow-seat-zh.ass)
 
+拍托举、落地、交接等需要同时控制起点和终点的动作，可以对照[《接机》拍摄手记](Pickup.md)和[双帧操作](../skills/animal-video-director/references/flow.md#首尾帧怎么配)。下面的兔子只用首帧。
+
 | 开拍前 | 拍完后 |
 |:---:|:---:|
 | [![露天影院，白兔还在木箱下](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)](../skills/animal-video-director/examples/a1/flow-seat-first.jpg) | [![白兔跃上木箱，挡住灰兔](../media/flow-seat-cover.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) |

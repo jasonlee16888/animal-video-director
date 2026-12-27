@@ -85,6 +85,7 @@ def parser():
                               help="private JSON mapping speakers and/or spoken line numbers to local recordings")
         for role in ("room","foley","score"):
             q.add_argument("--"+role,type=Path)
+        q.add_argument("--effects", type=Path, metavar="FILE", help="local action effects with shot IDs and reviewed events")
         q.add_argument("--score-db",type=float,default=-12)
         q.add_argument("--native-db",type=float)
     recordings(sub("conform","fit speech, effects, score or reviewed native audio to the edit"))

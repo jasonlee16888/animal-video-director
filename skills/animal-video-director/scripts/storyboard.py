@@ -39,9 +39,25 @@ def _frame(shot):
 def _shot(shot, index, take_index):
     take = _e(shot["take"])
     lines = [("开场", shot["before"]), ("落点", shot["after"]), ("声音", shot["sound"])]
+    pair = ""
+    if shot.get("last_image"):
+        pair = ('<section class="references"><h3>拍摄参考 · 核对机位、支点和物体大小</h3>'
+                '<div class="pair"><div>'+_frame(dict(shot, image_label="首帧"))+'</div><div>'+
+                _frame(dict(shot, image=shot["last_image"], image_label="尾帧"))+'</div></div></section>')
+    if "planned_src" in shot:
+        lines.append(("拍摄稿", _span(*shot["planned_src"])+"，下方提示词保留开拍前的动作时间。"))
+    if shot.get("native_ambience"):
+        lines.append(("现场声要求", shot["native_ambience"]))
     if shot["lines"]:
         lines.append(("台词与字幕", "\n".join(shot["lines"])))
     lines.append(("验收", shot["check"]))
+    drafts = ""
+    if shot.get("drafts"):
+        drafts = '<section><h3>备选拆法</h3><p>先检查两段能否接上。下列草案没有加入拍摄清单。</p>'
+        for i, part in enumerate(shot["drafts"], 1):
+            label = f'第 {i} 段 · 原素材 {_span(*part["src"])}'
+            drafts += _prompt(label, part["prompt"])
+        drafts += "</section>"
     return f'''<details class="shot" id="shot-{index}">
 <summary>
 <span class="cue"><b>{_e(shot["id"])}</b><span>{_span(shot["start"], shot["end"])}</span></span>
@@ -50,11 +66,11 @@ def _shot(shot, index, take_index):
 <span class="intent">{_e(shot["purpose"])}</span>
 <span class="meta">素材 {take}　{_span(*shot["src"])}<span class="expand"></span></span>
 </summary>
-<div class="inside">
+<div class="inside">{pair}
 <section><h3>导演笔记</h3>{_rows(lines)}
 <a href="#take-{take_index}">查看 {take} 整条提示词 ↘</a></section>
 <section><h3>逐镜设计</h3>{_rows(shot["fields"].items())}</section>
-<div class="pair">{_prompt("首帧提示词", shot["opening"])}{_prompt("动作提示词", shot["motion"])}</div>
+<div class="pair">{_prompt("首帧提示词", shot["opening"])}{_prompt("动作提示词", shot["motion"])}</div>{drafts}
 </div></details>'''
 
 
@@ -134,7 +150,7 @@ summary::-webkit-details-marker{display:none}
 details[open]>summary::after,.shot[open] .expand::before{content:"−"}
 .shot[open]>summary::after{content:none}
 #gallery,#sources{margin:26px 0 32px}
-.track{display:flex;gap:3px;overflow:auto;margin:13px 0 18px;padding:4px 2px}
+.references{grid-column:1/-1}.references .frame{margin-top:12px}.track{display:flex;gap:3px;overflow:auto;margin:13px 0 18px;padding:4px 2px}
 .track a{padding:6px;min-width:40px;flex-basis:0;text-align:center;font:600 13px/1.6 ui-monospace,monospace;color:white;background:var(--teal);text-decoration:none;border-radius:3px}
 .track a:nth-child(even){background:#324642}
 .track a:hover,.track a[aria-current=true]{background:var(--rust)}

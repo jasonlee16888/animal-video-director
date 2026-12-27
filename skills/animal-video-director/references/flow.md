@@ -17,6 +17,33 @@ avd status "$P"
 avd flow "$P"
 ~~~
 
+## 首尾帧怎么配
+
+只用首帧的镜头保留原来写法。要控制终点，在同一条素材的 `takes` 项里加 `last_frame`。下面三行是可合入已有素材定义的字段。环境声可以单独使用。
+
+~~~json
+{
+  "first_frame": "assets/low.png",
+  "last_frame": "assets/high.png",
+  "native_ambience": "雨打机身，风声里有低沉的引擎声"
+}
+~~~
+
+1. 先跑 `plan`。两图都要能解码，画幅符合项目，文件名和内容各不相同。使用 JPEG、PNG 或 WebP，每张不超过 8 MiB。
+2. 对照两张实图检查支点、机位和大小。比如年糕托着客机时，白爪从头到尾贴在翼根下方。比较进气口直径和山脊高度，就能区分飞机抬升和镜头拉远。看到错位就记 `--decision revise`，改图后重新检查。程序能检查文件和记录，画面是否连贯要靠看图判断。
+3. 有 `frame_check` 时先做原有的首帧检查。有 `pair_check` 时再跑下面的命令，填入自己的实际观察。记录写在 `frame-checks`，绑定当前提示词、两张图的顺序和文件摘要。换图、交换顺序或改拍摄稿后需要复查。缺少匹配记录时不会发出提交票据。
+
+~~~sh
+avd flow-pair "$P" "$TAKE" --support "$CONTACT_OBSERVED" \
+  --camera "$VIEW_OBSERVED" --scale "$SIZE_OBSERVED" --decision match
+~~~
+
+4. 先确认网页的当前模型支持首尾帧，逐一核对上传范围和两个槽位。已核实的首帧文件摘要要与 `s.image_sha256` 一致，尾帧要与 `s.last_image_sha256` 一致。用实际转存文件算出的摘要，别从计划里照抄。先调用 `driver.startFrame(s, startPath, startSHA)`，再调用 `driver.endFrame(s, endPath, endSHA)`。确认同一项目已有的素材时，路径可传 `null`，仍须确认原文件和预览。只凭文件名无法辨认就不要复用。
+5. 左边 Start 是起点，右边 End 是落点。等两图上传、裁切完成，逐一对照实际缩略图。助手在报价前和提交前会检查预览的数量、顺序及是否发生变化。若界面无法辨认，就用网页可见控件逐项复核。在模型不支持双帧、图片放反或无法确认时不要提交。按实际双帧设置重新看报价。
+6. 回片先静音连播。留意中途的爪子是不是离开过机腹，首尾都对也可能在中途穿帮。
+
+带完整导演稿的项目可以给每条素材写一行 `native_ambience`。默认仍请求无声画面。指定后，模型只收到现场声要求，不加人声或配乐。实际声音要单独试听。决定保留原声时，用 `sound: mix` 并在合成时设置 `--native-db`，不要重复叠加相同音效。
+
 ## Run the browser loop yourself
 
 Use [Flow](https://flow.google.com/) and verify the visible account, project and active options. Follow host sign-in, verification, file-transfer, cost approval and browser rules. Use a dedicated project for new films. Do not clear unrelated drafts. Use available official integrations when equivalent. [Video controls](https://support.google.com/flow/answer/16353334), [model features](https://support.google.com/flow/answer/16352836), [credit guide](https://support.google.com/flow/answer/16526234).
@@ -26,10 +53,10 @@ Read [the browser helper](../scripts/flow_browser.js). It takes the supported ho
 - **story-review**. Keep the browser idle. Run plan and follow the [cold reading](story.md) on the current edit. Repair the specific gap and record an actual assessment. Resolve outstanding jobs first. After a pass, refresh the next step and check the live quote. Never use this as permission to spend.
 - **prepare**. Take s from the returned spec, keeping its exact values and order. In the standard composer with Flow Agent off, call driver.setup(s). Verify Video, Frames, aspect and x1. Inspect the model menu and select the authorized family, duration and resolution in the live UI if needed. Use only the requested number of results, one per call. If no compatible settings exist, stop before charging.
 - **A2**. When prepare includes frame_check, inspect the actual file before uploading and record [the opening state](realism.md) with frame-check. The requested state is an instruction, never evidence. Review again after any change to the image or prompt.
-- **First frame**. If s.first is set, verify file identity, aspect, upload scope and destination. For a verified matching asset call driver.startFrame(s). For an authorized new upload use the host file-transfer process, verify the staged copy against image_sha256 and call driver.startFrame(s, browserVisiblePath). Inspect the actual preview in Start, ensure End stays empty, resolve any crop or confirmation, and wait for upload completion. Never use filenames alone as identity. Skip this action for text-only.
+- **Frame slots**. For s.last use the [paired procedure](#首尾帧怎么配) above. For s.first alone, verify file identity, aspect, upload scope and destination. For a verified matching asset call driver.startFrame(s). For an authorized new upload use the host file-transfer process, verify the staged copy against image_sha256 and call driver.startFrame(s, browserVisiblePath). Inspect the actual preview in Start, ensure End stays empty, resolve any crop or confirmation, and wait for upload completion. Never use filenames alone as identity. Skip this action for text-only.
 - **Inspect**. Call driver.fill(s) on an empty prompt, check the exact text, then driver.inspect(s). The latter reads live settings without submitting. Transfer just its returned JSON object to a private local quote file. If operating the equivalent UI directly, record the exact spec, model label, numeric total credits and ready=true only after independently checking the prompt, attachment, agent toggle, aspect, duration, resolution, count and enabled state. Never invent a quote. Do not log page snapshots or personal account details.
 - **Cost**. Check current balance and quote. Reuse approval within its exact scope. If missing, ask once for the amount, batch and retry limit. Record the total approved cap with budget. For each take use a fresh job ID. Run flow-arm only immediately before submission. It reserves the quote against the cap and marks the job uncertain before releasing its single-use ticket. Both limits are cumulative per project and include spent and in-flight jobs. Only confirmed voids release a slot. No automatic retries.
-- **Submit**. In a separate action, check the same project, account and frame, then call driver.submit(ticket) once. It rechecks the live prompt, model, cost and settings. If the browser host needs a separate call after a state check, obey that rule. Inspect the result. Mark submitted only after visible evidence, using a short non-secret job label. Never reload or click again to fix an ambiguous submit.
+- **Submit**. In a separate action, check the same project, account and ordered frame slots, then call driver.submit(ticket) once. It rechecks the live prompt, model, cost and settings. If the browser host needs a separate call after a state check, obey that rule. Inspect the result. Mark submitted only after visible evidence, using a short non-secret job label. Never reload or click again to fix an ambiguous submit.
 - **Wait**. Monitor the same project until generation completes using bounded waits and fresh snapshots. Keep the job on timeout. Match the new tile by submission and prompt. Call driver.openResult() for one unambiguous new video. Otherwise use the verified history item. Expand the prompt if needed and match the complete generation description. Check the single original result, including thumbnail and job identity. Never trust tile order or a repeated title.
 - **Download**. Call driver.original(s) in the matching detail view. For equivalent controls wait for the download event before clicking Download media → Original size. No upscaling. Take the exact returned file path, including extensionless downloads. flow-receive verifies duration, resolution, aspect, decode and identity and imports it. Go back to the same project after a successful transfer.
 - **Watch**. Read the returned [dailies](dailies.md), play the actual video and record evidence. Resolve flagged defects before committing more credits. Use [action cues](acting.md) and [finishing](performance.md). In auto mode proceed to the next returned action within scope. In preview mode finish only the pilot. For existing footage use ingest without a new paid order, then flow. Never generate again just to replace a missing file.

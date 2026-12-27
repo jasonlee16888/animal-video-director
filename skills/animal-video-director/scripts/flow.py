@@ -1,5 +1,6 @@
 """Local side of a single-flight Flow shoot. The host controls the signed-in browser."""
 import re
+import frame_pair
 import series
 import realism
 import dailies
@@ -12,6 +13,12 @@ from project import (digest, dump, fingerprint, ident, job, load, local, need, n
 
 def add_commands(sub):
     sub("flow", "get the next browser, recovery, review or finishing action")
+    p = sub("flow-pair", "record observations from both Start and End reference images")
+    p.add_argument("take")
+    p.add_argument("--support", required=True, help="contact or other reference shared by both frames")
+    p.add_argument("--camera", required=True, help="compare viewpoint, horizon and composition")
+    p.add_argument("--scale", required=True, help="compare size against a visible landmark")
+    p.add_argument("--decision", choices=("match","revise"), default="match")
     p = sub("flow-arm", "reserve a verified quote once, just before the browser click")
     p.add_argument("id")
     p.add_argument("quote", type=Path, help="JSON returned by the live browser check")
@@ -45,7 +52,12 @@ def package(root, f, key):
     image = t.get("first_frame")
     spec = dict(take=key, prompt=" ".join(prompt(f,key).split()), seconds=t["seconds"],
                 ratio=f["ratio"], resolution=t.get("resolution","720p"), outputs=1, first=None)
-    if image:
+    if frame_pair.ambience(t):
+        need("请输出无声画面" not in spec["prompt"] and "No text, no logos, no embedded sound." not in spec["prompt"],
+             "remove the silent instruction before requesting native_ambience")
+    if "last_frame" in t:
+        spec.update(frame_pair.inspect(root,f,key))
+    elif image:
         path = local(root, image)
         need(path.is_file() and path.suffix.lower() in (".jpg",".jpeg",".png",".webp"),
              "check the start-frame file")
@@ -102,6 +114,9 @@ def next_step(root, f, ledger, render=False):
                 stage, _ = realism.options(f, k)
                 ready["frame_check"] = dict(state=realism.STATES[stage][0],
                                              command=f"frame-check PROJECT {k}")
+            if ready["spec"].get("last"):
+                ready["pair_check"] = dict(command=f"flow-pair PROJECT {k} --support ... --camera ... --scale ...",
+                                            order=["Start", "End"])
             return ready
         src = local(root,m["path"])
         if "picture" in m:
@@ -158,6 +173,9 @@ def sources(f, ledger):
 
 def process(root, f, a):
     ledger = load(root/"ledger.json")
+    if a.cmd=="flow-pair":
+        validate(f)
+        return frame_pair.check(root,f,a.take,a)
     if a.cmd=="flow":
         return next_step(root,f,ledger)
     if a.cmd=="flow-arm":
@@ -174,6 +192,10 @@ def process(root, f, a):
         need(number(ledger["budget"],"approved budget") >= charge + status(f,ledger)["occupied"],
              "over budget")
         key = spec["take"]
+        if spec.get("last"):
+            record = frame_pair.check(root,f,key)
+            need(all(record[k] == spec[k] for k in ("first","last","image_sha256","last_image_sha256")),
+                 "frame pair changed during preflight")
         # Persist before releasing the click instruction. A crash on either side is ambiguous.
         job(root,f,Namespace(cmd="hold",id=a.id,take=key,credits=charge,model=model,retake=False))
         job(root,f,Namespace(cmd="job",id=a.id,state="uncertain",note="Flow click reserved, verify history before resuming"))
@@ -255,7 +277,7 @@ def finish(root, f, a):
              "comparison needs a voice track")
     if not (a.speech or a.voice_map):
         plan(root,f)
-    if recordings or any(getattr(a,k) is not None for k in ("native_db","score","foley","room")):
+    if recordings or getattr(a,"effects",None) or any(getattr(a,k) is not None for k in ("native_db","score","foley","room")):
         warnings = conform(root,f,a)["warnings"]
         f = load(root/"film.json")
     mode = speech.treatment(f)[0]

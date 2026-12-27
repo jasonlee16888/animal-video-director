@@ -1,5 +1,7 @@
 # Match audio to the edited picture
 
+For short local effects aligned to a reviewed source event see [动作音效](action.md#effects). Keep --foley for an already aligned full-length stem.
+
 Use a mix project after watching the actual action and setting shot trims. Listen to each take. Keep embedded sound only if it is cleared, useful, and free of unwanted speech and music. Omit `--native-db` on a fresh edit to discard it. For a silent project skip this stage.
 
 Run `plan` after the last edit. For spoken caption cues, prepare one approved dry WAV per line in `voice-plan.json` order, starting at `001.wav`. Trim pre-roll and long tails on copies. Never put voice identifiers, continuation files or credentials in the episode.

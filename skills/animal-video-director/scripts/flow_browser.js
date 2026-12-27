@@ -9,6 +9,10 @@ function flowBrowser(tab) {
   const norm = s => s.replace(/\s+/g," ").trim()
   const check = (ok, message) => { if (!ok) throw Error(message) }
   const used = new Set()
+  // Thumbnail identities stay in this tab only. Never copy their URLs into quotes or logs.
+  let pair = null
+  const ingredients = () => button("Image ingredient")
+  const pairId = s => JSON.stringify([s.take,s.first,s.image_sha256,s.last,s.last_image_sha256])
   let prepared, project, checked, previous, inFlight=false
 
   async function scope(detail=false) {
@@ -26,6 +30,8 @@ function flowBrowser(tab) {
   async function setup(s) {
     check(!inFlight, "Resolve the current result first")
     project = await scope()
+    prepared = undefined
+    pair = null
     await composer()
     check(!norm(await read(box)) && !(await button("Clear prompt").isVisible()),"Protect existing draft")
     await button("Settings trigger").click()
@@ -37,26 +43,69 @@ function flowBrowser(tab) {
     await tab.pressKey(null,"Escape")
     return await read(button("Settings trigger"))
   }
-  // Only reuse a matching, visually verified asset. Confirm upload scope before using a chooser.
-  async function startFrame(s, approvedUploadPath) {
+  async function preview(index) {
+    const image = ingredients().nth(index).getByRole("img",{name:"Ingredient image",exact:true})
+    await image.waitFor({state:"visible",timeoutMs:5000})
+    const src = await image.getAttribute("src")
+    check(src, "Cannot identify both visible previews. Check the slots manually.")
+    return src
+  }
+  async function checkPair(s, count) {
+    check(pair && pair.id===pairId(s) && pair.images.length===count, "Recheck the approved frame pair")
+    check(await ingredients().count()===count &&
+      await button("Swap first and last frames").isVisible() &&
+      !(await button("Start").isVisible()) && (await button("End").isVisible())===(count===1),
+      "Check the two frame slots")
+    for (let i=0; i<count; i++) {
+      check(await preview(i)===pair.images[i], "Frame changed or Start and End were swapped")
+    }
+  }
+  // For a pair, pass the digest of the verified staged file in this slot, not just its name.
+  async function attach(s, slot, approvedUploadPath, verifiedSHA) {
     await composer()
-    check(s.first && await button("Start").isVisible(),"Need an empty start-frame slot")
-    await button("Start").click()
+    const end = slot==="End", name = end?s.last:s.first
+    check(name && await button(slot).isVisible(),"Need an empty "+slot+" slot")
+    if (s.last) {
+      check(s.first && s.first!==s.last && s.image_sha256!==s.last_image_sha256 &&
+            /^[a-f0-9]{64}$/.test(verifiedSHA) &&
+            verifiedSHA===(end?s.last_image_sha256:s.image_sha256),"Verify the ordered frame hashes")
+      if (end) await checkPair(s,1)
+      else {
+        check(await ingredients().count()===0 && await button("End").isVisible(),"Start with two empty slots")
+        pair = {id:pairId(s), images:[]}
+      }
+    }
+    const index = end?1:0
+    await button(slot).click()
     await button("Upload media").waitFor({state:"visible",timeoutMs:5000})
-    const option = pw.getByRole("option",{name:s.first,exact:true})
+    const option = pw.getByRole("option",{name,exact:true})
     if (approvedUploadPath) {
-      check(approvedUploadPath.split("/").pop()===s.first && await option.count()===0,
+      check(approvedUploadPath.split(/[\\/]/).pop()===name && await option.count()===0,
             "Check filename or use the verified existing frame")
       const [chooser]=await Promise.all([pw.waitForEvent("filechooser",{timeoutMs:5000}),
                                          button("Upload media").click()])
       await chooser.setFiles([approvedUploadPath])
-      if (await button("Image ingredient").isVisible()) return
     }
-    await option.waitFor({state:"visible",timeoutMs:20000})
-    check(await option.count()===1,"Ambiguous start frame")
-    await option.click()
-    await button("Add to prompt").click()
-    await button("Image ingredient").waitFor({state:"visible",timeoutMs:4000})
+    if (await ingredients().count()===index) {
+      await option.waitFor({state:"visible",timeoutMs:20000})
+      check(await option.count()===1,"Ambiguous "+slot+" frame")
+      await option.click()
+      await button("Add to prompt").click()
+    }
+    const chosen = s.last ? ingredients().nth(index) : ingredients()
+    await chosen.waitFor({state:"visible",timeoutMs:5000})
+    if (s.last) {
+      const src = await preview(index)
+      check(!pair.images.includes(src), "Duplicate Start and End previews")
+      pair.images.push(src)
+      await checkPair(s,index+1)
+    }
+  }
+  async function startFrame(s, approvedUploadPath, verifiedSHA) {
+    return attach(s,"Start",approvedUploadPath,verifiedSHA)
+  }
+  async function endFrame(s, approvedUploadPath, verifiedSHA) {
+    return attach(s,"End",approvedUploadPath,verifiedSHA)
   }
   async function fill(s) {
     await composer()
@@ -69,7 +118,8 @@ function flowBrowser(tab) {
   async function quote(s) {
     await composer()
     check(norm(await read(box))===s.prompt && s.outputs===1, "Check exact prompt and output count")
-    check(await button("End").isVisible() &&
+    if (s.last) await checkPair(s,2)
+    else check(await button("End").isVisible() &&
           await button(s.first?"Image ingredient":"Start").isVisible() &&
           await button("Image ingredient").count()===(s.first?1:0), "Check start and end slots")
     const trigger=button("Settings trigger")
@@ -115,6 +165,7 @@ function flowBrowser(tab) {
     previous = await tiles()
     await composer()
     check(norm(await read(box))===spec.prompt, "Prompt changed")
+    if (spec.last) await checkPair(spec,2)
     used.add(ticket.id)
     inFlight=true
     prepared=undefined
@@ -147,6 +198,6 @@ function flowBrowser(tab) {
     inFlight=false
     return path
   }
-  return {setup,startFrame,fill,inspect,submit,openResult,original}
+  return {setup,startFrame,endFrame,fill,inspect,submit,openResult,original}
 }
 if (typeof module!=="undefined") module.exports = flowBrowser

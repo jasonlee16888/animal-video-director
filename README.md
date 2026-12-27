@@ -1,432 +1,332 @@
 <div align="center">
 
-# 动物视频导演 · Animal Video Director
+# 动物视频导演
 
-**给一句话，让动物来演。** 写剧本、排分镜，拍成带配音和字幕的短片。
+**Animal Video Director**　·　给一句话，让动物来演。
 
-拍下自家宠物的小习惯，让动物重演熟悉的故事和网络热梗，或从头创造一个世界。
+[安装](#start)　·　[分镜工作台](#director)　·　[12 部短片](#films)　·　[Google Flow](#flow)　·　[配音与字幕](#casting)　·　[English](docs/English.md)
 
-[安装试拍](#start)　·　[看分镜](#director)　·　[找选题](#ideas)　·　[12 种画风](#films)　·　[16 秒短片](#twoshots)　·　[配音与字幕](#casting)　·　[下载样片](docs/Downloads.md)　·　[English](docs/English.md)
+[![《接机》片段。橘白猫年糕接住一架客机，白爪被压得向下一沉。点画面看有声正片。](media/pickup/trailer.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)
+
+**[▶ 播放《接机》完整版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)**　　45 秒　·　16:9　·　普通话　·　中文字幕
 
 </div>
 
-<a id="overtime"></a>
+> “年糕，今晚记得来接我呀。”
 
-<table width="100%">
-<tr>
-<td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><img src="media/looks/b1.gif" alt="小灰猫伸出爪子，柴犬把红伞偏向它" width="206"></a><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><b>▶ 伞往这边偏</b></a><br>
-<sub>8 秒 · 雨越下越大。小猫往前挪了一步，柴犬的耳朵淋湿了。</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><img src="media/hamster-preview.gif" alt="刚要下班的仓鼠盯着老板的消息，跳上跑轮" width="206"></a><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4"><b>▶ 下班前一分钟，老板突然上线了</b></a><br>
-<sub>24 秒 · 17:59，老板让仓鼠“跑一下这份数据”。它看了一眼桌边的跑轮。</sub>
-</td>
-<td width="33%" align="center" valign="top">
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><img src="media/looks/a5.gif" alt="背着绳索的小鼠站在汤匙上，用救生圈打捞方糖" width="206"></a><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><b>▶ 方糖救援队</b></a><br>
-<sub>8 秒 · 一块方糖掉进了咖啡。小鼠扔出救生圈，方糖却越变越小。</sub>
-</td>
-</tr>
-</table>
+主人让年糕去接机。它听懂了，接住了一整架飞机。
 
-[打工仓鼠的三个镜头](docs/Office.md)　·　[下载第一集](media/hamster-zh.mp4)　·　[接着拍第二集](#sequel)　·　[猫、狗和小鼠的拍摄笔记](docs/Portraits.md)
+[下载 MP4](media/pickup/pickup.mp4)　·　[字幕 SRT](media/pickup/pickup.srt)　·　[样式 ASS](media/pickup/pickup.ass)　·　[拍摄手记](docs/Pickup.md)　·　[逐镜提示词](docs/pickup-prompts.json)
 
-<a id="ideas"></a>
+---
 
-## 我家猫很爱我，前提是我睡着了
+你可以拿一张宠物照、一段史料，或者一句“老板让我下班前跑一下数据”开拍。装好这个 Skill，助手就能从你的故事写到每一镜怎么拍，还能操作 Google Flow 生成视频，剪辑、配音、加字幕。
 
-> 白天我凑过去亲它，它两只爪子抵住我的下巴。早上翻了翻床头监控，才发现它趁我睡着，捧着我的脸蹭了半天。
->
-> 我刚睁眼，它就顺势洗起了脸。别配旁白，先给我看分镜。
-
-[看这段怎么拍](docs/Guide.md#pet)　·　[让自家宠物当主角](docs/Guide.md#photo)
-
-同一只猫也能演《空城计》。城门大开，敌将在城下拉开一罐鱼。屋脊后面，齐刷刷竖起一排猫耳朵。[看这段怎么改编](docs/Guide.md#remix)
-
-**还没想好拍什么，先去抖音找灵感**
-
-~~~text
-用 $animal-video-director 看看这几周抖音上哪些猫咪视频值得借鉴。
-挑两条给我看原帖。大家在评论里聊什么？换成我家那只嘴硬又黏人的猫，
-你会怎么拍开头？先给我最想拍的一条，暂不生成视频。
-~~~
-
-[看抖音实例和原创分镜](docs/Guide.md#trends)　·　[从一篇文章、一段史料或一句吐槽开始](docs/Guide.md#sources)　·　[给同一句话换个演员](docs/Guide.md#cast)
-
-<a id="start"></a>
-
-## 试拍第一条短片
-
-**安装**　把这段发给 Codex，或其他能安装 Agent Skills、读写文件和运行命令的助手。
-
-~~~text
-请从 https://github.com/jasonlee16888/animal-video-director
-安装 skills/animal-video-director，检查这台电脑的依赖。
-~~~
-
-**本地试拍**　让狗狗决定你今晚几点能睡。
-
-~~~text
-用 $animal-video-director 拍我家狗。每次刚关灯，它就把网球放回我枕头上。
-我把球扔出卧室，再关灯。用彩色手绘，16:9 横屏，先在本地试拍球又滚回来的 6 秒。
-~~~
-
-<details>
-<summary><b>想看结局？接着发这一段</b></summary>
-
-~~~text
-保留刚才那 6 秒，全片 20 秒。第三次关灯，这回滚进来一整筐球。
-听得见球落地和床垫下陷的声音。给狗狗配普通话内心独白，别提前说有多少球。
-给我带字幕版、无字版、SRT 和一张不剧透的封面。
-~~~
-
-也可以把自己的[宠物照、文章或剧本](docs/Guide.md)发给助手。想先看分镜，直接说“先给我看分镜，等我确认再拍”。指定原话、结尾或史实，助手会把这些要求记在分镜里。
-
-</details>
-
-<a id="flow"></a>
-
-<details>
-<summary><b>用 Google Flow 拍摄</b>　先查价格，再决定拍几条</summary>
-
-需要已登录的 Flow 网页，以及能操作浏览器、上传首帧、取回视频的助手。生成视频可能消耗点数。新配音需要可用的语音工具或你提供的录音。
-
-~~~text
-用 $animal-video-director 和 Google Flow 拍一条 8 秒的横屏动画。
-一只仓鼠抱着坚果走进电梯。电梯提示超重，它想了半天，摘下了小帽子。
-先给我看首帧和这次的报价，暂不提交。
-~~~
-
-确定预算后可以接着说“允许上传这张首帧，只生成 1 条，最多 10 点，不重拍。按实际动作配一句中文心声和同步字幕，剪好给我”。数字按你的预算填写。
-
-[看一次完整的 Flow 试拍](docs/Flow.md) · [从上次的工程接着做](docs/Flow.md#resume)
-
-</details>
-
-[手动安装](docs/Local.md#install)　·　[在本机重做样片](docs/Local.md#render)　·　[已有视频，只换配音或字幕](docs/Guide.md#voice)
+《接机》里，年糕伸了两次爪。
 
 <a id="director"></a>
 
-## 海獭什么时候把脸挡起来，差半秒就少了个笑点
+## 飞机有多重，看猫爪往下沉了多少
 
-摄影师说好只拍一张。第一声快门响了，海獭还乖乖躺着。紧跟着又响了一声。
+| 第一次，在窗边 | 第二次，在楼顶 | 托过屋脊 |
+| :--- | :--- | :--- |
+| ![年糕伸爪去够窗外的小飞机](media/pickup/window.jpg) | ![机腹压到猫爪上，年糕低下头](media/pickup/catch.jpg) | ![白爪托着客机越过屋顶](media/pickup/lift.jpg) |
+| 飞机小得能放进掌心。爪子伸出去，碰到的只有玻璃。 | 机腹压下去，腕部也跟着弯。让屋顶留在画面里，看得出它被压低了多少。 | 镜头跟着飞机横移。远山没动，发动机和白爪一起升了上去。 |
 
-| 第一镜，先看它的爪子 | 第二镜，等它忍不住偷看 |
-| --- | --- |
-| ![海獭仰躺，两只前爪搭在海带上](skills/animal-video-director/examples/looks/A2.jpg) | ![海獭藏在水面下，只剩头顶和小圆耳](skills/animal-video-director/examples/looks/A2-next.jpg) |
-| 2.1 秒眨眼。到 2.6 秒，两只爪把海带捏出两道凹痕。它这才把海带拽过鼻尖，盖住眼睛。 | 水面上只剩两只耳朵。等它探出眼睛，露出鼻尖，盯住镜头，摄影师又按了一下。 |
+原稿给“接住、托起”留了六秒，想一口气拍完。试拍时飞机倒是升起来了，托着它的那只爪子却从机腹下消失了。
 
-这是用《别拍了》的两张首帧重新排的戏。[原片](#twoshots)和这份新稿的快门节奏、台词略有不同。
+最后留下那条素材里 **16 帧抬眼的表情**。前面接下沉，后面接托举。看起来就像年糕喘了口气，才使上劲。
 
-[下载可展开的图文分镜](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/otter-board.html) · [直接读两镜的完整提示词](docs/Otter.md) · [给其他模型的写作说明](skills/animal-video-director/references/director.md)
+[看第 28 到 34 秒的三处取材、两次切镜和声音时间表](docs/Pickup.md)
+
+### 打开《接机》的分镜工作台
+
+**[在 GitHub 逐镜看图和提示词](docs/Storyboard.md)**　·　[下载离线工作台 HTML](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/pickup-board.html)　·　[读取 JSON 导演稿](docs/pickup-prompts.json)
+
+| [03　雷暴](docs/Storyboard.md#s03) | [06　玻璃楼后面](docs/Storyboard.md#s06) | [08　舷窗外的一绺毛](docs/Storyboard.md#s08) |
+| :---: | :---: | :---: |
+| [![机翼闪过雷光](media/board/S03.jpg)](docs/Storyboard.md#s03) | [![幕墙上映出一只猫眼](media/board/S06.jpg)](docs/Storyboard.md#s06) | [![舷窗被橘毛遮住](media/board/S08.jpg)](docs/Storyboard.md#s08) |
+
+点上面的画面能跳到对应分镜。想复制提示词，把 HTML 下载到电脑上，用浏览器打开。点时间条上的 **09** 看首帧、动作和备选拆法，再点 **T05**，就能看到第 9、10 镜原本怎么合在一条素材里拍。
+
+工作台保留了开拍前的 **13 个分镜、47 个动作节拍、8 段素材计划**，配图取自早期试拍。想看实际剪进正片的部分，可以对照上面的拍摄手记。
 
 <details>
-<summary><b>换成自己的故事，复制这几行就行</b></summary>
+<summary><b>直接在这里读第 9 镜</b>　白爪碰到机腹之前</summary>
 
-~~~text
-我家狗每次听见遛狗就跑到门口。今天它叼来的却是主人落灰的跑鞋。
-拍一条 45 秒的横屏短片。先写剧本，给我看每个分镜的图和完整提示词。
-狗是什么样，屋里光从哪来，听见哪一个字才动，跑鞋有多重，都要拍得出来。
-每镜单独写首帧和动作，标清起止时间、现场声和验收点。没配图的镜头留空。
-先给我看分镜，暂不生成视频。
-~~~
+**首帧构图**　镜头和掌缘差不多高。白爪从右下方伸进来，机鼻朝左。爪尖离机腹还有半个发动机的距离，中间透着天光。两台发动机都在掌缘外面。
 
-每个新故事先定角色、场景、摄影、色彩和声音。每镜展开 12 项细节，写完会检查动作有没有断档、后面的镜头有没有用“同上”敷衍过去。几个分镜如果取自同一条素材，交给 Flow 时会按素材的时间顺序合起来。
+| 这一镜里的时间 | 动作 |
+| --- | --- |
+| 0 至 0.625 秒 | 机身向左下方滑，白爪跟进，两者之间的亮缝越来越窄。 |
+| 0.625 至 1.125 秒 | 亮缝合拢。湿毛从掌心往两边压倒。 |
+| 1.125 至 2 秒 | 腕部往下让，雨珠从掌缘甩向右后方，机鼻慢慢止住下坠。 |
 
-写稿的助手可以换。只接收文字的工具可以复制完整稿，支持结构化输入的工具可以读 JSON。图生视频另配首帧。外部工具有长度限制时可以先检查，超限会标明哪条需要重排。导出文件不会自动调用第三方服务。
+**拍完怎么挑**　静音看一遍。先看机腹什么时候碰到爪子，再沿着爪子看回前臂。哪怕只多出一只爪尖，也把那几帧记下来。最后看远山，排除摄影机自己在上下晃。
+
+[看完整导演稿的写法](skills/animal-video-director/references/director.md)　·　[看工具怎样找出可剪的连续画面](skills/animal-video-director/references/action.md)
 
 </details>
 
+<a id="start"></a>
+
+## 拍你的第一条
+
+把这段发给支持安装 Skill、读写文件和执行命令的助手，例如 Codex。
+
+~~~text
+请从 https://github.com/jasonlee16888/animal-video-director 安装
+skills/animal-video-director，检查本机依赖。先告诉我能做哪些步骤。
+~~~
+
+装好以后，像平时讲故事一样说就行。
+
+~~~text
+用 $animal-video-director 拍我家狗。它以前一听见“遛弯”就往门口跑。
+今天叫了三次都没动静。等我走到玄关，它正叼着我那双落了灰的跑鞋。
+
+拍成 30 秒横屏，像家里随手拍到的。别让狗说话。
+先给我看剧本、带图分镜和每镜的完整提示词，暂时不生成视频。
+~~~
+
+有宠物照就一起发。把不能改的花色、小动作和结局说清楚。没有参考图的镜头可以先看文字，配图需要可用的绘图工具或你提供的素材。
+
+[手动安装](docs/Local.md#install)　·　[用自家宠物照](docs/Guide.md#photo)　·　[已有视频，直接做后期](docs/Guide.md#voice)
+
+<details>
+<summary><b>不用登录，先在本机打开一份两镜分镜</b>　海獭《别拍了》</summary>
+
+从仓库根目录执行。准备 Python 3.9 以上、FFmpeg 和 ffprobe。最后用浏览器打开新目录里的 `storyboard.html`。
+
+~~~bash
+AV="skills/animal-video-director/scripts/avd.py"
+python3 "$AV" doctor
+python3 "$AV" new ../otter-story --template director --mode plan
+python3 "$AV" plan ../otter-story
+~~~
+
+这两镜用已有首帧重排了快门和对白的节奏。可以[直接读中文提示词](docs/Otter.md)，或[下载海獭工作台](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/otter-board.html)。
+
+</details>
+
+<a id="ideas"></a>
+<a id="overtime"></a>
+
+## 老板让仓鼠跑一下数据
+
+**[▶ 下班前一分钟，老板突然上线了](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4)**　·　24 秒　·　[三个镜头的拍摄记录](docs/Office.md)
+
+17:59，老板发来一句“跑一下这份数据”。仓鼠看了一眼电脑，又看了一眼旁边的跑轮。
+
+| 还可以从这里开始 | 第一场戏 |
+| --- | --- |
+| [自家猫的小习惯](docs/Guide.md#pet) | 白天一亲它就拿爪子推开你。夜视监控里，等你睡着，它又用那两只爪子把你的脸捧住了。 |
+| [让猫来演《空城计》](docs/Guide.md#remix) | 城门大开，敌将在城下打开一罐鱼。屋脊后面，齐刷刷竖起一排猫耳朵。 |
+| [从一篇文章改编](docs/Guide.md#sources) | 先圈出不能改的事实。再想，哪一件事让动物当场做出来，观众就能明白。 |
+
+这些是新故事的起点。想跟着当下的热梗拍，可以指定平台，让助手先查原片和评论，再写自己的版本。[看看怎么找选题](docs/Guide.md#trends)
+
 <a id="films"></a>
+<a id="styles"></a>
 
-## 12 种画风
+## 12 种画风，12 部短片
 
-点封面播放。喜欢哪一种，直接把名称或编号写进要求里，比如“用 A4 黏土定格拍我家狗，横屏”。
+点封面看有声版。喜欢哪种画风，直接说名字或编号就行。封面按横幅排列，点开保留原片画幅。
 
 <table width="100%">
 <tr>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4"><img src="media/gallery/a1.jpg" alt="两只兔子坐在木箱上看露天电影" width="100%"></a><br>
-<b>A1 · 电影三维</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4">▶ 最佳观影位</a><br>
-<sub>前排一站起来，后排又得掏钱。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4"><b>最佳观影位</b></a><br>
+<sub>A1 · 电影三维</sub><br>
+<sub>前排一站起来，后排又得掏钱。</sub><br>
+<sub>10 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4"><img src="media/duet/otter.jpg" alt="仰漂的海獭抓住海带，盯着镜头" width="100%"></a><br>
-<b>A2 · 超写实动物电影</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4">▶ 别拍了</a><br>
-<sub>说好只拍一张，快门却响个不停。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4"><b>别拍了</b></a><br>
+<sub>A2 · 超写实动物电影</sub><br>
+<sub>说好只拍一张，快门却响个不停。</sub><br>
+<sub>16 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4"><img src="media/gallery/a3.jpg" alt="雪地里红狐狸用围巾给麻雀搭了一个窝" width="100%"></a><br>
-<b>A3 · 羊毛毡定格动画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4">▶ 围巾分你一半</a><br>
-<sub>围巾的另一头，住进一只麻雀。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a3.mp4"><b>围巾分你一半</b></a><br>
+<sub>A3 · 羊毛毡定格动画</sub><br>
+<sub>围巾的另一头，住进一只麻雀。</sub><br>
+<sub>8 秒　·　横屏</sub>
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4"><img src="media/gallery/a4.jpg" alt="戴厨师帽的河马俯身查看面团" width="100%"></a><br>
-<b>A4 · 黏土定格动画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4">▶ 面团不服</a><br>
-<sub>厨师刚松手，面团就还手了。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a4.mp4"><b>面团不服</b></a><br>
+<sub>A4 · 黏土定格动画</sub><br>
+<sub>厨师刚松手，面团就还手了。</sub><br>
+<sub>8 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><img src="media/gallery/a5.jpg" alt="茶匙上的小鼠试图救回咖啡里的方糖" width="100%"></a><br>
-<b>A5 · 微缩世界摄影</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4">▶ 方糖救援队</a><br>
-<sub>救生圈还没到，方糖快化了。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/a5.mp4"><b>方糖救援队</b></a><br>
+<sub>A5 · 微缩世界摄影</sub><br>
+<sub>救生圈还没到，方糖快化了。</sub><br>
+<sub>8 秒　·　竖屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><img src="media/duet/dragon-gold-b959ce04.jpg" alt="小白龙抬头看金色烟花在夜空散开" width="100%"></a><br>
-<b>A6 · 史诗奇幻电影</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4">▶ 一不小心放了场烟花</a><br>
-<sub>小白龙打了个喷嚏，整座城都醒了。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4"><b>一不小心放了场烟花</b></a><br>
+<sub>A6 · 史诗奇幻电影</sub><br>
+<sub>小白龙打了个喷嚏，整座城都醒了。</sub><br>
+<sub>16 秒　·　横屏</sub>
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><img src="media/gallery/b1.jpg" alt="柴犬给灰色小猫撑伞" width="100%"></a><br>
-<b>B1 · 日系治愈动画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4">▶ 伞往这边偏</a><br>
-<sub>伞越打越偏，狗耳朵淋湿了。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b1.mp4"><b>伞往这边偏</b></a><br>
+<sub>B1 · 日系治愈动画</sub><br>
+<sub>伞越打越偏，狗耳朵淋湿了。</sub><br>
+<sub>8 秒　·　竖屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4"><img src="media/gallery/b2.jpg" alt="仓鼠伸爪接住一颗橡果" width="100%"></a><br>
-<b>B2 · 彩色手绘</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4">▶ 再存一颗</a><br>
-<sub>出门的时候，门明明没这么窄。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4"><b>再存一颗</b></a><br>
+<sub>B2 · 彩色手绘</sub><br>
+<sub>出门的时候，门明明没这么窄。</sub><br>
+<sub>20 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4"><img src="media/gallery/b3.jpg" alt="戴护目镜的蜜蜂迎着雏菊飞去" width="100%"></a><br>
-<b>B3 · 美式复古动画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4">▶ 花粉过敏</a><br>
-<sub>一只蜜蜂，偏偏对花粉过敏。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b3.mp4"><b>花粉过敏</b></a><br>
+<sub>B3 · 美式复古动画</sub><br>
+<sub>一只蜜蜂，偏偏对花粉过敏。</sub><br>
+<sub>8 秒　·　横屏</sub>
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4"><img src="media/gallery/b4.jpg" alt="红围巾企鹅在冰面上打喷嚏" width="100%"></a><br>
-<b>B4 · 像素剧场</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4">▶ 第一只刹车的企鹅</a><br>
-<sub>队长打喷嚏，队尾先起飞。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b4-zh.mp4"><b>第一只刹车的企鹅</b></a><br>
+<sub>B4 · 像素剧场</sub><br>
+<sub>队长打喷嚏，队尾先起飞。</sub><br>
+<sub>20 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4"><img src="media/gallery/b5.jpg" alt="丹顶鹤和锦鲤之间溅起一滴墨" width="100%"></a><br>
-<b>B5 · 东方水墨动画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4">▶ 点水</a><br>
-<sub>锦鲤跃出水，溅起一滴墨。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b5.mp4"><b>点水</b></a><br>
+<sub>B5 · 东方水墨动画</sub><br>
+<sub>锦鲤跃出水，溅起一滴墨。</sub><br>
+<sub>8 秒　·　横屏</sub>
 </td>
 <td width="33%" align="center" valign="top">
 <a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4"><img src="media/gallery/b6.jpg" alt="黑猫腾空扑向一个小黑点" width="100%"></a><br>
-<b>B6 · 极简黑白漫画</b><br>
-<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4">▶ 鼻尖上的黑点</a><br>
-<sub>它扑了两次，黑点却不见了。</sub>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/looks/b6.mp4"><b>鼻尖上的黑点</b></a><br>
+<sub>B6 · 极简黑白漫画</sub><br>
+<sub>它扑了两次，黑点却不见了。</sub><br>
+<sub>8 秒　·　横屏</sub>
 </td>
 </tr>
 </table>
 
-这 12 条里，方糖救援和雨中撑伞是竖屏，封面另做了横版构图。你可以给任意画风指定横屏或竖屏。
-
-### 窗外一声鸟叫，镜头放在哪儿
-
-同样一句话，A2 有三种拍法。你可以直接说想要哪种感觉，也可以交给导演按故事选。
-
-| 拍法 | 画面里能看到什么 |
-| --- | --- |
-| 电影级萌宠写实 | 沙发上，猫的一只耳朵先转了。等它收起前爪，镜头切到地板边，正好看见它蹬离坐垫。 |
-| 生活纪实 | 从翻开的书上方望过去，猫洗脸洗到一半，爪子悬在鼻子前。 |
-| 自然纪录片 | 守着窗外的树枝。鸟突然收声，飞出画面，细枝还在轻轻晃。 |
-
-> 拍一只午睡的猫听见窗外鸟叫。给我两张横屏试镜照，一张看清耳朵和眼神，一张看清它从哪儿跳、往哪儿落。先不拍视频。
-
-[看分镜示例和首帧检查方法](skills/animal-video-director/references/realism.md)
-
-[下载视频和字幕](docs/Downloads.md)　·　[横屏拍摄笔记](docs/Widescreen.md)　·　[竖屏拍摄笔记](docs/Portraits.md)
-
-<a id="behind"></a>
+[下载全部样片和字幕](docs/Downloads.md)　·　[横屏拍摄笔记](docs/Widescreen.md)　·　[竖屏拍摄笔记](docs/Portraits.md)
 
 <a id="twoshots"></a>
-
-## 多拍 8 秒，故事会怎么变
-
-### [▶ 别拍了 · 16 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4)
-
-> 海獭答应摄影师拍一张。拍完了，快门还在响。
-
-[![海獭先答应，然后蒙脸，最后又被拍到](media/duet/otter-scenes.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4)
-
-第一镜里，海獭用海带捂着脸，慢慢沉进水里。到这里就停，观众只看到它躲镜头。
-
-第二镜先让快门安静下来。等它探头，直直看向镜头的那一刻，再按两下。
-
-**“哎，你不说就拍最后一张吗？”**
-
-[看两镜分镜](skills/animal-video-director/references/otter.json) · [听有声版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4) · [改台词时间](media/duet/otter.srt)
-
-### [▶ 一不小心放了场烟花 · 16 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
-
-> 小白龙在屋顶打了个喷嚏。一颗火星蹿出去，砰的一声，照亮了半边天。
-
-[![小白龙打喷嚏，金色火星在夜空散开，城里升起红色烟花](media/duet/dragon-skyline-294dbda6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4)
-
-金色的火星慢慢落下去。小白龙刚一低头，城里就升起了三道亮光。
-
-小白龙吸了口气，小声说 **“快看，他们在回应我呢！”**
-
-[看两镜分镜](skills/animal-video-director/references/dragon.json) · [听有声版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4) · [改台词时间](media/duet/dragon.srt)
+<a id="behind"></a>
 
 <details>
-<summary>看第一镜怎么接到第二镜</summary>
+<summary><b>挑两条连着看</b>　海獭的第二声快门，小白龙等来的三道光</summary>
 
-| 海獭快潜下去了 | 小白龙在等火星落完 |
-|:---:|:---:|
-| ![海獭的衔接帧](skills/animal-video-director/examples/looks/A2-next.jpg) | ![小白龙的衔接帧](skills/animal-video-director/examples/looks/A6-next.jpg) |
+| 《别拍了》 | 《一不小心放了场烟花》 |
+| --- | --- |
+| [![海獭捂住脸，又偷偷探头](media/duet/otter-scenes.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@ce6f1d80da5773fa00293c539b3ba3f2158f3839/media/duet/otter.mp4) | [![小白龙望着城里升起的烟花](media/duet/dragon-skyline-294dbda6.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@e4b8615bd89f5c02343208b7fd7ba0b3d6842db5/media/duet/dragon.mp4) |
+| 海獭蒙住脸就收尾，会少一个笑点。等它忍不住露出眼睛，摄影师又按了一下快门。 | 小白龙一个喷嚏点亮夜空。等火星落完，城里也升起了烟花。第一镜的金色火星做过后期。 |
 
-小白龙这条用了两个 8 秒的 Flow 镜头。第一镜的金色烟花在后期重新制作，第二镜保留了原来的红金色烟花。分镜里附了修改后的提示词，未用它重拍。
+[看两条片怎么接镜，还有兔子和仓鼠的剪辑笔记](docs/Scenes.md)
 
-这两张来自第二镜开头。拍摄时先从第一镜结尾附近选帧，保留水线、屋脊和主角的位置。换了故事，衔接帧也跟着换。
+</details>
 
-用 `--style-pilot A2` 或 `--style-pilot A6` 能在本地查看两个镜头的起始图、台词和时间。运行 [分镜命令](skills/animal-video-director/references/commands.md) 不会提交生成。
+<a id="flow"></a>
+<a id="production"></a>
+
+## 从分镜到成片
+
+| 你想怎么做 | 需要准备什么 | 能拿到什么 |
+| --- | --- | --- |
+| 先看剧本和分镜 | 一个能读写项目文件的助手。也可以只在对话里写稿 | 角色设定、镜头时间表、逐镜提示词。有本地运行环境就能生成离线工作台 |
+| 用 Google Flow 拍 | 已登录的账号，能操作网页、上传参考图和下载视频的助手 | 核价后逐条拍摄，取回原片，审片、选段，再按需要配音、混音和加字幕 |
+| 本机制作 | Python、FFmpeg 和相应动画依赖 | 五个能在本机重绘的示例。拍新故事时需要重新设计动作和场景 |
+| 换视频模型 | 确认目标工具接收文字、图片还是 JSON | 按素材导出完整提示词，检查字数。导出后由目标工具负责生成 |
+
+### 用 Google Flow 试拍
+
+~~~text
+用 Google Flow 拍刚才那只狗。先拍最难的一段，从叼着跑鞋走到门口，
+到它把鞋放在主人脚边。盯住鞋带和狗嘴，鞋底落地时才松口。
+先给我看参考图、当前模型、画幅、时长和网页报价，等我确认再提交。
+~~~
+
+有了预算和上传授权，助手会逐条操作网页，取回素材。遇到网页中断，先查结果和扣点记录。首尾帧能否同时使用、一次生成几秒和花多少点，以当前模型和页面为准。
+
+<details>
+<summary><b>拍完发现穿帮，先看看还能剪出几秒</b></summary>
+
+《接机》的托举原片有 192 帧。开头停得太久，中途多出一只爪子。把这两段记进审片表，再要求至少连续 52 帧，工具只找出一段，从第 76 帧一直到片尾。
+
+这个范围留给剪辑师挑。有没有换爪、谁在发力、前后两镜能不能接，仍要看画面。换掉参考图要重新检查，补拍也要在授权范围内。
+
+[第一条 Flow 试片](docs/Flow.md)　·　[双帧检查](skills/animal-video-director/references/flow.md#首尾帧怎么配)　·　[逐帧审片](skills/animal-video-director/references/dailies.md)
 
 </details>
 
 <a id="casting"></a>
-
-## 旁白、角色对白和自己的录音
-
-海獭嘟囔着跟摄影师讲条件，小白龙看见烟花时，话说到一半笑着吸了口气。可以点上面两部片，连着听听这两种声音。
-
-下面把海獭的故事换成纪录片口吻，旁白说得越认真，海獭的抱怨就越好笑。
-
-~~~text
-用 $animal-video-director 给这条海獭视频混合配音，保留水声和快门声。
-开场用沉稳的纪录片旁白说“为了拍到它自然的一面，摄影师在这里等了一下午。”
-它探出头又被拍到时，换成我上传的录音“你不说就拍最后一张吗？”
-最后只留水声。按实际说话时间配中文字幕。
-~~~
-
-示例需要带独立环境声的原片和你的录音。改一句话只需要换那一句的录音。也可以让旁白和几个角色各用一种声音，先把试音接起来听，再决定用哪一版。
-
-[按角色指定声音](docs/Guide.md#mixed) · [用自己的录音替换一句](docs/Local.md#mixed) · [看配音时间表](skills/animal-video-director/references/voices.md#mixed-speech-and-custom-recordings)
-
-## 从一句话到一场戏
-
-<a id="cast"></a>
-<a id="a1"></a>
-
-### 兔子看电影，镜头放在后排
-
-> 把“前排一站起来，后排就得跟着站”拍成一条 10 秒的短片。
-
-从侧面拍，能看见白兔跳得多高。换到灰兔肩后，先让你看清银幕上的小船。白兔一跳，船就没了。
-
-| 1.59 秒 | 2.29 秒 | 3.30 秒 | 4.53 秒 |
-|:---:|:---:|:---:|:---:|
-| ![灰兔视线里的白帆船](media/seat-peek.jpg) | ![白兔蹬地跳起](media/seat-jump.jpg) | ![白兔耳朵挡住了船](media/seat-ears.jpg) | ![灰兔歪头找缝隙](media/seat-lean.jpg) |
-| 看得见船 | 前排起跳 | 只剩一杆小旗 | 灰兔歪头 |
-
-这时，卖木箱的狐狸推来了第二只箱子。
-
-**[▶ 看本地三维版 · 10 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/a1-voice-zh.mp4)**　·　[看同一场戏的 Flow 版 · 8 秒](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4)
-
-<details>
-<summary>同一张首帧，怎么拍出了两个结局</summary>
-
-本地版里，白兔一直站在木箱上。灰兔只好掏钱再买一个。用同一张首帧在 Flow 里试拍，第 4.55 秒，白兔自己跳了下来。
-
-这条素材没重拍。灰兔松了口气，说了声“谢了啊”。等它重新看清银幕，电影已经散场了。
-
-[看剪辑时间表和台词](docs/Flow.md#cut) · [换一组动物试试](docs/Guide.md#cast)
-
-</details>
-
-<a id="b2"></a>
 <a id="voice"></a>
 <a id="captions"></a>
 
-### 仓鼠卡在门口，先怪门
+### 配音，先听角色怎么说话
 
-> 拍一只总觉得家里没零食的仓鼠。它每次都说只拿一颗。
+《接机》里有三个人开口。主人在手机里喊猫的名字，机长只说了一句安全提示，主播在电视里报平安。年糕一句也没说，抬眼那一下，能听见铜铃在雨里响了几下。
 
-[![仓鼠塞满两腮，被卡在树洞门口。点开播放 20 秒配音版](media/b2-zh.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4)
+可以只配角色对白、只用旁白、混合两种声音，也可以让画面自己讲故事。想给其中一句用自己的声音，可以这样说。
 
-**[▶ 听普通话配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@3a58a214b1d034c01a44b138d9a6fa8fefd9fd99/media/b2-voice-zh.mp4)**　·　[只听动作和配乐](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@14baab5ab6db2cc89cbd185193a78ec6fb039981/media/b2.mp4)　·　[下载字幕](skills/animal-video-director/examples/b2/zh.srt)
+~~~text
+开头用纪录片旁白说“为了拍到它自然的一面，摄影师在这里等了一下午。”
+海獭第二次探头的时候，换成我上传的录音“你不说就拍最后一张吗？”
+先把两句接起来让我听听。结尾留水声和快门声，字幕跟着实际说话的时间走。
+~~~
 
-| 时间 | 画面和声音 | 仓鼠心里在想 |
-|---|---|---|
-| 6.70 秒 | 脸颊撞上门框，先听见一声闷响 | 门怎么变窄了？ |
-| 11.87 秒 | 橡果弹到脚边，眼睛还跟着它走 | 算了，不要了 |
-| 14.72 秒 | 爪子又伸了出去 | 可它还挺大一颗的 |
+新配音需要语音工具或现成录音。替换人声最好提供干净的环境声轨。成片可交付带字幕版、无字版、SRT 和 ASS。无字版保留声音，需要去掉对白可以另做一版。
+
+[指定每个角色的声音](docs/Guide.md#mixed)　·　[用自己的录音](docs/Local.md#mixed)　·　[字幕时间表](docs/Guide.md#captions)　·　[动作音效](skills/animal-video-director/references/action.md#effects)
+
+<a id="local-films"></a>
+<a id="render"></a>
+<a id="a1"></a>
+<a id="b2"></a>
+<a id="b4"></a>
 
 <details>
-<summary>最后一句字幕为什么晚了半秒</summary>
+<summary><b>本地重做样片，或把分镜交给其他模型</b></summary>
 
-18.17 秒，镜头退到屋里。18.67 秒，仓鼠才补上一句“嗯，就剩两堆”。
+[三维兔子、手绘仓鼠、像素企鹅](docs/Local.md#render) 可以在本机重新渲染，仓库还提供[复古蜜蜂和黑白猫的绘制代码](docs/Widescreen.md#render)。本地渲染不花 Flow 点数。
 
-开头它说“家里没剩几颗了”。这半秒，刚好够看清地上那两堆橡果。
+用前面的海獭工程试导出。选择 `generic` 读完整文字，`json` 给程序读取，`i2v` 带首帧信息，`flow` 查看网页拍摄用的素材稿。导出命令不会提交任务。
 
-[看完整台词和时间轴](docs/Guide.md#captions) · [给不同角色试音](docs/Guide.md#voice) · [换成自己的录音](docs/Local.md#dub)
+~~~bash
+python3 "$AV" adapt ../otter-story --target json
+~~~
+
+[拍摄稿字段说明](skills/animal-video-director/references/director.md)　·　[本地命令](skills/animal-video-director/references/commands.md)
 
 </details>
 
 <a id="sequel"></a>
 <a id="kit"></a>
-
-### 让开头那只打工仓鼠再上一天班
-
-第二集叫《老板说只开五分钟》。仓鼠在桌上排了五颗瓜子，每过一分钟就往左腮里塞一颗。左脸下面，正好是会议机的挂断键。
-
-~~~text
-用 $animal-video-director 的 five-minutes 分镜，接着拍《老板说只开五分钟》。
-保留打工仓鼠的绿眼镜、红领结和说话方式。竖屏 24 秒。
-先看左脸碰到挂断键那一镜的分镜、台词和封面文案，暂不生成视频。
-~~~
-
-第二集目前有[六个分镜](skills/animal-video-director/references/five-minutes.json)。也可以[沿用自己的角色](skills/animal-video-director/references/series.md)，或看看[第一集的封面怎么选](docs/Office.md#cover)。
-
-<a id="production"></a>
+<a id="cast"></a>
 <a id="faq"></a>
-
-## 换成自己的故事和素材
-
-<details>
-<summary><b>只有一篇文章，或者想让动物演一段历史</b></summary>
-
-把原文和必须保留的细节发来。历史改编会在分镜里区分史料记载和补写的表演。只想先试一个镜头，可以指定人物、地点或一句原话。
-
-[文章、宠物照和历史故事的写法](docs/Guide.md#sources) · [检查故事能不能看懂](skills/animal-video-director/references/story.md)
-
-</details>
-
-<details>
-<summary><b>已经有视频，想换个声音、改两句字幕</b></summary>
-
-发来视频和想改的时间段。有独立人声轨时，可以保留原来的雨声、脚步和音乐。只有混好的成片，先确认能不能拿到无人声版。改字幕最好用无字片，避免两层字叠在一起。
-
-[逐句配音](docs/Guide.md#voice) · [改字幕](docs/Local.md#captions) · [导出封面和文案](docs/Guide.md#kit)
-
-</details>
-
-<a id="local-films"></a>
-<a id="styles"></a>
-<a id="render"></a>
-<a id="b4"></a>
-
-<details>
-<summary><b>不用 Flow，能在本地拍哪些动画</b></summary>
-
-仓库里有 5 部动画的绘制程序。兔子、仓鼠、企鹅可以连声音和字幕一起重做，蜜蜂和黑猫可以重绘无声画面。这些示例可以离线运行。换成自己的故事，需要重新设计动作和镜头。
-
-[三部动画的源码与命令](docs/Local.md#render) · [企鹅群是怎么追尾的](docs/Local.md#b4) · [重绘蜜蜂和黑猫](docs/Widescreen.md#render)
-
-</details>
-
 <a id="downloads"></a>
 
-[常见问题](docs/Guide.md#faq)　·　[样片与字幕下载](docs/Downloads.md)　·　[提交故事或反馈](https://github.com/jasonlee16888/animal-video-director/issues/new)
+## 拍下一集
 
-灵感来自 [Stickman Video Director](https://github.com/doorlessai/stickman-video-director) 和 [Cat Story Director](https://github.com/ht426/cat-story-director/blob/main/README_CN.md)。本页的角色和样片为本项目制作。
+想让打工仓鼠明天再上一次班，可以沿用它的绿框眼镜、办公室和说话习惯。第二集的[六个分镜](skills/animal-video-director/references/five-minutes.json)已经写好，片名叫《老板说只开五分钟》。
+
+[沿用自己的角色](docs/Guide.md#sequel)　·　[挑封面](docs/Guide.md#kit)　·　[常见问题](docs/Guide.md#faq)　·　[反馈问题](https://github.com/jasonlee16888/animal-video-director/issues/new)

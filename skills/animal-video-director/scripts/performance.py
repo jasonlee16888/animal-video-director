@@ -108,12 +108,13 @@ def coverage(f, key, report):
         for shot in f["shots"]:
             if shot["take"] != key:
                 continue
-            lo = max(shot["src"][0], issue["src"][0])
-            hi = min(shot["src"][1], issue["src"][1])
+            src = shot.get("edit_src",shot["src"])
+            lo = max(src[0], issue["src"][0])
+            hi = min(src[1], issue["src"][1])
             if hi <= lo:
                 continue
             for d in shot.get("inserts", []):
-                a,b = [shot["src"][0]+frame/f["fps"] for frame in d["frames"]]
+                a,b = [src[0]+frame/f["fps"] for frame in d["frames"]]
                 if a <= lo+1e-6 and b > lo:
                     lo = b
             if lo < hi-1e-6:

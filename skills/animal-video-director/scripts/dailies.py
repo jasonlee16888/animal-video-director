@@ -3,6 +3,7 @@ import tempfile
 import realism
 import photography
 import re
+import usable
 from pathlib import Path
 
 from project import digest, dump, ident, load, local, need, now, number, run
@@ -21,10 +22,15 @@ def add_commands(sub):
     p.add_argument("--picture", action="store_true", help="check the registered picture replacement")
     p.add_argument("--against", help="compare a different take instead of the previous one")
     p.add_argument("--review", type=Path, help="completed copy of the generated review template")
+    p.add_argument("--dense", action="store_true", help="include every source frame in the contact strips")
+    p.add_argument("--usable", action="store_true", help="suggest trims outside recorded review issues")
+    p.add_argument("--min-seconds", type=float, help="shortest candidate in source seconds with --usable")
+    p.add_argument("--min-frames", type=int, help="shortest candidate in decoded frames with --usable")
+    p.add_argument("--edge-frames", type=int, help="frames to inspect on each side of an exclusion (default 4)")
 
 
 def _motion(path, duration):
-    filters = ("setpts=PTS-STARTPTS,scale=144:-2:flags=area,format=yuv420p,"
+    filters = ("setpts=PTS-STARTPTS,settb=AVTB,scale=144:-2:flags=area,format=yuv420p,"
                "freezedetect=n=-45dB:d=0.55,scdet=t=8,metadata=mode=print:file=-")
     log = run(["ffmpeg", "-v", "error", "-xerror", "-threads", "2", "-filter_threads", "1",
                "-protocol_whitelist", "file,pipe", "-i", path, "-map", "0:v:0", "-an",
@@ -35,7 +41,8 @@ def _motion(path, duration):
     for line in log.splitlines():
         key, _, value = line.partition("=")
         if line.startswith("frame:"):
-            times.append(number(float(line.split("pts_time:")[1]), "source timestamp"))
+            # pts_time is printed with only six significant digits in some FFmpeg builds.
+            times.append(number(int(line.split("pts:")[1].split()[0])/1_000_000, "source timestamp"))
         elif key == "lavfi.scd.mafd" and float(value) > peak[0]:
             peak = float(value), len(times) - 1
         elif key == "lavfi.scd.score" and float(value) >= 8:
@@ -73,6 +80,55 @@ def _tile(inputs, out, cols, width):
 def _sample(n, count):
     count = min(n, count)
     return [round(j*(n-1)/max(count-1, 1)) for j in range(count)]
+
+
+def _strips(path, d, prefix, times, frames, width):
+    """Render ordered frames in one decode, retaining a frame map even without drawtext."""
+    if not frames:
+        return []
+    groups = []
+    for j in frames:
+        if groups and j == groups[-1][1]+1:
+            groups[-1][1] = j
+        else:
+            groups.append([j, j])
+    select = "+".join(f"between(n\\,{a}\\,{b})" for a, b in groups)
+    page_size = 20
+    pages = []
+    with tempfile.TemporaryDirectory(dir=d) as tmp:
+        dest = Path(tmp)/(prefix+"-%04d.jpg")
+        def render(label):
+            filters = [f"scale={width}:-2:flags=area", "setsar=1"]
+            if label:
+                filters.append("drawtext=text='%{n}':x=3:y=3:fontsize=15:fontcolor=white:box=1:boxcolor=black@0.6")
+            filters.extend(["select="+select, "tile=4x5:margin=3:padding=3:color=0x10202a"])
+            run(["ffmpeg", "-v", "error", "-xerror", "-y", "-threads", "2", "-filter_threads", "1",
+                 "-protocol_whitelist", "file,pipe", "-i", path, "-map", "0:v:0", "-an",
+                 "-vf", ",".join(filters), "-vsync", "0", "-start_number", "0", "-q:v", "2", dest])
+        labeled = True
+        try:
+            render(True)
+        except ValueError as err:
+            if "drawtext" not in str(err).lower() and "font" not in str(err).lower():
+                raise
+            labeled = False
+            render(False)
+        for i in range(0, len(frames), page_size):
+            name = f"{prefix}-{i//page_size:04d}.jpg"
+            sheet = Path(tmp)/name
+            need(sheet.is_file() and sheet.stat().st_size, "incomplete contact strip")
+            sheet.replace(d/name)
+            indices = frames[i:i+page_size]
+            pages.append(dict(sheet=str(d/name), labeled=labeled, frame_numbers=indices,
+                              times=[round(times[j], 6) for j in indices]))
+    return pages
+
+
+def _sweep(n, dense):
+    # Keep whole runs of neighbouring frames, starting and ending at the actual take edges.
+    if dense or n <= 240:
+        return list(range(n))
+    return [j for a in _sample(n - 19, 12) for j in range(a, a+20)]
 
 
 def _asset(root, m):
@@ -152,7 +208,7 @@ def check(root, f, ledger, k, picture=False):
     return _validate(evidence, identity, ledger["media"][k]["seconds"], _fields(f))
 
 
-def scan(root, f, ledger, k, at=None, picture=False, against=None):
+def scan(root, f, ledger, k, at=None, picture=False, against=None, dense=False):
     identity, media, prior, d = _context(root, f, ledger, k, picture, against)
     path = _asset(root, media)
     duration = ledger["media"][k]["seconds"]
@@ -167,7 +223,13 @@ def scan(root, f, ledger, k, at=None, picture=False, against=None):
     overview = _sample(len(times), 12)
     result = dict(identity, source=str(path), seconds=duration, alerts=alerts,
                   peak_motion=times[peak], center=times[center],
-                  overview_times=[times[j] for j in overview], contact_times=[times[j] for j in window])
+                  overview_times=[times[j] for j in overview], contact_times=[times[j] for j in window],
+                  overview_frames=overview, contact_frames=window, frame_count=len(times))
+    frames = _sweep(len(times), dense)
+    complete = len(frames) == len(times)
+    result["contact_strips"] = _strips(path, d, "dense" if complete else "sample", times, frames,
+                                      224 if f["ratio"] == "9:16" else 320)
+    result["strip_coverage"] = dict(all_frames=complete, sampled=len(frames), total=len(times))
     with tempfile.TemporaryDirectory(dir=d) as tmp:
         tmp = Path(tmp)
         contact = f"contact-{center:06}.jpg"
@@ -187,7 +249,8 @@ def scan(root, f, ledger, k, at=None, picture=False, against=None):
         for key, name in names.items():
             (tmp/name).replace(d/name)
             result[key] = str(d/name)
-    result["action"] = "inspect motion, character and contact in the video before recording a verdict"
+    result["action"] = ("Watch the video and inspect each strip. Count limbs, trace support and weight "
+                        "through occlusion and recovery. Sampling and motion scores cannot judge contact.")
     if realism.active(f):
         result["intent"] = realism.directions(f, k)
         profile = photography.profile(f)
@@ -198,10 +261,65 @@ def scan(root, f, ledger, k, at=None, picture=False, against=None):
     return result
 
 
+def _boundaries(path, d, times, report, radius, width):
+    cuts = [span["frames"] for span in report["excluded"]]
+    windows, wanted = [], set()
+    for start, end in cuts:
+        for side, frame in (("start", start), ("end", end)):
+            lo, hi = max(0, frame-radius), min(report["considered_frames"], frame+radius)
+            wanted.update(range(lo, hi))
+            windows.append(dict(side=side, frame=frame, at=round(times[frame], 6), frames=[lo, hi],
+                                excluded_frames=[j for j in range(lo, hi)
+                                                 if any(a <= j < b for a, b in cuts)]))
+    pages = _strips(path, d, "edges", times, sorted(wanted), width)
+    for window in windows:
+        a, b = window["frames"]
+        window["sheets"] = [p["sheet"] for p in pages if p["frame_numbers"][0] < b
+                            and p["frame_numbers"][-1] >= a]
+    report.update(boundaries=windows, edge_strips=pages)
+
+
+def _usable(root, f, ledger, a, minimum, count, radius):
+    need(not a.review and a.at is None and a.against is None and not getattr(a, "dense", False),
+         "run --usable separately after the default --review")
+    need(number(minimum, "minimum seconds") >= 0 and count >= 1 and 1 <= radius <= 24,
+         "use --min-frames >= 1 and --edge-frames 1..24")
+    k = a.take
+    review = check(root, f, ledger, k, a.picture)
+    need(review, "record a visual review with --review before using --usable")
+    identity, media, _, d = _context(root, f, ledger, k, a.picture, None)
+    raw = ledger["media"][k]
+    if a.picture:
+        _asset(root, raw)
+    path = local(root, media["path"])
+    times = usable.clock(path, raw["seconds"])
+    seen = raw.get("observed", {})
+    if a.picture or seen.get("sha256") != raw["sha256"]:
+        seen = {}
+    limit = min(raw["seconds"], f["takes"][k]["seconds"])
+    report = dict(identity, source=str(path), review_sha256=digest(d/"review.json"),
+                  review_decision=review["decision"], issues=review["issues"], frame_count=len(times)-1,
+                  source_seconds=round(times[-1], 6), min_seconds=minimum, min_frames=count, edge_frames=radius,
+                  convention="Zero-based source frames and seconds, inclusive in, exclusive out.",
+                  action="Candidates only. Inspect boundaries, motion and sound. The visual decision is unchanged.",
+                  report=str(d/"usable.json"))
+    report.update(usable.ranges(times, limit, review["issues"], minimum, count, seen))
+    _boundaries(path, d, times, report, radius, 224 if f["ratio"] == "9:16" else 320)
+    dump(d/"usable.json", report)
+    return report
+
+
 def process(root, f, a):
     ledger = load(root/"ledger.json")
+    options = [getattr(a, key, None) for key in ("min_seconds", "min_frames", "edge_frames")]
+    if getattr(a, "usable", False):
+        args = [default if value is None else value for value, default in zip(options, (0, 1, 4))]
+        return _usable(root, f, ledger, a, *args)
+    need(all(x is None for x in options), "minimum and edge settings require --usable")
+    dense = getattr(a, "dense", False)
     if not a.review:
-        return scan(root, f, ledger, a.take, a.at, a.picture, a.against)
+        return scan(root, f, ledger, a.take, a.at, a.picture, a.against, dense)
+    need(not dense, "run --dense before recording --review")
     need(a.against is None and a.at is None, "review against the default comparison without --at")
     identity, media, prior, d = _context(root, f, ledger, a.take, a.picture, None)
     _asset(root, media)

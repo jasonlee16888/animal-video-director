@@ -12,6 +12,16 @@ Start with your pet’s oddest habit, a familiar tale, a moment in history or an
 
 </div>
 
+## Pickup · 45 seconds
+
+[![A giant orange cat catches an airliner in the rain. Play the short film.](../media/pickup/trailer.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)
+
+“Remember to pick me up tonight.” Her cat took that literally.
+
+[Play the short](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4) · [MP4](../media/pickup/pickup.mp4) · [Chinese captions](../media/pickup/pickup.srt) · [Browse the 13 shots](Storyboard.md) · [Offline storyboard](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/pickup-board.html) · [Shot prompts](pickup-prompts.json) · [Editing notes in Chinese](Pickup.md)
+
+The original board lays out 13 shots across eight planned takes. The final six-second rescue uses three pieces of footage. Watch the paw sink, the eyes open and the plane rise against the distant ridge. [See how to plan the contact, select usable frames and time local sound effects](../skills/animal-video-director/references/action.md).
+
 <a id="portraits"></a>
 
 ## Twelve styles, twelve films

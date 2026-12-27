@@ -198,6 +198,8 @@ def validate(f, outline=False):
         need(info.strip(), "empty cast entry")
     for key, take in f["takes"].items():
         ident(key)
+        if "native_ambience" in take:
+            need("director" in f, "native_ambience requires a full director plan")
         if realism.active(f):
             realism.options(f, key)
         need(number(take["seconds"]) > 0 and take["prompt"].strip(), f"missing action for {key}")
@@ -207,11 +209,18 @@ def validate(f, outline=False):
     total = 0
     for s in f["shots"]:
         i = ident(s["id"])
+        need("planned_src" not in s,"planned_src is reserved for the edit list. Use src and edit_src")
         need(i not in ids, "duplicate shot "+i)
         ids.add(i)
         t = f["takes"][s["take"]]
         a,b = map(number, s["src"])
         need(a < b <= t["seconds"]+.00001, "source trim out of bounds "+i)
+        if "edit_src" in s:
+            # The director script describes the booked source. Trim only the edit.
+            x,y = map(number, s["edit_src"])
+            need(a <= x < y <= b, "edit_src must stay inside planned source "+i)
+            s = dict(s, planned_src=s["src"], src=[x,y])
+            a,b = x,y
         frames = round((b-a)*f["fps"])
         need(frames >= 1, "empty shot "+i)
         need(all(s[x].strip() for x in ("before","action","after","check")), "missing beats "+i)
@@ -253,6 +262,10 @@ def validate(f, outline=False):
     if "director" in f and not outline:
         import director
         director.check(f)
+        import action
+        for shot in timeline:
+            if "split_after" in shot["direction"]:
+                list(action.phases(shot))
     return timeline
 
 
@@ -276,6 +289,10 @@ def prompt(f, key):
 def plan(root, f):
     series.check(root,f)
     tl = validate(f)
+    for k,take in f["takes"].items():
+        if "last_frame" in take:
+            import frame_pair
+            frame_pair.inspect(root,f,k)
     for k in f["takes"]:
         write(root/"prompts"/(k+".txt"), prompt(f,k))
         if "director" not in f and photography.profile(f):
@@ -315,7 +332,10 @@ def plan(root, f):
         body.extend(["", " ".join(report["issues"]+report["notes"])])
     if "director" in f:
         import director
-        summary["director"]=director.output(root,f,tl)
+        import action
+        proposals=action.build(root,f,tl,body)
+        summary["action_plans"]=len(proposals)
+        summary["director"]=director.output(root,f,tl,proposals)
         body.extend(["","[图文分镜](storyboard.html) · [完整导演稿](director.md)",""])
     write(root/"board.md","\n".join(body))
     return summary
@@ -348,6 +368,8 @@ def fingerprint(f, key):
     data = prompt(f,key)
     if "first_frame" in t or "resolution" in t:
         data += json.dumps([t.get("first_frame"),t.get("resolution")])
+    if "last_frame" in t:
+        data += json.dumps(["last_frame", t["last_frame"]])
     return hashlib.sha256(data.encode()).hexdigest()
 
 
@@ -377,6 +399,9 @@ def job(root, f, a):
         need(number(a.credits,"quote")+info["occupied"] <= l["budget"], "over budget")
         need(a.take not in l["media"] or a.retake, "already imported, use --retake for an intentional retry")
         realism.frame(root, f, a.take)
+        if "last_frame" in f["takes"][a.take]:
+            import frame_pair
+            frame_pair.check(root, f, a.take)
         l["jobs"][a.id] = dict(state="held",time=now(),take=a.take,credits=a.credits,
                              model=a.model,plan=fingerprint(f,a.take),history=[])
     elif a.cmd == "job":

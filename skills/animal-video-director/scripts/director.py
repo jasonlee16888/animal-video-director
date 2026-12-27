@@ -3,6 +3,7 @@ import base64
 import re
 
 import looks
+import frame_pair
 import photography
 import realism
 import series
@@ -80,6 +81,9 @@ def check(f):
         identity = (s["take"], a, b)
         need(seen_actions.setdefault(tuple(texts), identity) == identity, path+".beats · duplicate shot choreography")
     for key, take in f["takes"].items():
+        frame_pair.ambience(take)
+        if "last_frame" in take:
+            need(take.get("first_frame") and take["last_frame"], key+" · last_frame requires first_frame")
         parts = source(f, key)
         need(parts, key+" · missing shot direction")
         if parts[0]["src"][0] > 0 or "opening" in take:
@@ -152,7 +156,10 @@ def header(f, key, seconds, source_start=True):
                     rules[label] = value
         if rules:
             rows.append(labeled(rules))
-    rows.append("一个连续镜头，按秒推进，不切镜。画内无字、无标志。请输出无声画面。")
+    sound = frame_pair.ambience(f["takes"][key])
+    audio = ("只录现场环境声，" + sound.rstrip("。") + "。不加对白、旁白或配乐。"
+             if sound else "请输出无声画面。")
+    rows.append("一个连续镜头，按秒推进，不切镜。画内无字、无标志。" + audio)
     return "\n".join(rows)
 
 
@@ -181,7 +188,8 @@ def still(f, s):
 
 
 def shot(f, s):
-    a,b = s["src"]
+    a,b = s.get("planned_src",s["src"])
+    original = dict(s,src=[a,b])
     key, d = s["take"], s["direction"]
     fields = {"角色与固定特征": series.lines(f, key), **segment(s)}
     fields["现场"] = f["world"]+" "+fields["现场"]
@@ -190,8 +198,15 @@ def shot(f, s):
                                  c.get("direction")) if x) for c in f["captions"]
              if c["start"] < s["end"] and c["end"] > s["start"]]
     info = {k:s[k] for k in ("id","start","end","src","take","before","action","after","check")}
+    take = f["takes"][key]
+    if "planned_src" in s:
+        info["planned_src"] = s["planned_src"]
+    if "last_frame" in take:
+        info.update(first_frame=take["first_frame"], last_frame=take["last_frame"])
+    if "native_ambience" in take:
+        info["native_ambience"] = frame_pair.ambience(take)
     return dict(**info, purpose=d["purpose"], sound=d["sound"], fields=fields, lines=lines, beats=d["beats"],
-                opening=still(f,s), motion=motion, negative_prompt=d["avoid"])
+                opening=still(f,original), motion=motion, negative_prompt=d["avoid"])
 
 
 def book(f, tl):
@@ -221,15 +236,25 @@ def image_data(root, path):
     return "data:image/"+kind+";base64,"+base64.b64encode(raw).decode("ascii")
 
 
-def output(root, f, tl):
+def output(root, f, tl, proposals=()):
     board = book(f, tl)
     cards, text = [], ["# "+board["title"], board["note"], "## 全片设定", labeled(board["globals"])]
     for s, row in zip(tl, board["shots"]):
         ref = s["direction"].get("image")
-        first = f["takes"][s["take"]].get("first_frame") if s["src"][0] == 0 else None
+        first = f["takes"][s["take"]].get("first_frame") if s.get("planned_src",s["src"])[0] == 0 else None
         path = ref or first
         label = s["direction"].get("image_label","构图参考") if ref else "候选首帧"
-        cards.append(dict(row, image=image_data(root,path) if path else None, image_label=label))
+        card = dict(row, image=image_data(root,path) if path else None, image_label=label)
+        if "last_frame" in row:
+            # Display the actual two upload images, even if the shot also has a sketch.
+            card.update(image=image_data(root,row["first_frame"]), image_label="素材首帧",
+                        last_image=image_data(root,row["last_frame"]))
+            text.append("素材首帧 · "+row["first_frame"]+"　尾帧 · "+row["last_frame"])
+        card["drafts"] = [p for entry in proposals if entry["take"] == row["take"]
+                          and entry["parts"][0]["shots"][0] == row["id"] for p in entry["parts"]]
+        if "planned_src" in row:
+            text.append("保留拍摄稿 "+span(*row["planned_src"])+"，剪辑取 "+span(*row["src"]))
+        cards.append(card)
         text.extend([f'## {s["id"]} · {span(s["start"],s["end"])} · {s["take"]} / {span(*s["src"])}',
                      row["purpose"], "起始 · "+row["before"], "动作 · "+row["action"], "落点 · "+row["after"],
                      "声音 · "+row["sound"], *row["lines"], "验收 · "+row["check"],
@@ -271,6 +296,11 @@ def adapt(root, f, args):
             image_data(root, take["first_frame"])
             item["first"] = local(root,take["first_frame"]).name
             item["prompt"] = "以附图为第零秒，保留具体外形、空间和起始姿态，按下面的节拍运动。\n"+full
+        if "last_frame" in take and target != "flow":
+            if target == "i2v":
+                frame_pair.check(root,f,key)
+                item["prompt"] = "第一幅为首帧，第二幅为尾帧。保留支点、机位和相对尺度，按下面的节拍运动。\n"+full
+            item.update(frame_pair.inspect(root,f,key))
         if args.max_chars is not None:
             length = len(item["prompt"])
             names = ", ".join(s["id"] for s in shots)
