@@ -12,6 +12,16 @@ python3 "$AV/scripts/avd.py" story "$P"
 
 A plan can be inspected freely. A story-review response before a new take or final export calls for a current reading, never an automatic payment. Review the local reading-form.json as described in the story guide. Raw footage, reviewed audio, authority to upload and a budget remain separate.
 
+## Live-action camera choice
+
+For a new A2 brief, select the treatment by meaning and references. Use `--photography cinema`, `candid` or `wildlife` with `new --style A2 --idea`. Omitting the flag stores a keyword-based suggestion with cinema as the fallback. Check film.photography before writing the board. Style pilots keep their original direction. See [摄影与首帧](realism.md) for the per-take fields, composition, continuity and review.
+
+~~~sh
+python3 "$AV/scripts/avd.py" new "$P" --style A2 --photography cinema --idea "橘猫听见窗外的鸟叫" --ratio 16:9 --mode plan
+~~~
+
+Author the shots before running plan. Use `prompts/opening/KEY.txt` for the still and `prompts/KEY.txt` for the model take. Both are plans. Creating the project or recording a check never runs a generation.
+
 ## Environment
 
 Use Python 3.9+, FFmpeg and ffprobe with libx264 and AAC. For the default captioned export, use FFmpeg with the ass filter (libass) and install a matching font such as Noto Sans CJK SC. Use a writable folder outside the installation. Run scripts via their absolute paths. Examples use a POSIX shell and Python 3. Plain project editing uses only the Python standard library. For the local A1 renderer add a C++17 compiler. The [Google Flow route](flow.md) uses a browser-capable agent. Follow [the performance edit](performance.md) for flow-watch and flow-finish. For B2 use Bash, C++17 and Cairo. For B4 use Pillow 9.1+ and NumPy. Keep generated code and compiler output in the episode.

@@ -43,6 +43,8 @@ def main():
             "--mode", "preview", "--ratio", "16:9")
         path = project/"film.json"
         film = load(path)
+        # Model a pre-photography project, first without and then with realism v1.
+        film.pop("photography", None)
         assert film.pop("realism") == 1
         first = project/"assets"/"start.jpg"
         shutil.copyfile(frames[0], first)

@@ -12,6 +12,7 @@ import tempfile
 import series
 import looks
 import realism
+import photography
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,11 @@ def init(root, a):
     need(not root.exists() or not any(root.iterdir()), "choose a new or empty project folder")
     frames = []
     pilot = getattr(a, "style_pilot", None)
+    treatment = getattr(a, "photography", None)
+    if treatment:
+        need(not pilot and not a.template and treatment in photography.PROFILES,
+             "use --photography with a new A2 idea, not a preset board")
+        need(not a.style or a.style == "A2", "photography requires style A2")
     if pilot:
         need(not a.style or a.style == pilot, "style conflicts with the selected pilot")
         ratio = looks.LOOKS[pilot]["ratio"]
@@ -130,7 +136,7 @@ def init(root, a):
             series.inherit(root, sheet, Path(a.cast_from).resolve())
         elif getattr(a,"cast_preset",None):
             series.preset(root,sheet)
-        sheet.update(style=a.style or sheet["style"],ratio=a.ratio or sheet["ratio"])
+        sheet.update(style=a.style or ("A2" if treatment else sheet["style"]),ratio=a.ratio or sheet["ratio"])
     root.mkdir(exist_ok=True, parents=True)
     for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
         (root/folder).mkdir(exist_ok=True)
@@ -149,6 +155,8 @@ def init(root, a):
         sheet["story"]=story.scaffold()
     if sheet["style"] == "A2":
         sheet["realism"] = 1
+        if not pilot and not a.template:
+            sheet["photography"] = treatment or photography.choose(a.idea)
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
     sources = "# Sources, permissions and adaptation boundaries\n"
@@ -161,13 +169,17 @@ def init(root, a):
             sources += f"\nassets/{name} · {ratio} {method} for {sheet['title']}. Still image only.\n"
     write(root/"sources.md", sources)
     write(root/"cast"/"episode.md", "# Scene, prop state, character knowledge and last pose\n")
-    return {"created":str(root), "style":sheet["style"], "mode":a.mode}
+    result = {"created":str(root), "style":sheet["style"], "mode":a.mode}
+    if "photography" in sheet:
+        result["photography"] = sheet["photography"]
+    return result
 
 
 def validate(f):
     from performance import check_inserts
     from speech import treatment
     treatment(f)
+    photography.profile(f)
     import notices
     need(f["style"] in STYLES and f["mode"] in MODES, "invalid style or mode")
     need(f["ratio"] in FORMATS and f["fps"] in (24,25,30,48,50,60), "ratio/fps unsupported")
@@ -252,6 +264,8 @@ def plan(root, f):
     tl = validate(f)
     for k in f["takes"]:
         write(root/"prompts"/(k+".txt"), prompt(f,k))
+        if photography.profile(f):
+            write(local(root, "prompts/opening/"+k+".txt"), photography.opening(f,k))
     dump(root/"edit.json",tl)
     body = ["# "+f["title"], "", f'{f["style"]} / {f["ratio"]} / {tl[-1]["end"]:.2f} s',""]
     for s in tl:

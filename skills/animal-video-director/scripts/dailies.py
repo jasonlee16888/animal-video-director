@@ -1,6 +1,7 @@
 """Find useful frames for visual inspection and bind the resulting notes to the footage."""
 import tempfile
 import realism
+import photography
 import re
 from pathlib import Path
 
@@ -107,7 +108,9 @@ def _context(root, f, ledger, key, picture, against):
 
 
 def _fields(f):
-    return FIELDS + realism.EXTRA if realism.active(f) else FIELDS
+    if not realism.active(f):
+        return FIELDS
+    return FIELDS + realism.EXTRA + (("setting", "reaction") if photography.profile(f) else ())
 
 
 def _validate(data, identity, duration, fields=FIELDS):
@@ -187,6 +190,10 @@ def scan(root, f, ledger, k, at=None, picture=False, against=None):
     result["action"] = "inspect motion, character and contact in the video before recording a verdict"
     if realism.active(f):
         result["intent"] = realism.directions(f, k)
+        profile = photography.profile(f)
+        if profile:
+            result["photography"] = profile["name"]
+            result["review_focus"] = profile["review"]
     dump(d/"scan.json", result)
     return result
 

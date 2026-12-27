@@ -1,5 +1,7 @@
 """Shot direction for new A2 projects. The director supplies observations, never a pixel score."""
 
+import photography
+
 # Versionless A2 projects must keep the exact prompt used for their paid footage.
 LEGACY = ("Live-action wildlife cinematography at animal eye level. Natural anatomy, fine guard hairs "
           "and real contact shadows. Use practical light and restrained lens travel. Keep the eyes and "
@@ -30,7 +32,10 @@ def active(f):
 
 def options(f, key):
     config = f["takes"][key].get("realism", {})
-    if not isinstance(config, dict) or set(config) - set(AXES) - {"opening", "staging"}:
+    allowed = set(AXES) | {"opening", "staging"}
+    if photography.profile(f):
+        allowed.update(photography.LABELS)
+    if not isinstance(config, dict) or set(config) - allowed:
         raise ValueError(f"{key}: unexpected realism setting")
     for k, v in config.items():
         if k == "animal" and v is None:
@@ -48,8 +53,14 @@ def directions(f, key):
     lines = {"首帧": STATES[stage][1]}
     if "opening" in cfg:
         lines["首帧"] += " " + cfg["opening"].strip()
+    layers = photography.layers(f, cfg)
+    if layers:
+        lines["拍法"] = photography.profile(f)["look"]
+    for field, label in photography.LABELS.items():
+        if field in layers:
+            lines[label] = layers[field]
     for k, (label, default) in AXES.items():
-        value = cfg.get(k, default)
+        value = cfg.get(k, layers.get(k, default))
         if value is not None:
             lines[label] = value.strip()
     return lines
@@ -57,10 +68,15 @@ def directions(f, key):
 
 def board(f):
     body = ["## 实拍检查", "", "先看未调色的首帧，静音核对动作。下列是拍摄要求，留到看片时逐项验收。", ""]
+    style = photography.profile(f)
+    if style:
+        body.extend(["### " + style["name"], "", style["review"], ""])
     for key in f["takes"]:
         stage, _ = options(f, key)
         body.extend([f"### {key} · {stage}", ""])
         body.extend(f"- **{label}**　{v}" for label, v in directions(f, key).items())
+        if style:
+            body.append(f"- 首帧构图　[prompts/opening/{key}.txt](prompts/opening/{key}.txt)")
         if f["takes"][key].get("first_frame"):
             body.append(f"- 看图后记录首帧状态　frame-check PROJECT {key} --state {STATES[stage][0]} --note ...")
         body.append("")

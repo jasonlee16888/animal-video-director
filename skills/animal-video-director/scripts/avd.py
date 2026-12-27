@@ -16,6 +16,7 @@ import dailies
 import performance
 import looks
 import realism
+import photography
 import speech
 import story
 
@@ -37,6 +38,8 @@ def parser():
     starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="sample board and first frames (8 or 16 seconds)")
     starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
     q.add_argument("--style",choices=STYLES)
+    q.add_argument("--photography", choices=tuple(photography.PROFILES),
+                   help="camera treatment for a new A2 idea, otherwise infer from the brief")
     q.add_argument("--ratio",choices=FORMATS)
     q.add_argument("--mode",choices=MODES,default="plan")
     q.add_argument("--sound",choices=("silent","mix"),default="mix")
@@ -136,6 +139,8 @@ def main():
                          seconds=8, ratio=v["ratio"], sample=base+"looks/"+k.lower()+".mp4",
                          bundled="first frame + storyboard", planned_seconds=8,
                          frame=str(ROOT/"examples"/"looks"/f"{k}.jpg"))
+            if k == "A2":
+                entry["photography"] = {code: data["name"] for code, data in photography.PROFILES.items()}
             if v.get("short"):
                 entry.update(sample=base+"duet/"+v["short"]+".mp4", seconds=16, planned_seconds=16,
                              bundled="two starting frames + storyboard", takes=2)
