@@ -1,0 +1,27 @@
+[Script Info]
+Title: 三万大军，败给一只边牧
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1280
+PlayResY: 720
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Film,Noto Sans CJK SC,55,&H00F1FAFF,&H00F1FAFF,&H2D16131A,&H65110E0C,-1,0,0,0,100,100,1,0,1,2.1,1.4,2,32,32,43,1
+Style: High,Noto Sans CJK SC,55,&H00F1FAFF,&H00F1FAFF,&H2D16131A,&H65110E0C,-1,0,0,0,100,100,1,0,1,2.1,1.4,8,32,32,43,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:05.12,0:00:06.08,Film,,0,0,0,,报！
+Dialogue: 0,0:00:06.08,0:00:07.46,Film,,0,0,0,,前方发现敌军！
+Dialogue: 0,0:00:08.12,0:00:09.21,Film,,0,0,0,,多少人？
+Dialogue: 0,0:00:09.79,0:00:10.83,Film,,0,0,0,,就……
+Dialogue: 0,0:00:10.83,0:00:11.79,Film,,0,0,0,,一只。
+Dialogue: 0,0:00:19.33,0:00:20.42,Film,,0,0,0,,坏了。
+Dialogue: 0,0:00:20.62,0:00:22.12,Film,,0,0,0,,是牧羊犬。
+Dialogue: 0,0:00:31.12,0:00:32.46,Film,,0,0,0,,保持阵型！
+Dialogue: 0,0:00:32.92,0:00:34.50,Film,,0,0,0,,保持阵型！
+Dialogue: 0,0:00:39.96,0:00:41.00,Film,,0,0,0,,不错呀。
+Dialogue: 0,0:00:41.04,0:00:42.88,Film,,0,0,0,,第一天上班。
