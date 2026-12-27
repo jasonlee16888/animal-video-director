@@ -156,6 +156,10 @@ def header(f, key, seconds, source_start=True):
                     rules[label] = value
         if rules:
             rows.append(labeled(rules))
+    if "formation" in f["takes"][key]:
+        import formation
+        rows.append("整条素材的群体走位，单独取景时按本段动作执行。\n" +
+                    formation.prompt(f["takes"][key]["formation"]))
     sound = frame_pair.ambience(f["takes"][key])
     audio = ("只录现场环境声，" + sound.rstrip("。") + "。不加对白、旁白或配乐。"
              if sound else "请输出无声画面。")
@@ -182,6 +186,11 @@ def still(f, s):
         stage, cfg = realism.options(f, key)
         base.extend([photography.STILL_STATES[stage], cfg.get("opening","")])
         base.extend(cfg.get(k,"") for k in ("setting","framing","light"))
+    if "formation" in f["takes"][key]:
+        group = f["takes"][key]["formation"]
+        base.append(f'群体位置参照 · {group["landmark"]}，画面里区分{group["lead"]}和{group["group"]}。')
+        if s["src"][0] == 0:
+            base.append(f'开场可见{group["lead"]} {group["phases"][0][0]} 只。')
     base.append(s["before"])
     base.extend(s["direction"][k] for k in ("setting","lens","composition","light","color"))
     return "\n".join(filter(None, base))+"\n"

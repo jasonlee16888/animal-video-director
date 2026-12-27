@@ -12,6 +12,16 @@ Start with your pet’s oddest habit, a familiar tale, a moment in history or an
 
 </div>
 
+## One Border Collie vs. 30,000 Soldiers · 48 seconds
+
+[![An army of sheep charges down a valley. A lone border collie watches from the ridge.](../media/sheep/trailer.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2be2406132dae19030c703fadc4a715ee808bd02/media/sheep/sheep.mp4)
+
+The scout gallops back to warn the general. He has seen the enemy. All one of them.
+
+[Watch in Mandarin](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2be2406132dae19030c703fadc4a715ee808bd02/media/sheep/sheep.mp4) · [MP4](../media/sheep/sheep.mp4) · [Chinese captions](../media/sheep/sheep.srt) · [Eight prompts and 17 edits](sheep-prompts.json) · [Production notes in Chinese](Sheep.md)
+
+We tried the hardest shot first. The herd had to turn through a narrow gate. A second dog appeared just before the turn. [Compare the two frames](Sheep.md) and [see how the director flags suspect intervals](../skills/animal-video-director/references/formation.md). The [cue sheet](../skills/animal-video-director/references/beats.json) shows the three speaking roles, eleven captions and the exact moment the drums stop.
+
 ## Pickup · 45 seconds
 
 [![A giant orange cat catches an airliner in the rain. Play the short film.](../media/pickup/trailer.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)

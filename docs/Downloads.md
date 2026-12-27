@@ -8,6 +8,7 @@
 
 | 影片 | 完整有声片 | 下载 MP4 | 可编辑字幕 |
 |---|---|---|---|
+| [三万大军，败给一只边牧 · 48 秒](Sheep.md) | [▶ 普通话横屏](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2be2406132dae19030c703fadc4a715ee808bd02/media/sheep/sheep.mp4) | [带中文字幕](../media/sheep/sheep.mp4) | [SRT](../media/sheep/sheep.srt) · [ASS](../media/sheep/sheep.ass) |
 | [接机 · 45 秒](Pickup.md) | [▶ 普通话横屏](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4) | [带中文字幕](../media/pickup/pickup.mp4) | [SRT](../media/pickup/pickup.srt) · [ASS](../media/pickup/pickup.ass) |
 | 下班前一分钟，老板突然上线了 · 24 秒 | [▶ 普通话竖屏](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@860a8d10f3194b1c69a44604bdb471d04d1a4dad/media/hamster-zh.mp4) | [MP4](../media/hamster-zh.mp4) | [中文 SRT](../media/hamster-zh.srt) · [样式 ASS](../media/hamster-zh.ass) |
 | 最佳观影位 · Flow 彩蛋版 · 8 秒 | [▶ 中文配音](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) | [MP4](../media/flow-seat-zh.mp4) | [中文 SRT](../media/flow-seat-zh.srt) · [样式 ASS](../media/flow-seat-zh.ass) |

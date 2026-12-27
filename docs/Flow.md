@@ -6,6 +6,8 @@
 
 拍托举、落地、交接等需要同时控制起点和终点的动作，可以对照[《接机》拍摄手记](Pickup.md)和[双帧操作](../skills/animal-video-director/references/flow.md#首尾帧怎么配)。下面的兔子只用首帧。
 
+拍大场面可以看[《三万大军，败给一只边牧》](Sheep.md)。八条素材各拍一次，先试羊群进门，再回头拍冲锋。[群戏调度与审片](../skills/animal-video-director/references/formation.md)里有这次用来复查第二只狗的参数。
+
 | 开拍前 | 拍完后 |
 |:---:|:---:|
 | [![露天影院，白兔还在木箱下](../skills/animal-video-director/examples/a1/flow-seat-first.jpg)](../skills/animal-video-director/examples/a1/flow-seat-first.jpg) | [![白兔跃上木箱，挡住灰兔](../media/flow-seat-cover.jpg)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@df425386caf558ee8e4825415e6f3ae1eeb5cbb2/media/flow-seat-zh.mp4) |

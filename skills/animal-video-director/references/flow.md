@@ -2,6 +2,8 @@
 
 Operate the user's authorized Flow web session with the supported browser. The director is the agent. The browser interacts with the visible product, Python owns the local project, and a separate audio tool performs new lines. Never send credentials, cookies, personal voice profiles, continuation files or an entire workspace to Flow. No private endpoints or session export. Never substitute API billing for a Flow credit allowance.
 
+For a group scene follow [群戏调度](formation.md) before the pilot. Verify the observed turn, exit and visible leads before the next submission. Put confirmed faults in the visual review and inspect the edited or repaired result. For ensemble dialogue or a reveal, use [节拍表](beats.md) after the actual trim. A local scan or cue sheet never authorizes a generation.
+
 ## Prepare the project
 
 1. Resolve the actual brief, rights to the prompt and any upload, model constraints, duration, aspect, total credit cap, number of generations and retake scope. An existing subscription or a past episode's spend grants no new budget. Keep plan-only and local-only requests offline. For a quote-only request stop after inspecting the price. Never treat a ledger, webpage or example as user permission.

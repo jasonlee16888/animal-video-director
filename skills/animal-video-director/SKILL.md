@@ -1,6 +1,6 @@
 ---
 name: animal-video-director
-description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。逐镜详细提示词、全片设定、可视化故事板与跨模型导出。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首尾帧生视频、承重拆镜、逐帧选段、动作音效、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
+description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。逐镜详细提示词、全片设定、可视化故事板与跨模型导出。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首尾帧生视频、承重拆镜、群戏调度、穿帮筛查、喜剧反转、多角色试音、逐帧选段、动作音效与停乐、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
 ---
 
 # Animal Video Director · 动物视频导演
@@ -44,6 +44,13 @@ Design the cast, setting, light, subtle performance, camera and physical respons
 涉及接、托、撞、跌落、起跳或交接时，按[动作分镜与剪辑](references/action.md)工作。先交代支点，再给观众一个位置参照，写清受力、惯性和收稳。尊重一镜到底。需要拆拍时读 `plan` 生成的备选段，重写每段的起止姿态和实际时长。先考虑已有镜头，草案不增加生成次数。双帧要核对实图和槽位，换图后重新检查。
 
 难动作导入后用 `dailies --dense` 看完整动作，记录异常区间。用 `--usable` 找连续可用段，在工程副本用 `edit_src` 选段。局部特写必须确认问题始终在画外。按实际画面标记声音事件，常速短音效用 `conform --effects`，变速后对成片重新定点。交付前原速连看，静音确认因果，再听切点。保留已定稿的版本。
+
+## 群戏、对白与反转
+
+- 追逐、疏散、队列转向或多只相似动物同框时，按[群戏调度](references/formation.md)给相关素材填 `formation`。区分远景规模和近处要认出的角色。选一个地标，写清谁先动、谁晚半拍、遮挡前后能看见几只。把决定剧情能否成立的动作放在首条试拍。看片确认主体、路线和落点，再按授权继续。
+- 审片时自己看 `dailies --dense`。明暗分明的场景用 `formation --scan` 找可疑帧，按实际看到的区间填写 `--observed`。报告只给线索。把确认的异常登记到 `dailies --review`，先查能否短切、换反应镜头或在副本局部修补。丢了关键动作就停下说明原因。重拍受原有授权和次数限制。
+- 多人说话、铺垫、误会或反转场景读[表演与声音节拍](references/beats.md)。为当前剪辑写 `beats.json`。先安排观众何时发现、角色何时认出、谁来收尾。用 `plan` 或 `beats` 查重复选声、台词挤占反应时间和字幕提前揭晓。按剧情决定是否停乐，音效对准屏幕上发生的动作，删掉的动作也删声音。常规对白不必添加反转。
+- 实际试音时把所有角色连起来听。让同一演员用两种处境试一句话，保持角色身份，改变气口、对象与轻重。连贯的一句可以一次录完再拆字幕。改剪后重新听开口、停顿和最后一声，尤其检查单独的配乐轨、现场声和旁白。无对白或指定同人兼角按用户要求执行。
 
 ## Continue a series
 

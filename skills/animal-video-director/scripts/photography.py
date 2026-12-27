@@ -93,4 +93,7 @@ def opening(f, key):
     rows = [f"One live-action photograph, {f['ratio']}. No text or logos.",
             profile(f)["look"], f["world"], series.lines(f, key), view["setting"], view["light"], view["framing"],
             STILL_STATES[stage], config.get("opening", "")]
+    if "formation" in f["takes"][key]:
+        group = f["takes"][key]["formation"]
+        rows.append(f'位置参照 · {group["landmark"]}。开场可见{group["lead"]} {group["phases"][0][0]} 只。')
     return "\n".join(row.strip() for row in rows if row.strip()) + "\n"

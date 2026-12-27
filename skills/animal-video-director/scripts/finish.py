@@ -55,9 +55,34 @@ def inspect(path, fps, frames, sound):
                 audience="unchecked")
 
 
+def score_gate(gaps, start, end):
+    """Apply the current edit's gaps in sample time, before delaying a partial stem."""
+    factors = []
+    for a, b in gaps:
+        if b <= start or a >= end:
+            continue
+        if a <= start and b >= end:
+            return "volume=0,"
+        # Keep absolute timing across preview starts. Fade only the audible side
+        # of each edge over 5 ms, so a sustained note does not click.
+        left = round((a-start)*48000)
+        right = round((b-start)*48000)
+        factors.append(f"clip(max({left}-n,n-{right})/240,0,1)")
+    if not factors:
+        return ""
+    gain = "*".join(factors)
+    return f"aeval=exprs='val(0)*{gain}|val(1)*{gain}':channel_layout=stereo,aformat=channel_layouts=stereo,"
+
+
 def cut(root, f, a):
     series.check(root,f)
     tl = validate(f)
+    beat_plan = None
+    gaps = []
+    if (root/"beats.json").is_file():
+        import beats
+        beat_plan = beats.schedule(f,load(local(root,"beats.json")),tl)
+        gaps = [(c["at"],c["end"]) for c in beat_plan["cues"] if c["role"]=="score_gap"]
     need(f["mode"]!="plan", "plan mode: set the authorized mode in film.json first")
     need(f["mode"]=="auto" or a.preview, "preview mode needs --preview FIRST:LAST")
     if a.preview:
@@ -139,9 +164,10 @@ def cut(root, f, a):
             need(length+.025>=offset+z-y,"short audio file "+p.name)
             checks[tr["file"]]=digest(p)
             sources.extend(["-protocol_whitelist","file,pipe","-i",p])
+            gate = score_gate(gaps,start+y,start+z) if tr["role"]=="score" else ""
             filters.append(f'[{j+len(tl)}:a:0]atrim=start={offset:.8f}:duration={z-y:.8f},'
                            f'asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,'
-                           f'volume={float(tr.get("db",0))}dB,adelay={round(y*48000)}S:all=1[a{j}]')
+                           f'{gate}volume={float(tr.get("db",0))}dB,adelay={round(y*48000)}S:all=1[a{j}]')
             (voices if tr["role"]=="voice" else tracks).append(f"[a{j}]")
             if must_speak and tr["role"]=="voice":
                 log=run(["ffmpeg","-hide_banner","-nostats","-protocol_whitelist","file,pipe",
@@ -210,6 +236,11 @@ def cut(root, f, a):
         run(["ffmpeg","-loglevel","error","-i",mp4,"-vf",
              f"fps={rate:.9f}:round=up,scale=320:-2,tile=4x3:padding=3:margin=2:color=0x17232c",
              "-frames:v","1","-q:v","2",d/"contact.jpg"])
+        if beat_plan:
+            dump(d/"beat-plan.json",beat_plan)
+            report["beats"] = dict(state=beat_plan["state"], issues=beat_plan["issues"],
+                                   score_gaps=gaps, timebase="full edit seconds")
+            report["warnings"].extend(beat_plan["issues"])
         dump(d/"review.json",report)
         dump(d/"film.json",f)
         dump(d/"edit.json",tl)

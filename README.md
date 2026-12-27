@@ -6,27 +6,80 @@
 
 [安装](#start)　·　[分镜工作台](#director)　·　[12 部短片](#films)　·　[Google Flow](#flow)　·　[配音与字幕](#casting)　·　[English](docs/English.md)
 
-[![《接机》片段。橘白猫年糕接住一架客机，白爪被压得向下一沉。点画面看有声正片。](media/pickup/trailer.gif)](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)
+</div>
 
-**[▶ 播放《接机》完整版](https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4)**　　45 秒　·　16:9　·　普通话　·　中文字幕
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4"><img src="media/pickup/trailer.gif" width="100%" alt="橘白猫在雷雨里接住一架客机，爪子往下一沉。点画面播放有声正片。"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2ccb49ef4b22f517df3c651689db1a90d8278f43/media/pickup/pickup.mp4"><b>▶ 接机</b></a><br>
+<sub>萌宠英雄片　·　45 秒</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2be2406132dae19030c703fadc4a715ee808bd02/media/sheep/sheep.mp4"><img src="media/sheep/trailer.gif" width="100%" alt="披甲的羊群冲过山谷，山坡上只有一只黑白边牧。点画面播放有声正片。"></a><br>
+<a href="https://cdn.jsdelivr.net/gh/jasonlee16888/animal-video-director@2be2406132dae19030c703fadc4a715ee808bd02/media/sheep/sheep.mp4"><b>▶ 三万大军，败给一只边牧</b></a><br>
+<sub>古装喜剧　·　48 秒</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+“年糕，今晚记得来接我呀。”<br><br>
+主人让猫去接机。它听懂了，接住了一整架飞机。<br><br>
+<a href="docs/Pickup.md">拍摄手记</a> · <a href="docs/Storyboard.md">13 镜分镜板</a> · <a href="media/pickup/pickup.mp4">MP4</a>
+</td>
+<td width="50%" valign="top">
+“报！前方发现敌军！”<br>
+“多少人？”<br>
+“就……一只。”<br><br>
+<a href="docs/Sheep.md">拍摄手记</a> · <a href="docs/sheep-prompts.json">8 条拍摄提示词</a> · <a href="media/sheep/sheep.mp4">MP4</a>
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+点动图看有声正片　·　横屏 16:9　·　普通话　·　[下载影片和中文字幕](docs/Downloads.md)
 
 </div>
 
-> “年糕，今晚记得来接我呀。”
+给一张宠物照、一段史料，或者一句“老板让我下班前跑一下数据”。助手会按你给的内容写剧本、排分镜。想先看画面，可以停在故事板。想拍成片，可以接入 Google Flow，再用拍回来的素材剪辑、配音、加字幕。
 
-主人让年糕去接机。它听懂了，接住了一整架飞机。
+<a id="sheep"></a>
 
-[下载 MP4](media/pickup/pickup.mp4)　·　[字幕 SRT](media/pickup/pickup.srt)　·　[样式 ASS](media/pickup/pickup.ass)　·　[拍摄手记](docs/Pickup.md)　·　[逐镜提示词](docs/pickup-prompts.json)
+## 斥候明明说只有一只
 
----
+拍《三万大军》时，最先拍的是第 29 秒。山坡上有只狗，山谷里有几千只羊。得先看清那只狗往哪边跑、哪一排羊先拐，观众才会相信，整支大军真的听它的。
 
-你可以拿一张宠物照、一段史料，或者一句“老板让我下班前跑一下数据”开拍。装好这个 Skill，助手就能从你的故事写到每一镜怎么拍，还能操作 Google Flow 生成视频，剪辑、配音、加字幕。
+| 原片，队尾多出一只狗 | 修复后，留住羊群拐弯的动作 |
+| :--- | :--- |
+| ![原片局部，两只黑白狗一前一后](media/sheep/before.jpg) | ![同一帧修复后，草地上只有一只黑白狗](media/sheep/after.jpg) |
 
-《接机》里，年糕伸了两次爪。
+这两张截自同一条素材的第 42 帧。要是从第二只狗冒头的地方剪掉，领头的羊还没进门。最后跟着它跑过的路线，用旁边的草地和尘土一点点补回去。这条只拍了一次。
+
+[看羊群怎么进门、战鼓为什么停在第 37 秒](docs/Sheep.md)　·　[试一下群戏检查](skills/animal-video-director/references/formation.md)　·　[看三位角色的台词和停顿](skills/animal-video-director/references/beats.json)
+
+<details>
+<summary><b>换个故事，也能这么排</b>　把这段发给助手</summary>
+
+~~~text
+一群鸭子正横穿马路，领头的突然停下。全队紧急刹车，
+最后一只还没反应过来，一头撞上前面那只的屁股。
+镜头绕到队伍前面，才发现领头的在等一只蜗牛过斑马线。
+
+先给我横屏分镜，想清楚哪一排先停，哪一排还在往前挤。
+蜗牛出现之前，别让旁白和字幕说破。配乐在急刹车时停，
+留几声啪嗒啪嗒的脚步。先不拍。
+~~~
+
+[查看喜剧的配音、字幕和停乐安排](skills/animal-video-director/references/beats.md)
+
+</details>
 
 <a id="director"></a>
 
 ## 飞机有多重，看猫爪往下沉了多少
+
+《接机》里，年糕伸了两次爪。
 
 | 第一次，在窗边 | 第二次，在楼顶 | 托过屋脊 |
 | :--- | :--- | :--- |
@@ -284,7 +337,9 @@ python3 "$AV" plan ../otter-story
 
 ### 配音，先听角色怎么说话
 
-《接机》里有三个人开口。主人在手机里喊猫的名字，机长只说了一句安全提示，主播在电视里报平安。年糕一句也没说，抬眼那一下，能听见铜铃在雨里响了几下。
+《三万大军》里，将军喊了两遍“保持阵型”。第一遍他还以为队伍听他的。第二遍羊已经往圈里挤了，喊到最后一个字，气都快不够了。
+
+试音时把斥候、将军和牧人的台词连起来听，先看闭上眼能不能分清谁在说。再看同一个将军，两遍命令里能不能听出慌张。[看怎么选声、拆字幕和给反应留时间](skills/animal-video-director/references/beats.md)
 
 可以只配角色对白、只用旁白、混合两种声音，也可以让画面自己讲故事。想给其中一句用自己的声音，可以这样说。
 

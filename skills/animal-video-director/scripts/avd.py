@@ -20,6 +20,8 @@ import photography
 import speech
 import story
 import director
+import formation
+import beats
 
 
 def parser():
@@ -75,6 +77,8 @@ def parser():
     series.add_commands(sub)
     publicity.add_commands(sub)
     realism.add_commands(sub)
+    beats.add_commands(sub)
+    formation.add_commands(sub)
     dailies.add_commands(sub)
     performance.add_commands(sub)
     def recordings(q):
@@ -189,6 +193,10 @@ def main():
                 result=series.cast_lock(root,f,a)
             elif a.cmd=="frame-check":
                 result=realism.frame(root,f,a.take,a)
+            elif a.cmd=="beats":
+                result=beats.process(root,f,a)
+            elif a.cmd=="formation":
+                result=formation.process(root,f,a)
             elif a.cmd=="dailies":
                 result=dailies.process(root,f,a)
             elif a.cmd=="follow":

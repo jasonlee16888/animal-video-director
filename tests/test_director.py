@@ -36,9 +36,15 @@ def main():
         path = project/"film.json"
         film = load(path)
         film["title"] = '海獭 & <script>alert("x")</script>'
+        film["takes"]["C01"]["formation"] = dict(
+            lead="海獭", group="围观的海鸟", landmark="礁石", phases=[[1,"left","外圈先转向礁石"]])
         dump(path, film)
         run("plan", project)
         book = load(project/"director.json")
+        assert "外圈先转向礁石" in book["takes"]["C01"]
+        assert "外圈先转向礁石" in book["shots"][0]["motion"]
+        assert "开场可见海獭 1 只" in book["shots"][0]["opening"]
+        assert "外圈先转向礁石" not in book["takes"]["C02"]
         board = (project/"storyboard.html").read_text(encoding="utf-8")
         assert escape(film["title"]) in board and film["title"] not in board
         assert board.count("data:image/jpeg;base64,") == 2

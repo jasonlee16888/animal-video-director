@@ -4,6 +4,17 @@
 
 `plan` 在完整导演稿旁写入 `action-plan.json`。用 `flow-pair` 核对两张参考图，`dailies --dense` 查看逐帧图，记录问题后用 `dailies --usable` 列出候选区间。在镜头里写 `edit_src` 可以保留拍摄稿，`conform --effects` 可按真实动作加入短音效。见[完整命令和《接机》实例](action.md)。
 
+## 群戏、反转和声音
+
+这里的 `AV` 指安装目录，`P` 指已有的影片工程。下文用 `avd` 简写 Python 命令。将素材号换成自己的拍摄编号。
+
+~~~sh
+avd() { python3 "$AV/scripts/avd.py" "$@"; }
+avd beats "$P" --sheet "$AV/references/beats.json"
+~~~
+
+这一步生成独立的 48 秒节拍示例。新剧本请按[台词和声音安排](beats.md)写自己的表。工程里有 `beats.json` 时，`plan` 自动排对白与停乐，`cut` 和 `flow-finish` 按当前剪辑处理独立的配乐轨。多人对白没写表也会收到试音提醒。拍队伍、追逐或群体转向，见[群戏提示词与逐帧核对](formation.md)。这些本地检查不会触发拍摄。
+
 ## Start with a brief
 
 Read [story direction](story.md). For a new full film add --story to new. Supply any subject as --idea, then author the plan in film.json. The story flag is independent of subject and style. Set AV and P as below. Use this optional command sequence to try the holiday example in an empty folder.

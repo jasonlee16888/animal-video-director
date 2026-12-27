@@ -198,6 +198,9 @@ def validate(f, outline=False):
         need(info.strip(), "empty cast entry")
     for key, take in f["takes"].items():
         ident(key)
+        if "formation" in take:
+            import formation
+            formation.prompt(take["formation"])
         if "native_ambience" in take:
             need("director" in f, "native_ambience requires a full director plan")
         if realism.active(f):
@@ -281,6 +284,9 @@ def prompt(f, key):
         direction += "\n".join(realism.directions(f, key).values()) + "\n"
     elif f["style"] == "A2":
         direction = realism.LEGACY + "\n"
+    if "formation" in t:
+        import formation
+        direction += formation.prompt(t["formation"]) + "\n"
     return (f'{key} · {f["style"]} · {f["ratio"]} · {t["seconds"]}s · 1 take\n'
             + direction + f["world"]+"\n"+cast+"\n"+t["prompt"]+"\n"
             + "No text, no logos, no embedded sound. Maintain anatomy, prop ownership and light direction.\n")
@@ -337,6 +343,17 @@ def plan(root, f):
         summary["action_plans"]=len(proposals)
         summary["director"]=director.output(root,f,tl,proposals)
         body.extend(["","[图文分镜](storyboard.html) · [完整导演稿](director.md)",""])
+    if (root/"beats.json").is_file():
+        import beats
+        summary["beats"]=beats.build(root, f, load(local(root,"beats.json")), tl)
+        body.extend(["", "## 反应、声音和字幕", "", "[看节拍表](beat-plan.json)", ""])
+        body.extend("- "+message for message in summary["beats"]["issues"])
+    elif len(lines) > 1:
+        import beats
+        warnings = beats.automatic(f,tl)
+        if warnings:
+            summary["casting_notes"] = warnings
+            body.extend(["", "## 分角色试听", ""] + ["- "+note for note in warnings])
     write(root/"board.md","\n".join(body))
     return summary
 

@@ -1,5 +1,7 @@
 # Direct the voice · 配音
 
+多人说话先按[角色试音和反应留白](beats.md)做一轮对听。斥候在马背上换气，将军先压着声音发令，追不上队伍时再喊一次，牧人等手落到狗头才开口。三句单独听都动听，接起来也要能分出谁是谁。用户指定的演员、音色和兼角安排优先。
+
 ## Decide who is speaking
 
 Complete stories default to a performed voice, timed subtitles in the requested language, and room or action sounds. For Chinese briefs use Mandarin and Simplified Chinese by default. With story enabled, visual alone never cancels speech. Choose explicit wordless for a no-voice request. Bare pilots and older projects keep the automatic table below. Use subtitles=false for an unlettered story master while keeping the internal recording cues.
