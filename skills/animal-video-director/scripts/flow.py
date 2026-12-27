@@ -131,8 +131,13 @@ def next_step(root, f, ledger, render=False):
                 scan = dailies.scan(root,f,ledger,k)
             except (ValueError,OSError) as exc:
                 scan = {"warning":str(exc), "action":"Inspect the actual source manually and record visual evidence."}
+            import mouths
+            checks = [s["check"] for s in f["shots"] if s["take"]==k]
+            if mouths.enabled(f):
+                for line in mouths.for_take(f,k):
+                    checks.append(line["check"])
             return dict(action="watch", take=k, file=str(src), seconds=m["seconds"], dailies=scan,
-                        checks=[s["check"] for s in f["shots"] if s["take"]==k],allow_click=False)
+                        checks=checks,allow_click=False)
         if review["decision"]=="revise":
             return dict(action="revise",take=k,note=review["note"],allow_click=False)
         try:

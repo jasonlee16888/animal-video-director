@@ -1,5 +1,7 @@
 # Final review and local repair
 
+有对白时按[口型与逐句验收](mouths.md)复核各版本。用正常速度带声音看整句，记录 `--line` 后再验收画面。预演和字幕时码无法证明嘴部动作合格。
+
 Run cut and inspect review.json. A green decode means the container, audio length and video frame count passed basic checks. A warning requires inspection. No warnings does not imply good performance.
 
 For a new story compare the export against the original input and [cold reading](story.md). Identify each requested beat by its visible evidence. Check source-sensitive material and the actual wording, pace and screen time. Record omissions at the shot level. Keep the on-paper assessment separate from export checks and actual viewer feedback.

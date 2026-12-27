@@ -77,7 +77,11 @@ def build(root, f, timeline, body):
     import director
     by_id = {s["id"]:s for s in f["shots"]}
     suggestions = []
+    import mouths
     for key in f["takes"]:
+        # Auto split drafts do not carry the source's speech windows.
+        if mouths.directions(f,key) or mouths.framing(f,key):
+            continue
         rows = [x for s in director.source(f,key) for x in phases(s)]
         for group in blocks(rows):
             if any("split" in beat for beat in group):

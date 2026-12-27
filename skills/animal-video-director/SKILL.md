@@ -1,6 +1,6 @@
 ---
 name: animal-video-director
-description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。逐镜详细提示词、全片设定、可视化故事板与跨模型导出。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首尾帧生视频、承重拆镜、群戏调度、穿帮筛查、喜剧反转、多角色试音、逐帧选段、动作音效与停乐、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
+description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜预演、前三秒开场、盲读审片、口型与配音检查。逐镜详细提示词、全片设定、可视化故事板与跨模型导出。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首尾帧生视频、承重拆镜、群戏调度、穿帮筛查、喜剧反转、多角色试音、逐帧选段、动作音效与停乐、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
 ---
 
 # Animal Video Director · 动物视频导演
@@ -13,7 +13,9 @@ Read [从用户输入到可以开拍的分镜](references/story.md) when develop
 
 When asked for viral ideas, a trending format, a meme or a showcase informed by current tastes, follow [选题与网上参考](references/story.md#research) before pitching. Use current web evidence from the relevant audience. For Chinese short videos with no platform specified, look on Douyin first. Consider references outside animal videos when useful. Keep the user's premise and creative constraints. Distinguish what you could verify from your own creative take. Without live evidence, label ideas as original or unverified. For a supplied brief without a trend goal, start with that material. Never require the user to choose a category or an example.
 
-For a new full board or production pass `--story` with `new --idea`. Write the film, then run `plan`. Read only screen.txt in an unprimed pass. Record the actual retelling with `story PROJECT --review FILE` and revise unclear beats before spending. Keep this internal during automatic work. A pass never authorizes a charge. Inspect the finished cut against that same brief. For a worked example see [a short holiday](references/holiday.json).
+新作完整分镜或拍摄用 `new PROJECT --idea "原始要求" --story`。按[开场与分镜预演](references/preflight.md)比较演法，确定前三秒的线索、关键动作、回应。写入 film.json 的 preflight，运行 plan。先只看 opening.txt，再看 silent.txt 和故事板。用 `preflight PROJECT --review FILE` 记录实际观察。看懂了却不想继续看也要改。另用 screen.txt 独立盲读，用 `story PROJECT --review FILE` 核对是否看懂。两种复核在自动制作时内部完成。用户只要讨论或局部修改时按要求停下。复核不代表授权消费。旧版故事示例见[短假](references/holiday.json)。
+
+参考视频优先从实际画面和声音取证，记下开头、一次完整互动和结尾的时间点。分清字幕、动物叫声、画内人声与画外人声，别把字卡全念出来。照着给定样片讨论拍法时，无需另找热门题材。要核实热度或找新趋势时再查当下来源。萌宠搭档、旅行探店、自拍日常读[搭档短片与参考拆解](references/duo.md)。按需要启用 preflight.duo，让两只动物的动作和回应可以分段试看。保留用户原本的题材、角色数量和声音要求。
 
 ## 每个镜头都要能单独拍
 
@@ -47,6 +49,8 @@ Design the cast, setting, light, subtle performance, camera and physical respons
 
 ## 群戏、对白与反转
 
+- 有声戏先按[配音和口型](references/mouths.md)逐句分清心声、旁白和现场对白。只有一个人说话也要显式选择。能看见嘴时用可核实的同期表演或按录音另做口型。画外对白要在分镜里明确拍谁，直到尾音结束。普通后配音、字幕对齐和时间平移都不会生成嘴部表演。检查实际素材再继续拍，闭嘴、错人或错拍就先处理。成片对每句对白执行 `review --line` 后再验收画面，未实看实听保持未核验。
+
 - 追逐、疏散、队列转向或多只相似动物同框时，按[群戏调度](references/formation.md)给相关素材填 `formation`。区分远景规模和近处要认出的角色。选一个地标，写清谁先动、谁晚半拍、遮挡前后能看见几只。把决定剧情能否成立的动作放在首条试拍。看片确认主体、路线和落点，再按授权继续。
 - 审片时自己看 `dailies --dense`。明暗分明的场景用 `formation --scan` 找可疑帧，按实际看到的区间填写 `--observed`。报告只给线索。把确认的异常登记到 `dailies --review`，先查能否短切、换反应镜头或在副本局部修补。丢了关键动作就停下说明原因。重拍受原有授权和次数限制。
 - 多人说话、铺垫、误会或反转场景读[表演与声音节拍](references/beats.md)。为当前剪辑写 `beats.json`。先安排观众何时发现、角色何时认出、谁来收尾。用 `plan` 或 `beats` 查重复选声、台词挤占反应时间和字幕提前揭晓。按剧情决定是否停乐，音效对准屏幕上发生的动作，删掉的动作也删声音。常规对白不必添加反转。
@@ -72,7 +76,7 @@ Design the cast, setting, light, subtle performance, camera and physical respons
 
 ## Direct speech and timing
 
-- Follow [Voice direction and mixing](references/voices.md). For new complete films plan distinct character voices, synchronized captions and environmental sound by default. For Chinese briefs use Mandarin and Simplified Chinese unless directed otherwise. A wordless gesture may sit inside a voiced film. Do not drop voice because one shot reads visually. Revisit timing after watching the action. For an explicitly unvoiced story set speech to wordless. Set film.story_beat to visual for a visual test, excuse for a thought at odds with the picture, call or exchange for words addressed to another, or explain for context only the audience needs. Honor explicit speech and subtitle requests independently. Run plan and inspect sound-plan.json, voice-plan.json and the actual recording. Mark non-spoken captions with spoken=false. Do not narrate a reveal the picture already carries.
+- Follow [Voice direction and mixing](references/voices.md). Follow the brief and reference for who speaks. For a pet vlog with animal calls and on-screen thoughts, separate those sounds and text from human dialogue. Otherwise default to distinct voices for speaking parts, synchronized captions and environmental sound. For Chinese briefs use Mandarin and Simplified Chinese unless directed otherwise. A wordless gesture may sit inside a voiced film. Do not drop voice because one shot reads visually. Revisit timing after watching the action. For an unvoiced story set speech to wordless. Set film.story_beat to visual for a visual test, excuse for a thought at odds with the picture, call or exchange for words addressed to another, or explain for context only the audience needs. Honor explicit speech and subtitle requests independently. Run plan and inspect sound-plan.json, voice-plan.json and the actual recording. Mark non-spoken captions with spoken=false. Do not narrate a reveal the picture already carries.
 - For 旁白与角色对白混合 or 自定义配音 use [mixed speech and custom recordings](references/voices.md#mixed-speech-and-custom-recordings). Set `speech` to `mixed` for a narrator and speaking characters. Mark each spoken cue with its `speaker` and `kind` (`narration` or `dialogue`). Keep public casting preferences in `voice_cast`, with optional per-line `voice_note`. Import authorized recordings by speaker or line using `--voice-map` with conform or flow-finish. Prepare the files from the user's brief yourself.
 - Honor the user's casting. By default keep a voice for the same returning character only. Cast each new speaker distinctly across the series or sample collection. Get permission before saving new voices. Keep private references outside the episode.
 - Compare the recorded performance to the audition. Let the character react to the action, breathe and finish the thought across subtitle changes. Time the edit and captions to the actual words. Listen to exported scenes back to back without pictures or labels. If two roles sound alike, revisit casting or delivery. Use --compare to check a speech-free alternate without dropping requested speech.

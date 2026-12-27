@@ -3,6 +3,7 @@ from pathlib import Path
 import re
 import captions
 import dub
+import mouths
 import notices
 import performance
 import series
@@ -76,7 +77,7 @@ def score_gate(gaps, start, end):
 
 def cut(root, f, a):
     series.check(root,f)
-    tl = validate(f)
+    timeline = tl = validate(f)
     beat_plan = None
     gaps = []
     if (root/"beats.json").is_file():
@@ -103,7 +104,7 @@ def cut(root, f, a):
     exclude_voice = getattr(a,"wordless",False) or speech.wants_beds(f)
     if f["sound"]=="mix" and not a.mute:
         from conform import check_conform
-        check_conform(root,f,validate(f),l,skip_voice=exclude_voice)
+        check_conform(root,f,timeline,l,skip_voice=exclude_voice)
     fps = f["fps"]
     w,h=FORMATS[f["ratio"]]
     if a.hd:
@@ -155,6 +156,7 @@ def cut(root, f, a):
     must_speak=getattr(a,"require_voice",False) or compare or scripted_voice
     need(not (exclude_voice and must_speak), "wordless conflicts with required voice or comparison")
     need(sound or not must_speak,"voice needs a non-muted mix")
+    lines = []
     if sound:
         active = [t for t in f["tracks"] if not (exclude_voice and t["role"]=="voice")]
         for j,(tr,y,z,skip) in enumerate(segment(active,start,end,"at")):
@@ -177,6 +179,8 @@ def cut(root, f, a):
                 need(peak and float(peak[1])>-65,"silent or near-silent voice track")
         need(voices or not must_speak,"no voice track scheduled in this interval")
         need(voices or tracks, "mix requested without tracks in range. Supply tracks or explicitly request a silent review.")
+        if voices:
+            lines = mouths.review_lines(f,timeline,start,end)
         if compare:
             need(tracks, "comparison needs room, effects or score in this interval")
             # Split the aligned beds before ducking. The two cuts share every picture packet.
@@ -241,12 +245,18 @@ def cut(root, f, a):
             report["beats"] = dict(state=beat_plan["state"], issues=beat_plan["issues"],
                                    score_gaps=gaps, timebase="full edit seconds")
             report["warnings"].extend(beat_plan["issues"])
+        if lines:
+            report["mouths"] = lines
+            if "captioned" in report:
+                report["captioned"]["mouths"] = [dict(row) for row in lines]
         dump(d/"review.json",report)
         dump(d/"film.json",f)
         dump(d/"edit.json",tl)
         # Publish only after every file has decoded. Never replace a prior export.
         d.rename(outdir)
     result=dict(path=str(outdir/mp4.name),frames=frames,seconds=duration,warnings=report["warnings"])
+    if lines:
+        result["mouths"] = lines
     if layer:
         result["notices"]=str(outdir/"notices.ass")
     if caps:
@@ -267,6 +277,14 @@ def review(root,a):
     r=data[name] if name else data
     src=local(d,r["file"])
     need(digest(src)==r["sha256"], "export changed, review its new version")
+    line, observed = getattr(a,"line",None), getattr(a,"observed",None)
+    if line is not None or observed is not None:
+        need(line is not None and not a.field and a.at is None,
+             "use --line and --observed together, separately from --field or --at")
+        consistent = mouths.review_line(r,line,observed,a.verdict,a.note)
+        dump(d/"review.json",data)
+        need(consistent, "mouth observation conflicts with plan, recorded revise for line and picture")
+        return r
     if a.at is not None:
         at=number(a.at)
         need(at<r["seconds"],"outside result")
@@ -278,6 +296,8 @@ def review(root,a):
     if a.field:
         need(a.verdict and a.note and a.note.strip(),"verdict and evidence needed")
         need(r[a.field]!="silent","silent video")
+        if a.field == "picture" and a.verdict == "pass":
+            mouths.require_review(r)
         r[a.field]=a.verdict
         r.setdefault("notes",[]).append([now(),a.field,a.verdict,a.note])
         dump(d/"review.json",data)

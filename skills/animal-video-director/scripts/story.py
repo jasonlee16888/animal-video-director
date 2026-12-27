@@ -64,6 +64,8 @@ def inspect(f, timeline):
         used=src.get("shots")
         if not isinstance(used,list) or not used or not all(map(filled,used)) or not set(used)<={s["id"] for s in timeline}:
             issues.append("把来源映射到有效镜号 story.source.shots")
+    if "target_ratio" in st and st["target_ratio"] != f["ratio"]:
+        issues.append("成片画幅与 story.target_ratio 不符，核对原始要求")
     if "target_seconds" in st:
         target = p.number(st["target_seconds"],"target seconds")
         if abs(target-timeline[-1]["end"]) > .5/f["fps"]:
@@ -162,18 +164,22 @@ def check(root,f):
         report=assess(root,f,p.validate(f))
         if report["state"]!="pass":
             return dict(action="story-review",allow_click=False,**report)
+    import preflight
+    return preflight.gate(root,f)
 
 
 def require(root,f):
     problem=check(root,f)
     if problem:
-        raise ValueError("story-review: "+problem["state"]+" · run story before shooting or final delivery")
+        raise ValueError(problem["action"]+": "+problem["state"]+" · review before shooting or final delivery")
 
 
 def delivery(root,f,args):
-    if not requested(f) or args.preview or args.mute:
+    if args.preview or args.mute:
         return False
     require(root,f)
+    if not requested(f):
+        return False
     rules=contract(f)
     if rules["voice"]:
         p.need(not args.wordless,"story requires voice, use --compare or revise speech direction")

@@ -68,6 +68,8 @@ def check_conform(root, f, timeline, ledger, skip_voice=False):
     effects.check(root, f, timeline, ledger, managed)
     native = [t for t in managed if t["avd_conform"] == "native"]
     if native:
+        import mouths
+        mouths.check_beds(f)
         need(native == list(native_tracks(timeline, ledger, native[0]["db"])),
              "native audio is stale after a recut or take change, rerun conform --native-db")
     spoken = [t for t in managed if t.get("cue") is not None]
@@ -176,7 +178,11 @@ def conform(root, f, args):
             need(track["in"]+track["seconds"] <= lengths[key]+.025,
                  "source audio is too short for "+shot["id"])
             tracks.append(track)
-    validate(updated)
+    import mouths
+    fitted = validate(updated)
+    if mouths.enabled(updated):
+        issues = mouths.inspect(updated, fitted)[0]
+        need(not issues, "check fitted dialogue: "+" / ".join(issues))
     for rel, (src, sha) in copies.items():
         dest = local(root, rel)
         dest.parent.mkdir(parents=True, exist_ok=True)

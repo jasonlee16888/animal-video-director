@@ -148,6 +148,8 @@ def init(root, a):
     if "publicity" in sheet:
         dump(root/"publicity.json", sheet.pop("publicity"))
     sheet.update(mode=a.mode, sound=a.sound, brief=a.idea or sheet.get("brief",sheet["title"]))
+    if getattr(a,"no_subtitles",False):
+        sheet["subtitles"]=False
     if getattr(a,"story_beat",None):
         sheet["story_beat"] = a.story_beat
     if getattr(a,"speech_mode",None):
@@ -155,6 +157,12 @@ def init(root, a):
     if getattr(a,"story",False) and "story" not in sheet:
         import story
         sheet["story"]=story.scaffold()
+        if a.ratio:
+            sheet["story"]["target_ratio"]=a.ratio
+    if getattr(a,"story",False) and not pilot and not a.template:
+        import preflight
+        sheet["preflight"]=preflight.scaffold()
+        dump(root/"preflight-template.json",sheet["preflight"])
     if sheet["style"] == "A2":
         sheet["realism"] = 1
         if not pilot and not a.template:
@@ -354,6 +362,26 @@ def plan(root, f):
         if warnings:
             summary["casting_notes"] = warnings
             body.extend(["", "## 分角色试听", ""] + ["- "+note for note in warnings])
+    import mouths
+    import preflight
+    if preflight.active(root,f) or mouths.enabled(f):
+        report=preflight.assess(root,f,tl,write=True,planned=True)
+        summary["preflight"]=report["state"]
+        summary.setdefault("issues",[]).extend(report["issues"])
+        summary["preflight_notes"]=report["notes"]
+        body.extend(["", "## 开拍前复核", "", "[前三秒](opening.txt) · [只看动作](silent.txt) · "
+                     "[预演报告](preflight-check.json)", ""])
+        if "director" in f:
+            body.append("[只放开场](storyboard.html#opening) · [按时间走一遍](storyboard.html#rehearsal)")
+        if report["exchanges"]:
+            body.extend(["", "## 搭档的动作和回应", ""])
+            for scene in report["exchanges"]:
+                body.append(f'### {scene["start"]:g}–{scene["end"]:g} 秒 · {scene["situation"]}')
+                for actor,role in zip(scene["actors"], ("action","reply")):
+                    beat = scene[role]
+                    body.append(f'- {beat["start"]:g} 秒 · {beat["shot"]} · {actor} · {beat["text"]}')
+                body.extend(["- 声音 · "+scene["sound"], ""])
+        body.extend("- "+item for item in report["issues"]+report["notes"])
     write(root/"board.md","\n".join(body))
     return summary
 

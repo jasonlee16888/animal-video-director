@@ -211,6 +211,14 @@ python3 scripts/avd.py adapt ../otter-demo --target json
 
 Open storyboard.html and expand either shot. For another writer or tool, keep director.json. The four export targets are generic, flow, json and i2v. Use --max-chars to reject overlong prompts before handoff. A2 image-to-video requires an inspected start frame. The export command never calls a video provider. Existing shoots retain their original prompts.
 
+### Play the first three seconds
+
+One dog drags the picnic blanket into the shade. Hold the frame long enough to see the other dog still sitting on the grass. Would you keep watching with the captions off?
+
+For new stories created with `--idea` and `--story`, [rehearse the opening and check the story](../skills/animal-video-director/references/preflight.md) before shooting. The offline board switches between still references and timed text. Optional [paired scenes](../skills/animal-video-director/references/duo.md) let you replay one action and its response. Keep pet thoughts as captions and animal sounds as effects. Only the human line needs a recording in this example.
+
+For [spoken dialogue](../skills/animal-video-director/references/mouths.md), choose off-camera staging, a verified in-camera performance or a separate lip-sync process. Inspect each line in the actual export. The checklist tracks observations and blocks incomplete picture approval. It does not animate mouths or judge lip movements.
+
 <a id="start"></a>
 
 ## Start a story

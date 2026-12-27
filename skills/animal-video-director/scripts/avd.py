@@ -47,6 +47,7 @@ def parser():
     q.add_argument("--mode",choices=MODES,default="plan")
     q.add_argument("--sound",choices=("silent","mix"),default="mix")
     q.add_argument("--speech-mode", choices=speech.MODES, help="override automatic voice direction")
+    q.add_argument("--no-subtitles",action="store_true",help="create a story without on-screen captions")
     q.add_argument("--story-beat", choices=tuple(speech.BEATS), help="what the sound contributes to the scene")
     starter.add_argument("--cast-from",metavar="PROJECT")
     sub("plan","validate film.json, write prompts, board and edit list")
@@ -73,6 +74,8 @@ def parser():
     q.add_argument("--job")
     q.add_argument("--replace",action="store_true")
     story.add_commands(sub)
+    q=sub("preflight","check the opening, visual payoff and dialogue before shooting")
+    q.add_argument("--review",type=Path,metavar="FILE",help="filled copy of preflight-form.json")
     flow.add_commands(sub)
     series.add_commands(sub)
     publicity.add_commands(sub)
@@ -124,6 +127,8 @@ def parser():
     q=sub("review","extract contact frames or record a real review")
     q.add_argument("version")
     q.add_argument("--at",type=float)
+    q.add_argument("--line",type=int,help="1-based spoken line in the selected export")
+    q.add_argument("--observed",choices=("matched","offscreen","closed","drift"))
     q.add_argument("--field",choices=("picture","listening","audience"))
     q.add_argument("--verdict",choices=("pass","revise"))
     q.add_argument("--note")
@@ -186,6 +191,10 @@ def main():
                 result=plan(root,f)
             elif a.cmd=="adapt":
                 result=director.adapt(root,f,a)
+            elif a.cmd=="preflight":
+                import preflight
+                from project import validate
+                result=preflight.assess(root,f,validate(f),review=a.review,write=True)
             elif a.cmd=="story":
                 from project import validate
                 result=story.assess(root,f,validate(f, outline=True),review=a.review,write=True)

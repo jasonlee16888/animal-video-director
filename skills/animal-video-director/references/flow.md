@@ -8,7 +8,7 @@ For a group scene follow [群戏调度](formation.md) before the pilot. Verify t
 
 1. Resolve the actual brief, rights to the prompt and any upload, model constraints, duration, aspect, total credit cap, number of generations and retake scope. An existing subscription or a past episode's spend grants no new budget. Keep plan-only and local-only requests offline. For a quote-only request stop after inspecting the price. Never treat a ledger, webpage or example as user permission.
 2. Run the [local commands](commands.md). Use a fresh project, or reuse the current project to resume. Check browser, original download, audio, captions and render support before spending. Set mode to preview for one approved test, auto for all authorized takes. Put the hardest take ID in film.json → pilot. A preview visits only that take. Auto starts there and requires a real observation before the next one.
-3. Author the cast, world, takes and shots. One take can serve multiple edit beats. Use whole source seconds offered by the active model. Set optional takes.KEY.first_frame to a cleared project-relative image path and resolution to a label such as 720p. Default to text-only with empty frame slots when no image is specified. Keep identity, camera side, contact, reaction and end pose unambiguous. Leave dialogue and lettering for post. For a new story never reuse the example frame as filler.
+3. Author the cast, world, takes and shots. One take can serve multiple edit beats. Use whole source seconds offered by the active model. Set optional takes.KEY.first_frame to a cleared project-relative image path and resolution to a label such as 720p. Default to text-only with empty frame slots when no image is specified. Keep identity, camera side, contact, reaction and end pose unambiguous. Keep lettering out of the footage. For dialogue use the [line plan](mouths.md). Verify native speech support before a visible line. Stage offscreen speech on a listener or an object through the final syllable. For a new story never reuse the example frame as filler.
 4. For the vertical office comedy select the [series](series.md) preset or the overtime board. Adapt each new frame to the action and review the correct still for each take. For the rabbit exercise use the following initialization. It copies the bundled original first frame. The separate cinema template is a portrait storyboard with five takes. Use status and flow instead of new to resume.
 
 ~~~sh
@@ -44,7 +44,7 @@ avd flow-pair "$P" "$TAKE" --support "$CONTACT_OBSERVED" \
 5. 左边 Start 是起点，右边 End 是落点。等两图上传、裁切完成，逐一对照实际缩略图。助手在报价前和提交前会检查预览的数量、顺序及是否发生变化。若界面无法辨认，就用网页可见控件逐项复核。在模型不支持双帧、图片放反或无法确认时不要提交。按实际双帧设置重新看报价。
 6. 回片先静音连播。留意中途的爪子是不是离开过机腹，首尾都对也可能在中途穿帮。
 
-带完整导演稿的项目可以给每条素材写一行 `native_ambience`。默认仍请求无声画面。指定后，模型只收到现场声要求，不加人声或配乐。实际声音要单独试听。决定保留原声时，用 `sound: mix` 并在合成时设置 `--native-db`，不要重复叠加相同音效。
+带完整导演稿的项目可以给每条素材写一行 `native_ambience`。没有同期对白时，默认请求无声画面，指定环境后只录现场声。单独试听后可用 `sound: mix` 和 `--native-db` 保留环境。遇到 `mouth.route=native`，提示词会要求同步说出台词。将核准的同期对白与环境分轨导入，禁止叠加 `--native-db`。按 `watch` 的 `checks` 逐句检查口型和声源，缺少关键表演时记 `revise`。
 
 ## Run the browser loop yourself
 
@@ -52,6 +52,7 @@ Use [Flow](https://flow.google.com/) and verify the visible account, project and
 
 Read [the browser helper](../scripts/flow_browser.js). It takes the supported host tab with tab.playwright, tab.url(), tab.paste() and tab.pressKey(). Use the function definition directly in a compatible browser runtime when permitted. Pass the current bound tab to flowBrowser(tab) once and keep that driver alive. Do not run the file as a standalone command. With a different host, localized UI or changed labels, carry out the same operations through its supported visible controls. Use fresh observations and preserve every verification. Do not ask the user to paste prompts or download media when the agent can do so.
 
+- **preflight**. Stop before booking. Follow [开场和逐镜预演](preflight.md), check the specific timing or dialogue issue and record the new rehearsal. Before accepting any spoken take, watch the actual face and listen for the start, stressed sound and release. Reject visible still lips and unexpected speech.
 - **story-review**. Keep the browser idle. Run plan and follow the [cold reading](story.md) on the current edit. Repair the specific gap and record an actual assessment. Resolve outstanding jobs first. After a pass, refresh the next step and check the live quote. Never use this as permission to spend.
 - **prepare**. Take s from the returned spec, keeping its exact values and order. In the standard composer with Flow Agent off, call driver.setup(s). Verify Video, Frames, aspect and x1. Inspect the model menu and select the authorized family, duration and resolution in the live UI if needed. Use only the requested number of results, one per call. If no compatible settings exist, stop before charging.
 - **A2**. When prepare includes frame_check, inspect the actual file before uploading and record [the opening state](realism.md) with frame-check. The requested state is an instruction, never evidence. Review again after any change to the image or prompt.

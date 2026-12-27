@@ -134,7 +134,7 @@ def labeled(fields):
     return "\n".join(f"{label} · {text}" for label, text in fields.items())
 
 
-def header(f, key, seconds, source_start=True):
+def header(f, key, seconds, source_start=True, dialogue=()):
     d = f["director"]
     rows = [f'{key} · {f["style"]} · {f["ratio"]} · {seconds:g}s · 1 take',
             art(f), f["world"], series.lines(f, key), d["camera"], d["color"], d["continuity"]]
@@ -161,17 +161,28 @@ def header(f, key, seconds, source_start=True):
         rows.append("整条素材的群体走位，单独取景时按本段动作执行。\n" +
                     formation.prompt(f["takes"][key]["formation"]))
     sound = frame_pair.ambience(f["takes"][key])
-    audio = ("只录现场环境声，" + sound.rstrip("。") + "。不加对白、旁白或配乐。"
-             if sound else "请输出无声画面。")
+    if any(route == "native" for _, _, route, *_ in dialogue):
+        audio = "按下列同期对白录音，保留发音与唇形同步，不加旁白或配乐。"
+        if sound:
+            audio += "现场环境声为"+sound.rstrip("。")+"。"
+    else:
+        audio = ("只录现场环境声，" + sound.rstrip("。") + "。不加对白、旁白或配乐。"
+                 if sound else "请输出无声画面。")
     rows.append("一个连续镜头，按秒推进，不切镜。画内无字、无标志。" + audio)
+    for start, end, route, actor, text, evidence in dialogue:
+        delivery = "同期对白，逐字说出" if route == "native" else "只演口型，按台词发音动作表演，后期另配声音"
+        rows.append(f"{span(start, end)} · {actor} · {delivery}“{text}”。"
+                    f"嘴部全程可见，唇形、下颌随音节变化，尾音收住。{evidence}")
     return "\n".join(rows)
 
 
 def take_prompt(f, key):
     take = f["takes"][key]
-    rows = [header(f, key, take["seconds"])]
+    import mouths
+    rows = [header(f, key, take["seconds"], dialogue=mouths.directions(f, key))]
     if take.get("opening"):
         rows.append("素材起始 · "+take["opening"])
+    rows.extend(mouths.framing(f,key))
     rows.append(take["prompt"])
     for s in source(f, key):
         rows.extend(["素材 "+span(*s["src"]), labeled(segment(s, s["src"][0]))])
@@ -202,10 +213,20 @@ def shot(f, s):
     key, d = s["take"], s["direction"]
     fields = {"角色与固定特征": series.lines(f, key), **segment(s)}
     fields["现场"] = f["world"]+" "+fields["现场"]
-    motion = header(f, key, b-a, a == 0)+"\n"+labeled(segment(s))+"\n"
+    import mouths
+    timeline = validate(f, outline=True) if mouths.enabled(f) else []
+    audited = mouths.inspect(f, timeline)[1] if timeline else []
+    events = mouths.directions(f, key, s["id"], (timeline, audited))
+    framing = mouths.framing(f, key, s["id"], (timeline, audited))
+    motion = "\n".join([header(f, key, b-a, a == 0, events), *framing, labeled(segment(s))])+"\n"
     lines = [" ".join(x for x in (span(c["start"],c["end"]), c.get("speaker"), c["text"],
                                  c.get("direction")) if x) for c in f["captions"]
              if c["start"] < s["end"] and c["end"] > s["start"]]
+    for row in audited:
+        if row["kind"] == "dialogue" and s["id"] in row["shots"]:
+            note = {"native":"原声提取后逐字验收", "offscreen":"全句检查说话者嘴部是否在画外",
+                    "sync":"需另用 "+row.get("tool", "")+" 对口型并验收"}.get(row["route"], "待定口型方案")
+            lines.append(f'第 {row["line"]} 句 · {note} · {row["evidence"]}')
     info = {k:s[k] for k in ("id","start","end","src","take","before","action","after","check")}
     take = f["takes"][key]
     if "planned_src" in s:
@@ -279,7 +300,8 @@ def output(root, f, tl, proposals=()):
         text.extend(["## 素材 "+k, prompt])
     dump(root/"director.json", board)
     write(root/"director.md", "\n\n".join(t.replace("\n", "  \n").rstrip() for t in text if t)+"\n")
-    write(root/"storyboard.html", storyboard.render(dict(board, shots=cards)))
+    import preflight
+    write(root/"storyboard.html", storyboard.render(dict(board, shots=cards, rehearsal=preflight.player(f,tl))))
     return {"fields":12, "beats":sum(len(s["direction"]["beats"]) for s in tl), "illustrated":sum(bool(c["image"]) for c in cards)}
 
 
@@ -287,7 +309,13 @@ def adapt(root, f, args):
     """Offline handoff. A character limit is explicit and applies to each submitted text."""
     need("director" in f, "add a director draft in a separate project before adapting legacy footage")
     series.check(root,f)
-    board = book(f, validate(f))
+    import mouths
+    import preflight
+    timeline = validate(f)
+    if mouths.enabled(f) or preflight.active(root,f):
+        issues = mouths.inspect(f,timeline)[0]
+        need(not issues, "check dialogue before handoff: "+" / ".join(issues))
+    board = book(f, timeline)
     target = args.target
     items = []
     for key, full in board["takes"].items():
