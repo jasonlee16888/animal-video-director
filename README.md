@@ -6,7 +6,7 @@
 
 拍下自家宠物的小习惯，让动物重演熟悉的故事和网络热梗，或从头创造一个世界。
 
-[安装试拍](#start)　·　[找选题](#ideas)　·　[12 种画风](#films)　·　[16 秒短片](#twoshots)　·　[配音与字幕](#casting)　·　[下载样片](docs/Downloads.md)　·　[English](docs/English.md)
+[安装试拍](#start)　·　[看分镜](#director)　·　[找选题](#ideas)　·　[12 种画风](#films)　·　[16 秒短片](#twoshots)　·　[配音与字幕](#casting)　·　[下载样片](docs/Downloads.md)　·　[English](docs/English.md)
 
 </div>
 
@@ -107,6 +107,38 @@
 </details>
 
 [手动安装](docs/Local.md#install)　·　[在本机重做样片](docs/Local.md#render)　·　[已有视频，只换配音或字幕](docs/Guide.md#voice)
+
+<a id="director"></a>
+
+## 海獭什么时候把脸挡起来，差半秒就少了个笑点
+
+摄影师说好只拍一张。第一声快门响了，海獭还乖乖躺着。紧跟着又响了一声。
+
+| 第一镜，先看它的爪子 | 第二镜，等它忍不住偷看 |
+| --- | --- |
+| ![海獭仰躺，两只前爪搭在海带上](skills/animal-video-director/examples/looks/A2.jpg) | ![海獭藏在水面下，只剩头顶和小圆耳](skills/animal-video-director/examples/looks/A2-next.jpg) |
+| 2.1 秒眨眼。到 2.6 秒，两只爪把海带捏出两道凹痕。它这才把海带拽过鼻尖，盖住眼睛。 | 水面上只剩两只耳朵。等它探出眼睛，露出鼻尖，盯住镜头，摄影师又按了一下。 |
+
+这是用《别拍了》的两张首帧重新排的戏。[原片](#twoshots)和这份新稿的快门节奏、台词略有不同。
+
+[下载可展开的图文分镜](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/otter-board.html) · [直接读两镜的完整提示词](docs/Otter.md) · [给其他模型的写作说明](skills/animal-video-director/references/director.md)
+
+<details>
+<summary><b>换成自己的故事，复制这几行就行</b></summary>
+
+~~~text
+我家狗每次听见遛狗就跑到门口。今天它叼来的却是主人落灰的跑鞋。
+拍一条 45 秒的横屏短片。先写剧本，给我看每个分镜的图和完整提示词。
+狗是什么样，屋里光从哪来，听见哪一个字才动，跑鞋有多重，都要拍得出来。
+每镜单独写首帧和动作，标清起止时间、现场声和验收点。没配图的镜头留空。
+先给我看分镜，暂不生成视频。
+~~~
+
+每个新故事先定角色、场景、摄影、色彩和声音。每镜展开 12 项细节，写完会检查动作有没有断档、后面的镜头有没有用“同上”敷衍过去。几个分镜如果取自同一条素材，交给 Flow 时会按素材的时间顺序合起来。
+
+写稿的助手可以换。只接收文字的工具可以复制完整稿，支持结构化输入的工具可以读 JSON。图生视频另配首帧。外部工具有长度限制时可以先检查，超限会标明哪条需要重排。导出文件不会自动调用第三方服务。
+
+</details>
 
 <a id="films"></a>
 

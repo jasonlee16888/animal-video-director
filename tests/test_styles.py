@@ -17,6 +17,30 @@ STUDIES = PORTRAIT | WIDE
 SIZES = {"9:16": (720, 1280), "16:9": (1280, 720)}
 
 
+def direct_observatory(film):
+    film["director"].update(
+        camera="全片从小动物肩膀的高度观察，让近处摇柄和穹顶处在同一条斜线上。",
+        color="室内的旧黄铜和银灰鳞甲保留本色，夜空从深蓝过渡到淡紫。",
+        continuity="犰狳一直面朝右，左前爪压住摇柄，屋顶两扇窗板沿原来的轨道滑开。",
+        sound="后期用低沉的齿轮摩擦声引出窗外风声，最后留半秒安静看星星。")
+    film["shots"][0]["direction"] = dict(
+        purpose="让观众从狭窄的屋顶缝隙看见犰狳辛苦等候的第一颗星。",
+        setting="山顶天文台的圆形穹顶下，旧木平台上架着低矮的手摇绞盘。",
+        lens="用三十五毫米等效镜头从犰狳左侧略微仰拍，近爪和远窗都清晰。",
+        composition="银灰的背甲占左下角，摇柄在正中，穹顶的接缝落在右上方。",
+        light="一盏罩着铜网的工作灯从左下方照亮前爪，在摇柄背面留下窄影。",
+        color="甲片灰白略泛青，绞盘是磨旧的暗金色，窗板压成深蓝灰。",
+        expression="犰狳起初眯着眼使劲，摇柄松动时先竖起耳朵再仰起鼻尖。",
+        camera="机位留在木台边，等窗板开始滑动才轻轻抬起镜头跟随视线。",
+        physics="绳索绷紧后窗板才滑动，摇柄停住时绳上的铜环继续摆两下。",
+        continuity="保持摇柄顺时针转动，右爪支在平台边，尾巴贴着木板维持平衡。",
+        avoid="别让前爪穿过金属摇柄，窗板不能在齿轮转动之前自行开启。",
+        sound="第一个棘轮声贴住爪尖发力的瞬间，窗缝拉宽后再让夜风声进来。",
+        beats=[[0, 2, "犰狳先把后脚抵住木板缝，再用左前爪勾紧黄铜摇柄。"],
+               [2, 6, "它顺时针推过一圈，绳索拉直，两片窗板沿弧形轨道分开。"],
+               [6, 8, "摇柄停在原点，犰狳抬头看见两片窗板之间亮着一颗星。"]])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cli", type=Path, default=ROOT/"skills/animal-video-director/scripts/avd.py")
@@ -51,6 +75,17 @@ def main():
         assert spec["take"] == key and spec["first"] == first, spec
         assert spec["seconds"] == 8 and spec["ratio"] == ratio and spec["outputs"] == 1, spec
         assert spec["prompt"] == " ".join(prompt.split()), code
+        if "director" in film:
+            shot = read(project/"director.json")["shots"][0]
+            assert len(shot["fields"]) == 12, (code, ratio)
+            beats = film["shots"][0]["direction"]["beats"]
+            for text in (shot["motion"], prompt, spec["prompt"]):
+                pos = 0
+                for start, end, action in beats:
+                    stop = text.index(action, pos)
+                    span = rf"(?<!\d){start}(?:\.0+)?\s*(?:秒|s)?\s*[-–~至]\s*{end}(?:\.0+)?(?!\d)"
+                    assert re.search(span, text[pos:stop]), (code, ratio, start, end)
+                    pos = stop + len(action)
         status = call("status", project)
         assert status["budget"] == status["occupied"] == status["generations"] == 0, status
         return prompt
@@ -119,10 +154,12 @@ def main():
             assert result["style"] == film["style"] == code and film["brief"] == idea, code
             assert not any(film[k] for k in ("cast", "world", "takes", "shots", "captions", "tracks")), code
             assert not any((project/"assets").iterdir()), code
+            assert film["director"]["version"] == 1, code
             film.update(world="A hilltop observatory.", cast={"Z": "A silver armadillo."},
                         takes={"T": dict(seconds=8, cast=["Z"], prompt="Turn the brass crank.")},
                         shots=[dict(id="S", take="T", src=[0, 8], before="closed skylight",
                                     action="turn crank", after="open skylight", check="visible stars")])
+            direct_observatory(film)
             (project/"film.json").write_text(json.dumps(film, ensure_ascii=False), encoding="utf-8")
             prompt = preview(project, code, "T", None, ratio)
             assert all(s in prompt for s in (film["world"], film["cast"]["Z"], film["takes"]["T"]["prompt"])), code

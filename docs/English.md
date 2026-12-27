@@ -8,7 +8,7 @@
 
 Start with your pet’s oddest habit, a familiar tale, a moment in history or an idea of your own. The director develops the scene, checks whether the story makes sense and cuts the film with sound and timed captions.
 
-[Twelve styles](#portraits)　·　[Start a story](#start)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
+[Twelve styles](#portraits)　·　[Start a story](#start)　·　[Shot book](#director)　·　[Captions](#words)　·　[Render locally](#render)　·　[Production notes](#notes)
 
 </div>
 
@@ -170,6 +170,26 @@ The fox needs a customer. The rabbit wants to see a boat. Put a crate under the 
 | ![Boat](../media/seat-peek.jpg) | ![Jump](../media/seat-jump.jpg) | ![Ears](../media/seat-ears.jpg) | ![Tilt](../media/seat-lean.jpg) |
 
 When casting a new story, take away the animal's most distinctive feature. If the scene stops working, you probably have the right animal. A hamster can hoard until its cheeks get stuck. A penguin can turn a traffic jam into a belly slide.
+
+<a id="director"></a>
+
+## The second shutter click
+
+The otter agreed to one picture. On the first click it blinks. On the second, its paws pinch two folds into the kelp. The wet blade catches on the chest fur before it slips over the nose. Hold for the last drop to fall from the whiskers.
+
+[Read the new two-shot draft](Otter.md) · [Download the offline storyboard](https://raw.githubusercontent.com/jasonlee16888/animal-video-director/main/docs/otter-board.html) · [Inspect the source JSON](../skills/animal-video-director/references/director.json)
+
+Every new idea starts with fixed cast, world, camera, color, continuity and sound notes. For each shot, the writing model supplies the initial pose, action, final state, purpose, audio and a visible acceptance test. Describe cast, set, lens, composition, light, palette, timed action, subtle response, camera movement, physical interaction, continuity and exclusions. Reintroduce all details on every shot. Keep the ending out of the still. A single continuous take may serve several cuts.
+
+From the installed directory, use a fresh destination to try the example offline.
+
+~~~sh
+python3 scripts/avd.py new ../otter-demo --template director
+python3 scripts/avd.py plan ../otter-demo
+python3 scripts/avd.py adapt ../otter-demo --target json
+~~~
+
+Open storyboard.html and expand either shot. For another writer or tool, keep director.json. The four export targets are generic, flow, json and i2v. Use --max-chars to reject overlong prompts before handoff. A2 image-to-video requires an inspected start frame. The export command never calls a video provider. Existing shoots retain their original prompts.
 
 <a id="start"></a>
 

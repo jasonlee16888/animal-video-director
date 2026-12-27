@@ -54,6 +54,9 @@ def main():
         assert "secret" not in (sequel/"cast/episode.md").read_text(encoding="utf-8")
         assert (sequel/ref).read_bytes() == (prev/ref).read_bytes()
         assert not list((sequel/"assets").iterdir())
+        # Exercise cast and voice inheritance in a pre-director sequel.
+        del f["director"]
+        (sequel/"direction-template.json").unlink()
         f["world"] = "Snow at dawn."
         f["takes"] = {"A":dict(seconds=8,cast=["GREY"],prompt="Sneeze."),
                       "B":dict(seconds=8,cast=["WHITE"],prompt="Wake up.")}

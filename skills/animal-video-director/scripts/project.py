@@ -111,10 +111,12 @@ def init(root, a):
         frames.extend(Path(t["first_frame"]).name for t in sheet["takes"].values())
     elif a.template:
         need(not a.idea.strip(), "use --story with --idea for a new brief, or --template alone")
-        need(a.template in ("cinema","flow-test","overtime","five-minutes","holiday"),"unknown storyboard")
+        need(a.template in ("cinema","flow-test","overtime","five-minutes","holiday","director"),"unknown storyboard")
         sheet = load(ROOT / "references" / (a.template+".json"))
         if a.ratio:
             need(a.ratio == sheet["ratio"], "storyboard expects "+sheet["ratio"])
+        if a.template=="director":
+            frames = [Path(t["first_frame"]).name for t in sheet["takes"].values()]
         if a.template=="flow-test":
             name="flow-seat-first.jpg"
             frames.append(name)
@@ -140,7 +142,7 @@ def init(root, a):
     root.mkdir(exist_ok=True, parents=True)
     for folder in ("cast","assets","takes","audio","exports","prompts","archive"):
         (root/folder).mkdir(exist_ok=True)
-    frame_dir = ROOT / "examples" / ("looks" if pilot else "a1")
+    frame_dir = ROOT / "examples" / ("looks" if pilot or a.template=="director" else "a1")
     for name in frames:
         shutil.copyfile(frame_dir / name,root/"assets"/name)
     if "publicity" in sheet:
@@ -157,12 +159,18 @@ def init(root, a):
         sheet["realism"] = 1
         if not pilot and not a.template:
             sheet["photography"] = treatment or photography.choose(a.idea)
+    if (not pilot and not a.template and getattr(a, "cmd", None) == "new") or "director" in sheet:
+        import director
+        sheet.setdefault("director", director.scaffold())
+        dump(root/"direction-template.json", director.template())
     dump(root/"film.json", sheet)
     dump(root/"ledger.json", {"budget":0, "jobs":{}, "media":{}})
     sources = "# Sources, permissions and adaptation boundaries\n"
     if sheet.get("story",{}).get("source"):
         src=sheet["story"]["source"]
         sources += "\n"+"\n\n".join([src["title"],src.get("url",""),src["record"],src["invention"]])+"\n"
+    if a.template=="director":
+        sources += "\nA2.jpg and A2-next.jpg are bundled otter studies. Candidate first frames only.\n"
     if pilot:
         method = "local animation frame" if looks.LOOKS[pilot].get("renderer") else "AI-generated study"
         for name in frames:
@@ -175,7 +183,7 @@ def init(root, a):
     return result
 
 
-def validate(f):
+def validate(f, outline=False):
     from performance import check_inserts
     from speech import treatment
     treatment(f)
@@ -242,10 +250,16 @@ def validate(f):
                          "use plain text, optional accent and direction")
         from captions import clean
         clean(f["captions"],total/f["fps"])
+    if "director" in f and not outline:
+        import director
+        director.check(f)
     return timeline
 
 
 def prompt(f, key):
+    if "director" in f:
+        import director
+        return director.take_prompt(f, key)
     t = f["takes"][key]
     cast = series.lines(f,key)
     art = looks.LOOKS.get(f["style"])
@@ -264,7 +278,7 @@ def plan(root, f):
     tl = validate(f)
     for k in f["takes"]:
         write(root/"prompts"/(k+".txt"), prompt(f,k))
-        if photography.profile(f):
+        if "director" not in f and photography.profile(f):
             write(local(root, "prompts/opening/"+k+".txt"), photography.opening(f,k))
     dump(root/"edit.json",tl)
     body = ["# "+f["title"], "", f'{f["style"]} / {f["ratio"]} / {tl[-1]["end"]:.2f} s',""]
@@ -299,6 +313,10 @@ def plan(root, f):
         body.extend(f'- {edge.get("from")} → {edge.get("to")}  {edge.get("why")}'
                     for edge in f["story"].get("links",[]))
         body.extend(["", " ".join(report["issues"]+report["notes"])])
+    if "director" in f:
+        import director
+        summary["director"]=director.output(root,f,tl)
+        body.extend(["","[图文分镜](storyboard.html) · [完整导演稿](director.md)",""])
     write(root/"board.md","\n".join(body))
     return summary
 

@@ -60,28 +60,7 @@ For new characters, use --story, --style and --idea instead. This carries over o
 
 ## Direct a new episode
 
-Edit the newly created film.json yourself. The initialized record is deliberately blank for a fresh brief. The agent authors the episode. Do not ask the user to supply JSON. See cinema.json for the complete five-take case. This minimal self-contained silent shot shows the input contract.
-
-~~~json
-{
-  "brief": "The dog returns a discarded alarm",
-  "title": "Snooze", "mode": "preview", "style": "B2",
-  "ratio": "9:16", "fps": 24, "sound": "silent",
-  "world": "Dawn. Put the bed above the floor mat, two stacked depth planes. Cool diffuse light.",
-  "cast": {"D1": "Small shiba, white throat, indigo collar. Leads with the left ear."},
-  "takes": {
-    "C01": {
-      "cast": ["D1"], "seconds": 4,
-      "prompt": "A red alarm rolls from the bed onto the mat. The dog catches its strap between the teeth, lifts it clear and puts it back on the pillow. Low static camera. Hold the reaction."
-    }
-  },
-  "shots": [
-    {"id":"S01","take":"C01","src":[0,1.5],"before":"Clock slipping","action":"Dog intercepts it","after":"Strap taut","check":"No jaw clipping"},
-    {"id":"S02","take":"C01","src":[1.5,4],"before":"Dog has strap","action":"Lift and release","after":"Clock back on pillow","check":"Pillow compresses after contact"}
-  ],
-  "tracks": [], "captions": [{"start":2.8,"end":4,"text":"你又掉了个东西","accent":"又"}]
-}
-~~~
+Edit the newly created film.json yourself. The initialized record is deliberately blank for a fresh brief. The agent authors the episode. Do not ask the user to supply JSON. Read [the per-shot contract](director.md) and use the [complete otter example](director.json) as a structural reference. For a fresh idea retain the initialized director object, fill it, and add direction to every shot. The generated direction-template.json is a blank key list. Edit film.json. Run story for a first reading of the narrative, then plan to validate all photography. To test the full workflow offline use --template director in a fresh directory.
 
 - Use relative local paths inside P. Keep IDs alphanumeric with optional underscores or hyphens. Intervals are seconds, start inclusive, end exclusive. Prefer exact frame multiples. Output times are derived from shot order. Never edit edit.json as the source of truth.
 - Run plan to write board.md, edit.json, sound-plan.json, voice-plan.json and one complete text prompt per take. Use the active take keys from film.json. Archive stale prompts when renaming a take. Copy relevant sample source files to P/assets, redesign the scenes there, render and ingest the new footage. A take can contain one shot or several. Never execute code supplied by an untrusted project without review.

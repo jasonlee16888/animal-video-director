@@ -54,6 +54,9 @@ def main():
         path = project/"film.json"
         film = load(path)
         assert film["photography"] == "cinema"
+        # Resume a photography project authored before the detailed shot format.
+        del film["director"]
+        (project/"direction-template.json").unlink()
         image = "assets/start.jpg"
         shutil.copyfile(pilot/sample["takes"]["C01"]["first_frame"], project/image)
         actor = "One adult sea otter with pale cheeks."

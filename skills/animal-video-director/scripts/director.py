@@ -1,0 +1,282 @@
+"""Compile independent shot instructions and continuous source prompts. No network or model SDK."""
+import base64
+import re
+
+import looks
+import photography
+import realism
+import series
+import storyboard
+from project import dump, local, need, number, validate, write
+
+GLOBAL = {"camera": "摄影基调", "color": "全片色彩", "continuity": "连续性", "sound": "声音设计"}
+DETAIL = {"purpose": "戏剧目的", "setting": "现场", "lens": "景别与机位", "composition": "构图",
+          "light": "光源", "color": "色彩与质感", "expression": "细微反应", "camera": "运镜",
+          "physics": "受力与环境反馈", "continuity": "衔接", "avoid": "禁止项", "sound": "声音"}
+LOCAL_STYLE = {"A1": "电影三维，表演有重心，材质受现场光影响。",
+               "B2": "彩色手绘，线条与局部色块随动作逐格变化。",
+               "B4": "像素剧场，轮廓清楚，整像素位移，动作逐帧造型。"}
+TARGETS = ("generic", "flow", "json", "i2v")
+FILLER = re.compile(r"(?:^同上|同上[。 ，,]|同上$)|如前所述|承接上文|参考上镜|待填|待定|待补|占位符|上个镜头一样|"
+                    r"\b(?:tbd|todo|placeholder|lorem ipsum|same as (?:above|before|previous))\b", re.I)
+EMPTY_STYLE = re.compile(r"电影感|超高清|高级感|画质|质感拉满|大片感|史诗感|真实感|精美|震撼|"
+                         r"\b(?:[48]k|cinematic|masterpiece|epic|ultra|hd|beautiful)\b", re.I)
+
+
+def scaffold():
+    return dict(version=1, **dict.fromkeys(GLOBAL, ""))
+
+
+def template():
+    return dict(director=scaffold(), direction={**dict.fromkeys(DETAIL, ""), "beats": [[0, None, ""], [None, None, ""]]})
+
+
+def detail(text, path, minimum=10):
+    need(isinstance(text, str) and not FILLER.search(text), path+" · replace placeholder with a concrete detail")
+    compact = re.sub(r"[\W_]", "", EMPTY_STYLE.sub("", text).casefold())
+    need(len(compact) >= minimum and len(set(compact)) >= min(5, minimum),
+         path+" · specify visible or audible detail, not labels")
+    return compact
+
+
+def check(f):
+    d = f["director"]
+    need(isinstance(d, dict) and type(d.get("version")) is int and d["version"] == 1, "expected director version 1")
+    detail(f["world"], "world")
+    for actor, look in f["cast"].items():
+        detail(look, "cast."+actor, 6)
+    seen = set()
+    for name in GLOBAL:
+        token = detail(d.get(name), "director."+name)
+        need(token not in seen, "duplicate director."+name)
+        seen.add(token)
+    seen_actions = {}
+    for s in f["shots"]:
+        path = s["id"]+".direction"
+        row = s.get("direction")
+        need(isinstance(row, dict), path+" · fill direction-template.json fields in film.json")
+        seen = set()
+        for name in DETAIL:
+            token = detail(row.get(name), path+"."+name)
+            need(token not in seen, path+"."+name+" · repeated field")
+            seen.add(token)
+        for name in ("before", "action", "after", "check"):
+            detail(s[name], s["id"]+"."+name, 4)
+        beats = row.get("beats")
+        a, b = s["src"]
+        need(isinstance(beats, list) and len(beats) >= (2 if b-a >= 1 else 1),
+             path+".beats · show the change and its consequence")
+        last, texts = 0, []
+        for i, beat in enumerate(beats):
+            label = f"{path}.beats[{i}]"
+            need(isinstance(beat, list) and len(beat) == 3, label+" · [start,end,visible change]")
+            start, end = number(beat[0], label), number(beat[1], label)
+            need(abs(start-last) < 1e-6 and end > start, label+" · gap, overlap or reversed interval")
+            token = detail(beat[2], label, 8)
+            need(token not in texts, label+" · repeated action")
+            texts.append(token)
+            last = end
+        need(abs(last-(b-a)) < 1e-6, path+f".beats · cover 0 to {b-a:g}s of the shot")
+        identity = (s["take"], a, b)
+        need(seen_actions.setdefault(tuple(texts), identity) == identity, path+".beats · duplicate shot choreography")
+    for key, take in f["takes"].items():
+        parts = source(f, key)
+        need(parts, key+" · missing shot direction")
+        if parts[0]["src"][0] > 0 or "opening" in take:
+            detail(take.get("opening"), key+".opening (start of source)")
+        need(not FILLER.search(take["prompt"]), key+".prompt · replace placeholder with a continuous action")
+
+
+def source(f, key):
+    """Editorial reuse never creates an extra generation. Reject incompatible overlaps."""
+    parts = []
+    for s in sorted((s for s in f["shots"] if s["take"] == key), key=lambda x: x["src"][0]):
+        if parts and s["src"][0] < parts[-1]["src"][1]:
+            prev = parts[-1]
+            need(s["src"] == prev["src"] and segment(s) == segment(prev),
+                 f'{key} · conflicting source windows {prev["id"]} / {s["id"]}')
+            continue
+        parts.append(s)
+    return parts
+
+
+def span(a, b):
+    def seconds(t):
+        return f"{t:.6f}".rstrip("0").rstrip(".")
+    return f"{seconds(a)}–{seconds(b)}s"
+
+
+def segment(s, offset=0):
+    d = s["direction"]
+    moves = " ".join(span(a+offset, b+offset)+" "+text for a,b,text in d["beats"])
+    states = " ".join(label+" "+s[k].strip().rstrip("。.")+"。" for k,label in
+                      (("before","起始"),("action","动作"),("after","落点")))
+    return {"现场": d["setting"], "景别与机位": d["lens"], "构图": d["composition"],
+            "光源": d["light"], "色彩与质感": d["color"],
+            "动作节拍": moves, "细微反应": d["expression"], "运镜": d["camera"],
+            "受力与环境反馈": d["physics"],
+            "衔接": states+" "+d["continuity"],
+            "禁止项": d["avoid"]}
+
+
+def art(f):
+    style = f["style"]
+    if photography.profile(f):
+        return looks.LOOKS[style]["look"]+" "+photography.profile(f)["look"]
+    return LOCAL_STYLE[style] if style in LOCAL_STYLE else looks.LOOKS[style]["look"]
+
+
+def labeled(fields):
+    return "\n".join(f"{label} · {text}" for label, text in fields.items())
+
+
+def header(f, key, seconds, source_start=True):
+    d = f["director"]
+    rows = [f'{key} · {f["style"]} · {f["ratio"]} · {seconds:g}s · 1 take',
+            art(f), f["world"], series.lines(f, key), d["camera"], d["color"], d["continuity"]]
+    if realism.active(f):
+        # Shot-specific writing replaces generic defaults. The take's opening
+        # and action cues belong only to prompts that start at source time zero.
+        stage, cfg = realism.options(f, key)
+        rules = {}
+        if source_start:
+            if stage != "observe":
+                rules["接触状态"] = realism.STATES[stage][1]
+            for field, label in (("opening", "首帧"), *photography.LABELS.items()):
+                if field in cfg:
+                    rules[label] = cfg[field]
+        for field, (label, default) in realism.AXES.items():
+            if field == "animal" or source_start:
+                value = cfg.get(field, default if field == "animal" else None)
+                if value:
+                    rules[label] = value
+        if rules:
+            rows.append(labeled(rules))
+    rows.append("一个连续镜头，按秒推进，不切镜。画内无字、无标志。请输出无声画面。")
+    return "\n".join(rows)
+
+
+def take_prompt(f, key):
+    take = f["takes"][key]
+    rows = [header(f, key, take["seconds"])]
+    if take.get("opening"):
+        rows.append("素材起始 · "+take["opening"])
+    rows.append(take["prompt"])
+    for s in source(f, key):
+        rows.extend(["素材 "+span(*s["src"]), labeled(segment(s, s["src"][0]))])
+    return "\n".join(rows)+"\n"
+
+
+def still(f, s):
+    key = s["take"]
+    base = [f'单幅首帧 · {f["style"]} · {f["ratio"]} · 无字无标志', art(f), f["world"],
+            series.lines(f, key), f["director"]["color"]]
+    if s["src"][0] == 0 and realism.active(f):
+        stage, cfg = realism.options(f, key)
+        base.extend([photography.STILL_STATES[stage], cfg.get("opening","")])
+        base.extend(cfg.get(k,"") for k in ("setting","framing","light"))
+    base.append(s["before"])
+    base.extend(s["direction"][k] for k in ("setting","lens","composition","light","color"))
+    return "\n".join(filter(None, base))+"\n"
+
+
+def shot(f, s):
+    a,b = s["src"]
+    key, d = s["take"], s["direction"]
+    fields = {"角色与固定特征": series.lines(f, key), **segment(s)}
+    fields["现场"] = f["world"]+" "+fields["现场"]
+    motion = header(f, key, b-a, a == 0)+"\n"+labeled(segment(s))+"\n"
+    lines = [" ".join(x for x in (span(c["start"],c["end"]), c.get("speaker"), c["text"],
+                                 c.get("direction")) if x) for c in f["captions"]
+             if c["start"] < s["end"] and c["end"] > s["start"]]
+    info = {k:s[k] for k in ("id","start","end","src","take","before","action","after","check")}
+    return dict(**info, purpose=d["purpose"], sound=d["sound"], fields=fields, lines=lines, beats=d["beats"],
+                opening=still(f,s), motion=motion, negative_prompt=d["avoid"])
+
+
+def book(f, tl):
+    globals_ = {"场景": f["world"], "角色": "\n".join(k+" / "+v for k,v in f["cast"].items()),
+                "画风": art(f), **{v:f["director"][k] for k,v in GLOBAL.items()}}
+    for key, label in (("goal","目标"), ("hook","开场"), ("payoff","结尾")):
+        if f.get("story",{}).get(key):
+            globals_[label] = f["story"][key]
+    return dict(version=1, title=f["title"], style=f["style"], ratio=f["ratio"], fps=f["fps"],
+                seconds=tl[-1]["end"], source_seconds=sum(t["seconds"] for t in f["takes"].values()),
+                globals=globals_, shots=[shot(f,s) for s in tl], note=f["director"].get("note",""),
+                takes={k:take_prompt(f,k) for k in f["takes"]})
+
+
+def image_data(root, path):
+    item = local(root, path)
+    need(item.is_file() and item.stat().st_size <= 8*1024**2, "missing or oversized storyboard image (8 MiB per image)")
+    raw = item.read_bytes()
+    if raw.startswith(b"\xff\xd8\xff"):
+        kind = "jpeg"
+    elif raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        kind = "png"
+    elif raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        kind = "webp"
+    else:
+        raise ValueError("use a JPEG, PNG or WebP storyboard image")
+    return "data:image/"+kind+";base64,"+base64.b64encode(raw).decode("ascii")
+
+
+def output(root, f, tl):
+    board = book(f, tl)
+    cards, text = [], ["# "+board["title"], board["note"], "## 全片设定", labeled(board["globals"])]
+    for s, row in zip(tl, board["shots"]):
+        ref = s["direction"].get("image")
+        first = f["takes"][s["take"]].get("first_frame") if s["src"][0] == 0 else None
+        path = ref or first
+        label = s["direction"].get("image_label","构图参考") if ref else "候选首帧"
+        cards.append(dict(row, image=image_data(root,path) if path else None, image_label=label))
+        text.extend([f'## {s["id"]} · {span(s["start"],s["end"])} · {s["take"]} / {span(*s["src"])}',
+                     row["purpose"], "起始 · "+row["before"], "动作 · "+row["action"], "落点 · "+row["after"],
+                     "声音 · "+row["sound"], *row["lines"], "验收 · "+row["check"],
+                     "### 首帧", row["opening"], "### 动作", row["motion"]])
+    for row in board["shots"]:
+        for folder, key in (("stills","opening"), ("shots","motion")):
+            write(local(root, "prompts/"+folder+"/"+row["id"]+".txt"), row[key])
+    for k, prompt in board["takes"].items():
+        first = source(f,k)[0]
+        opening = still(f, first) if first["src"][0] == 0 else "\n".join([
+            f'单幅首帧 · {f["ratio"]} · 无字无标志',art(f),f["world"],series.lines(f,k),f["takes"][k]["opening"]])
+        write(local(root, "prompts/opening/"+k+".txt"), opening)
+        text.extend(["## 素材 "+k, prompt])
+    dump(root/"director.json", board)
+    write(root/"director.md", "\n\n".join(t.replace("\n", "  \n").rstrip() for t in text if t)+"\n")
+    write(root/"storyboard.html", storyboard.render(dict(board, shots=cards)))
+    return {"fields":12, "beats":sum(len(s["direction"]["beats"]) for s in tl), "illustrated":sum(bool(c["image"]) for c in cards)}
+
+
+def adapt(root, f, args):
+    """Offline handoff. A character limit is explicit and applies to each submitted text."""
+    need("director" in f, "add a director draft in a separate project before adapting legacy footage")
+    series.check(root,f)
+    board = book(f, validate(f))
+    target = args.target
+    items = []
+    for key, full in board["takes"].items():
+        take = f["takes"][key]
+        shots = [s for s in board["shots"] if s["take"] == key]
+        item = dict(take=key, seconds=take["seconds"], ratio=f["ratio"], prompt=full)
+        if target == "flow":
+            import flow
+            item = flow.package(root,f,key)
+        elif target == "json":
+            item["shots"] = sorted(shots, key=lambda row: row["src"][0])
+        elif target == "i2v":
+            need(take.get("first_frame") and local(root,take["first_frame"]).is_file(), key+" · missing first_frame")
+            realism.frame(root,f,key)
+            image_data(root, take["first_frame"])
+            item["first"] = local(root,take["first_frame"]).name
+            item["prompt"] = "以附图为第零秒，保留具体外形、空间和起始姿态，按下面的节拍运动。\n"+full
+        if args.max_chars is not None:
+            length = len(item["prompt"])
+            names = ", ".join(s["id"] for s in shots)
+            need(0 < length <= args.max_chars,
+                 f'{key} ({names}) · {length} chars > {args.max_chars}. Split at a beat or change target. Never truncate.')
+        items.append(item)
+    path = local(root,"adapters/"+target+".json")
+    dump(path,dict(target=target, takes=items))
+    return dict(target=target, takes=len(items), file="adapters/"+path.name, submitted=False)

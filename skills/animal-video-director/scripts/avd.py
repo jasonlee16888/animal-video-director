@@ -19,6 +19,7 @@ import realism
 import photography
 import speech
 import story
+import director
 
 
 def parser():
@@ -34,7 +35,7 @@ def parser():
     q.add_argument("--idea",default="")
     q.add_argument("--story",action="store_true",help="author an input-led film with story review before shooting")
     starter=q.add_mutually_exclusive_group()
-    starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes","holiday"])
+    starter.add_argument("--template",choices=["cinema","flow-test","overtime","five-minutes","holiday","director"])
     starter.add_argument("--style-pilot",choices=tuple(looks.LOOKS),help="sample board and first frames (8 or 16 seconds)")
     starter.add_argument("--cast-preset",choices=["hamster"],help="new story with the office hamster")
     q.add_argument("--style",choices=STYLES)
@@ -47,6 +48,9 @@ def parser():
     q.add_argument("--story-beat", choices=tuple(speech.BEATS), help="what the sound contributes to the scene")
     starter.add_argument("--cast-from",metavar="PROJECT")
     sub("plan","validate film.json, write prompts, board and edit list")
+    q=sub("adapt","export a provider-neutral or capability-specific prompt package without submitting")
+    q.add_argument("--target", choices=director.TARGETS, required=True)
+    q.add_argument("--max-chars",type=int,help="fail closed if any source prompt exceeds this many characters")
     sub("status","show media gaps, uncertain jobs and credit exposure")
     q=sub("budget","record an already approved credit cap")
     q.add_argument("amount",type=float)
@@ -170,12 +174,16 @@ def main():
         result=init(root,a)
     else:
         f=load(root/"film.json")
+        if a.cmd in ("plan","adapt","flow","hold","flow-arm","frame-check","ingest") and (root/"direction-template.json").exists():
+            need("director" in f, "restore director in film.json from direction-template.json")
         with lock(root):
             if a.cmd=="plan":
                 result=plan(root,f)
+            elif a.cmd=="adapt":
+                result=director.adapt(root,f,a)
             elif a.cmd=="story":
                 from project import validate
-                result=story.assess(root,f,validate(f),review=a.review,write=True)
+                result=story.assess(root,f,validate(f, outline=True),review=a.review,write=True)
             elif a.cmd=="cast-lock":
                 result=series.cast_lock(root,f,a)
             elif a.cmd=="frame-check":

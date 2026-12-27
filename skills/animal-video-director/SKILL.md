@@ -1,6 +1,6 @@
 ---
 name: animal-video-director
-description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首帧生视频、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
+description: 按输入创作动物短剧、萌宠日常、历史典故改编、社会观察、知识动画、原创剧本、分镜与盲读审片。逐镜详细提示词、全片设定、可视化故事板与跨模型导出。可结合当下热门作品、网络热梗和跨题材参考，为动物视频找选题、开场和演法。Direct, generate and finish original animal animation with Google Flow, Veo or local animation from an idea, article, link, photo or screenplay. Use for animal fables, faceless shorts, recurring pet characters, cinematic 3D, illustrated cel acting, pixel crowd scenes, storyboarding, previewing, editing or finishing an animal video. 动物视频导演、动物寓言、动物拟人短片、羊毛毡定格、黏土定格、美式复古动画、东方水墨动画、极简黑白漫画、萌宠剧情、超写实动物电影、电影级萌宠写实、生活纪实、自然纪录片、萌宠实拍感、动物动作和光影失真修正、日系治愈动画、微缩世界摄影、史诗奇幻电影、像素动物剧场、连续剧、动物短片配音、旁白与角色对白混合、自定义配音、字幕及局部重剪。Google Flow 自动出片、首帧生视频、按实拍改戏、中文配音与混音、打工仓鼠续集、角色参考图、穿模检查、动态消息、短视频封面与发布文案。
 ---
 
 # Animal Video Director · 动物视频导演
@@ -14,6 +14,15 @@ Read [从用户输入到可以开拍的分镜](references/story.md) when develop
 When asked for viral ideas, a trending format, a meme or a showcase informed by current tastes, follow [选题与网上参考](references/story.md#research) before pitching. Use current web evidence from the relevant audience. For Chinese short videos with no platform specified, look on Douyin first. Consider references outside animal videos when useful. Keep the user's premise and creative constraints. Distinguish what you could verify from your own creative take. Without live evidence, label ideas as original or unverified. For a supplied brief without a trend goal, start with that material. Never require the user to choose a category or an example.
 
 For a new full board or production pass `--story` with `new --idea`. Write the film, then run `plan`. Read only screen.txt in an unprimed pass. Record the actual retelling with `story PROJECT --review FILE` and revise unclear beats before spending. Keep this internal during automatic work. A pass never authorizes a charge. Inspect the finished cut against that same brief. For a worked example see [a short holiday](references/holiday.json).
+
+## 每个镜头都要能单独拍
+
+For every new storyboard, video prompt or shoot, read [逐镜导演稿与模型交接](references/director.md). This applies to all styles and director models. The authoring model writes the details before generation. Use the same format in chat without tools. Keep ideation and narrow edits lightweight.
+
+1. Lock the cast, world, camera, color, continuity and sound. Write the story and timed edit before counting takes or quoting. Record each shot’s purpose, starting state, visible action, result, sound and one observable acceptance test.
+2. Write an independent still and motion brief for **every** shot. Expand the cast, set, lens, composition, light, color, timed beats, micro-reaction, camera move, physics, continuity and exclusions. Test the last shot as carefully as the first. No shorthand, borrowed plots or invented reference images. Keep future beats out of opening frames.
+3. Complete the initialized director and each shots[].direction in film.json. Run plan, inspect storyboard.html and compare actual references against the desired start. Repair missing or conflicting details before model handoff. Deliver the board or complete prompt file for review on request.
+4. Keep director.json as the complete record. Use adapt for the target input format. For Flow use the actual prepared take once, never send each edit as another job. If the limit is too short, split deliberately and reassess cost before any submission. Never silently shorten. Legacy projects retain their original prompts. For a redesign work in a new project.
 
 ## Route the request
 

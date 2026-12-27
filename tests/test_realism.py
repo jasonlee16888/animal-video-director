@@ -44,6 +44,8 @@ def main():
         path = project/"film.json"
         film = load(path)
         # Model a pre-photography project, first without and then with realism v1.
+        del film["director"]
+        (project/"direction-template.json").unlink()
         film.pop("photography", None)
         assert film.pop("realism") == 1
         first = project/"assets"/"start.jpg"
